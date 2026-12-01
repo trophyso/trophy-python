@@ -2262,7 +2262,7 @@ class RawUsersClient:
             Unique key of the leaderboard as set when created.
 
         run : typing.Optional[str]
-            Specific run date in YYYY-MM-DD format. If not provided, returns the current run.
+            Specific run date in YYYY-MM-DD format. If not provided, returns the user's current run, in their timezone, or the last run once the leaderboard has ended.
 
         num_events : typing.Optional[int]
             The number of days to return in the leaderboard history for the user.
@@ -4660,7 +4660,7 @@ class AsyncRawUsersClient:
             Unique key of the leaderboard as set when created.
 
         run : typing.Optional[str]
-            Specific run date in YYYY-MM-DD format. If not provided, returns the current run.
+            Specific run date in YYYY-MM-DD format. If not provided, returns the user's current run, in their timezone, or the last run once the leaderboard has ended.
 
         num_events : typing.Optional[int]
             The number of days to return in the leaderboard history for the user.

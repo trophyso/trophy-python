@@ -2356,7 +2356,7 @@ client.users.leaderboard(
 <dl>
 <dd>
 
-**run:** `typing.Optional[str]` — Specific run date in YYYY-MM-DD format. If not provided, returns the current run.
+**run:** `typing.Optional[str]` — Specific run date in YYYY-MM-DD format. If not provided, returns the user's current run, in their timezone, or the last run once the leaderboard has ended.
     
 </dd>
 </dl>
@@ -3091,7 +3091,7 @@ client.leaderboards.get(
 <dl>
 <dd>
 
-**run:** `typing.Optional[str]` — Specific run date in YYYY-MM-DD format. If not provided, returns the current run.
+**run:** `typing.Optional[str]` — Specific run date in YYYY-MM-DD format, on or before today in any timezone. If not provided, returns the current run, in the timezone of the user given by userId, or in UTC without one, or the last run once the leaderboard has ended.
     
 </dd>
 </dl>

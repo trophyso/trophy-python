@@ -4,6 +4,7 @@ import typing
 
 from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.request_options import RequestOptions
+from ..types.currency import Currency
 from ..types.get_user_points_response import GetUserPointsResponse
 from ..types.goal_completion import GoalCompletion
 from ..types.goal_response import GoalResponse
@@ -13,8 +14,12 @@ from ..types.messaging_preferences import MessagingPreferences
 from ..types.metric_response import MetricResponse
 from ..types.notification_preferences import NotificationPreferences
 from ..types.points_boost import PointsBoost
+from ..types.purchase_response import PurchaseResponse
 from ..types.streak_preferences import StreakPreferences
 from ..types.streak_response import StreakResponse
+from ..types.subscription_interval import SubscriptionInterval
+from ..types.subscription_response import SubscriptionResponse
+from ..types.subscription_status import SubscriptionStatus
 from ..types.user import User
 from ..types.user_achievement_with_stats_response import UserAchievementWithStatsResponse
 from ..types.user_leaderboard_response_with_history import UserLeaderboardResponseWithHistory
@@ -101,7 +106,7 @@ class UsersClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -144,7 +149,7 @@ class UsersClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -210,7 +215,7 @@ class UsersClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -290,7 +295,7 @@ class UsersClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -338,7 +343,7 @@ class UsersClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -385,7 +390,7 @@ class UsersClient:
         from trophy import NotificationPreferences, TrophyApi
 
         client = TrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -425,7 +430,7 @@ class UsersClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -463,7 +468,7 @@ class UsersClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -518,7 +523,7 @@ class UsersClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -566,7 +571,7 @@ class UsersClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -626,7 +631,7 @@ class UsersClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -689,7 +694,7 @@ class UsersClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -770,7 +775,7 @@ class UsersClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -823,7 +828,7 @@ class UsersClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -859,7 +864,7 @@ class UsersClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -934,7 +939,7 @@ class UsersClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -957,6 +962,375 @@ class UsersClient:
             steps=steps,
             request_options=request_options,
         )
+        return _response.data
+
+    def subscriptions(
+        self,
+        id: str,
+        *,
+        skip: typing.Optional[int] = None,
+        limit: typing.Optional[int] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> typing.List[SubscriptionResponse]:
+        """
+        Get a user's subscriptions, those not expired first, each with its plan's key. Page through them with `skip` and `limit`.
+
+        Parameters
+        ----------
+        id : str
+            The user's ID in your database.
+
+        skip : typing.Optional[int]
+            Number of subscriptions to skip. Defaults to 0.
+
+        limit : typing.Optional[int]
+            Maximum number of subscriptions to return. Defaults to 100 and cannot exceed 100.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        typing.List[SubscriptionResponse]
+            The user's subscriptions, those not expired first, then latest started first.
+
+        Examples
+        --------
+        from trophy import TrophyApi
+
+        client = TrophyApi(
+            "1.33.0",
+            tenant_id="YOUR_TENANT_ID",
+            api_key="YOUR_API_KEY",
+        )
+        client.users.subscriptions(
+            id="user-123",
+            skip=1,
+            limit=1,
+        )
+        """
+        _response = self._raw_client.subscriptions(id, skip=skip, limit=limit, request_options=request_options)
+        return _response.data
+
+    def set_subscription(
+        self,
+        id: str,
+        key: str,
+        *,
+        plan: str,
+        status: SubscriptionStatus,
+        product: typing.Optional[str] = OMIT,
+        will_renew: typing.Optional[bool] = OMIT,
+        interval: typing.Optional[SubscriptionInterval] = OMIT,
+        interval_count: typing.Optional[int] = OMIT,
+        price: typing.Optional[float] = OMIT,
+        currency: typing.Optional[Currency] = OMIT,
+        started_at: typing.Optional[str] = OMIT,
+        trial_ends_at: typing.Optional[str] = OMIT,
+        period_ends_at: typing.Optional[str] = OMIT,
+        ended_at: typing.Optional[str] = OMIT,
+        amount: typing.Optional[float] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> SubscriptionResponse:
+        """
+        Create or replace a user's subscription to one of your plans. Every field is set: those left out take their defaults, so send the whole subscription each time, like when your payment provider tells you it changed.
+
+        Parameters
+        ----------
+        id : str
+            The user's ID in your database.
+
+        key : str
+            The subscription's key, unique per user, like your payment provider's subscription ID. 1–100 letters, numbers, hyphens or underscores.
+
+        plan : str
+            The key of the plan it's for, one of your plans.
+
+        status : SubscriptionStatus
+
+        product : typing.Optional[str]
+            Your product's ID, like your payment provider's.
+
+        will_renew : typing.Optional[bool]
+            Whether it renews at the end of its period: false once the user cancels. Defaults to true, or false for an expired or lifetime subscription, which can't renew.
+
+        interval : typing.Optional[SubscriptionInterval]
+            The unit of its billing period. Defaults to the plan's; null makes it a lifetime purchase, which can't have a `periodEndsAt`, be `trialing` or renew.
+
+        interval_count : typing.Optional[int]
+            How many intervals each period is, like 3 for quarterly. Only with `interval`; defaults to 1.
+
+        price : typing.Optional[float]
+            Its price per period. Needs a `currency`. Defaults to the plan's price, in your settings' currency, so a `currency` other than your settings' needs a `price` when the plan has one.
+
+        currency : typing.Optional[Currency]
+            The ISO 4217 code of `price` and `amount`.
+
+        started_at : typing.Optional[str]
+            When it started. Defaults to when it was first set.
+
+        trial_ends_at : typing.Optional[str]
+            When its trial ends. Not before startedAt.
+
+        period_ends_at : typing.Optional[str]
+            When it renews or ends. Not before startedAt.
+
+        ended_at : typing.Optional[str]
+            When it ended. Only for an expired subscription, and not before startedAt; defaults to when it became expired.
+
+        amount : typing.Optional[float]
+            The payment this change records, like a renewal's, in `currency`, which it needs.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        SubscriptionResponse
+            The subscription, created or replaced.
+
+        Examples
+        --------
+        from trophy import TrophyApi
+
+        client = TrophyApi(
+            "1.33.0",
+            tenant_id="YOUR_TENANT_ID",
+            api_key="YOUR_API_KEY",
+        )
+        client.users.set_subscription(
+            id="user-123",
+            key="sub_1QxYz",
+            plan="pro",
+            status="trialing",
+            product="pro_monthly",
+            started_at="2026-09-10T09:00:00Z",
+            trial_ends_at="2026-09-17T09:00:00Z",
+            period_ends_at="2026-09-17T09:00:00Z",
+        )
+        """
+        _response = self._raw_client.set_subscription(
+            id,
+            key,
+            plan=plan,
+            status=status,
+            product=product,
+            will_renew=will_renew,
+            interval=interval,
+            interval_count=interval_count,
+            price=price,
+            currency=currency,
+            started_at=started_at,
+            trial_ends_at=trial_ends_at,
+            period_ends_at=period_ends_at,
+            ended_at=ended_at,
+            amount=amount,
+            request_options=request_options,
+        )
+        return _response.data
+
+    def delete_subscription(
+        self, id: str, key: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> None:
+        """
+        Delete a user's subscription.
+
+        Parameters
+        ----------
+        id : str
+            The user's ID in your database.
+
+        key : str
+            The subscription's key.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+
+        Examples
+        --------
+        from trophy import TrophyApi
+
+        client = TrophyApi(
+            "1.33.0",
+            tenant_id="YOUR_TENANT_ID",
+            api_key="YOUR_API_KEY",
+        )
+        client.users.delete_subscription(
+            id="user-123",
+            key="sub_1QxYz",
+        )
+        """
+        _response = self._raw_client.delete_subscription(id, key, request_options=request_options)
+        return _response.data
+
+    def purchases(
+        self,
+        id: str,
+        *,
+        skip: typing.Optional[int] = None,
+        limit: typing.Optional[int] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> typing.List[PurchaseResponse]:
+        """
+        Get a user's purchases, latest first. Page through them with `skip` and `limit`.
+
+        Parameters
+        ----------
+        id : str
+            The user's ID in your database.
+
+        skip : typing.Optional[int]
+            Number of purchases to skip. Defaults to 0.
+
+        limit : typing.Optional[int]
+            Maximum number of purchases to return. Defaults to 100 and cannot exceed 100.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        typing.List[PurchaseResponse]
+            The user's purchases, latest first.
+
+        Examples
+        --------
+        from trophy import TrophyApi
+
+        client = TrophyApi(
+            "1.33.0",
+            tenant_id="YOUR_TENANT_ID",
+            api_key="YOUR_API_KEY",
+        )
+        client.users.purchases(
+            id="user-123",
+            skip=1,
+            limit=1,
+        )
+        """
+        _response = self._raw_client.purchases(id, skip=skip, limit=limit, request_options=request_options)
+        return _response.data
+
+    def create_purchase(
+        self,
+        id: str,
+        *,
+        key: str,
+        product: str,
+        amount: float,
+        currency: Currency,
+        purchased_at: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> PurchaseResponse:
+        """
+        Record a purchase for a user: a one-time payment, like for credits. Subscriptions, and lifetime purchases of a plan, are set with subscriptions instead.
+
+        Parameters
+        ----------
+        id : str
+            The user's ID in your database.
+
+        key : str
+            The purchase's key, unique per user, like your payment provider's payment ID. 1–100 letters, numbers, hyphens or underscores.
+
+        product : str
+            Your product's ID.
+
+        amount : float
+            What the user paid, in `currency`.
+
+        currency : Currency
+            The ISO 4217 code of `amount`.
+
+        purchased_at : typing.Optional[str]
+            When the user made the purchase, as an ISO 8601 date and time. Without an offset, it's in the user's timezone. Defaults to now.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        PurchaseResponse
+            The purchase, recorded.
+
+        Examples
+        --------
+        from trophy import TrophyApi
+
+        client = TrophyApi(
+            "1.33.0",
+            tenant_id="YOUR_TENANT_ID",
+            api_key="YOUR_API_KEY",
+        )
+        client.users.create_purchase(
+            id="user-123",
+            key="pi_3PqRs",
+            product="credits_500",
+            amount=19.99,
+            currency="USD",
+        )
+        """
+        _response = self._raw_client.create_purchase(
+            id,
+            key=key,
+            product=product,
+            amount=amount,
+            currency=currency,
+            purchased_at=purchased_at,
+            request_options=request_options,
+        )
+        return _response.data
+
+    def update_purchase(
+        self,
+        id: str,
+        key: str,
+        *,
+        refunded_at: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> PurchaseResponse:
+        """
+        Mark a user's purchase refunded, or with null not refunded.
+
+        Parameters
+        ----------
+        id : str
+            The user's ID in your database.
+
+        key : str
+            The purchase's key.
+
+        refunded_at : typing.Optional[str]
+            When it was refunded, as an ISO 8601 date and time, or null if it wasn't. Not before purchasedAt. Without an offset, it's in the user's timezone.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        PurchaseResponse
+            The purchase, updated.
+
+        Examples
+        --------
+        from trophy import TrophyApi
+
+        client = TrophyApi(
+            "1.33.0",
+            tenant_id="YOUR_TENANT_ID",
+            api_key="YOUR_API_KEY",
+        )
+        client.users.update_purchase(
+            id="user-123",
+            key="pi_2LmNo",
+            refunded_at="2026-10-04T10:00:00Z",
+        )
+        """
+        _response = self._raw_client.update_purchase(id, key, refunded_at=refunded_at, request_options=request_options)
         return _response.data
 
     def streak(
@@ -990,7 +1364,7 @@ class UsersClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -1037,7 +1411,7 @@ class UsersClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -1077,7 +1451,7 @@ class UsersClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -1132,7 +1506,7 @@ class UsersClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -1188,7 +1562,7 @@ class UsersClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -1231,7 +1605,7 @@ class UsersClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -1316,7 +1690,7 @@ class AsyncUsersClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -1367,7 +1741,7 @@ class AsyncUsersClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -1441,7 +1815,7 @@ class AsyncUsersClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -1529,7 +1903,7 @@ class AsyncUsersClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -1585,7 +1959,7 @@ class AsyncUsersClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -1640,7 +2014,7 @@ class AsyncUsersClient:
         from trophy import AsyncTrophyApi, NotificationPreferences
 
         client = AsyncTrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -1688,7 +2062,7 @@ class AsyncUsersClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -1734,7 +2108,7 @@ class AsyncUsersClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -1797,7 +2171,7 @@ class AsyncUsersClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -1853,7 +2227,7 @@ class AsyncUsersClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -1921,7 +2295,7 @@ class AsyncUsersClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -1992,7 +2366,7 @@ class AsyncUsersClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -2083,7 +2457,7 @@ class AsyncUsersClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -2146,7 +2520,7 @@ class AsyncUsersClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -2190,7 +2564,7 @@ class AsyncUsersClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -2273,7 +2647,7 @@ class AsyncUsersClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -2301,6 +2675,425 @@ class AsyncUsersClient:
             start=start,
             steps=steps,
             request_options=request_options,
+        )
+        return _response.data
+
+    async def subscriptions(
+        self,
+        id: str,
+        *,
+        skip: typing.Optional[int] = None,
+        limit: typing.Optional[int] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> typing.List[SubscriptionResponse]:
+        """
+        Get a user's subscriptions, those not expired first, each with its plan's key. Page through them with `skip` and `limit`.
+
+        Parameters
+        ----------
+        id : str
+            The user's ID in your database.
+
+        skip : typing.Optional[int]
+            Number of subscriptions to skip. Defaults to 0.
+
+        limit : typing.Optional[int]
+            Maximum number of subscriptions to return. Defaults to 100 and cannot exceed 100.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        typing.List[SubscriptionResponse]
+            The user's subscriptions, those not expired first, then latest started first.
+
+        Examples
+        --------
+        import asyncio
+
+        from trophy import AsyncTrophyApi
+
+        client = AsyncTrophyApi(
+            "1.33.0",
+            tenant_id="YOUR_TENANT_ID",
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.users.subscriptions(
+                id="user-123",
+                skip=1,
+                limit=1,
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.subscriptions(id, skip=skip, limit=limit, request_options=request_options)
+        return _response.data
+
+    async def set_subscription(
+        self,
+        id: str,
+        key: str,
+        *,
+        plan: str,
+        status: SubscriptionStatus,
+        product: typing.Optional[str] = OMIT,
+        will_renew: typing.Optional[bool] = OMIT,
+        interval: typing.Optional[SubscriptionInterval] = OMIT,
+        interval_count: typing.Optional[int] = OMIT,
+        price: typing.Optional[float] = OMIT,
+        currency: typing.Optional[Currency] = OMIT,
+        started_at: typing.Optional[str] = OMIT,
+        trial_ends_at: typing.Optional[str] = OMIT,
+        period_ends_at: typing.Optional[str] = OMIT,
+        ended_at: typing.Optional[str] = OMIT,
+        amount: typing.Optional[float] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> SubscriptionResponse:
+        """
+        Create or replace a user's subscription to one of your plans. Every field is set: those left out take their defaults, so send the whole subscription each time, like when your payment provider tells you it changed.
+
+        Parameters
+        ----------
+        id : str
+            The user's ID in your database.
+
+        key : str
+            The subscription's key, unique per user, like your payment provider's subscription ID. 1–100 letters, numbers, hyphens or underscores.
+
+        plan : str
+            The key of the plan it's for, one of your plans.
+
+        status : SubscriptionStatus
+
+        product : typing.Optional[str]
+            Your product's ID, like your payment provider's.
+
+        will_renew : typing.Optional[bool]
+            Whether it renews at the end of its period: false once the user cancels. Defaults to true, or false for an expired or lifetime subscription, which can't renew.
+
+        interval : typing.Optional[SubscriptionInterval]
+            The unit of its billing period. Defaults to the plan's; null makes it a lifetime purchase, which can't have a `periodEndsAt`, be `trialing` or renew.
+
+        interval_count : typing.Optional[int]
+            How many intervals each period is, like 3 for quarterly. Only with `interval`; defaults to 1.
+
+        price : typing.Optional[float]
+            Its price per period. Needs a `currency`. Defaults to the plan's price, in your settings' currency, so a `currency` other than your settings' needs a `price` when the plan has one.
+
+        currency : typing.Optional[Currency]
+            The ISO 4217 code of `price` and `amount`.
+
+        started_at : typing.Optional[str]
+            When it started. Defaults to when it was first set.
+
+        trial_ends_at : typing.Optional[str]
+            When its trial ends. Not before startedAt.
+
+        period_ends_at : typing.Optional[str]
+            When it renews or ends. Not before startedAt.
+
+        ended_at : typing.Optional[str]
+            When it ended. Only for an expired subscription, and not before startedAt; defaults to when it became expired.
+
+        amount : typing.Optional[float]
+            The payment this change records, like a renewal's, in `currency`, which it needs.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        SubscriptionResponse
+            The subscription, created or replaced.
+
+        Examples
+        --------
+        import asyncio
+
+        from trophy import AsyncTrophyApi
+
+        client = AsyncTrophyApi(
+            "1.33.0",
+            tenant_id="YOUR_TENANT_ID",
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.users.set_subscription(
+                id="user-123",
+                key="sub_1QxYz",
+                plan="pro",
+                status="trialing",
+                product="pro_monthly",
+                started_at="2026-09-10T09:00:00Z",
+                trial_ends_at="2026-09-17T09:00:00Z",
+                period_ends_at="2026-09-17T09:00:00Z",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.set_subscription(
+            id,
+            key,
+            plan=plan,
+            status=status,
+            product=product,
+            will_renew=will_renew,
+            interval=interval,
+            interval_count=interval_count,
+            price=price,
+            currency=currency,
+            started_at=started_at,
+            trial_ends_at=trial_ends_at,
+            period_ends_at=period_ends_at,
+            ended_at=ended_at,
+            amount=amount,
+            request_options=request_options,
+        )
+        return _response.data
+
+    async def delete_subscription(
+        self, id: str, key: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> None:
+        """
+        Delete a user's subscription.
+
+        Parameters
+        ----------
+        id : str
+            The user's ID in your database.
+
+        key : str
+            The subscription's key.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+
+        Examples
+        --------
+        import asyncio
+
+        from trophy import AsyncTrophyApi
+
+        client = AsyncTrophyApi(
+            "1.33.0",
+            tenant_id="YOUR_TENANT_ID",
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.users.delete_subscription(
+                id="user-123",
+                key="sub_1QxYz",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.delete_subscription(id, key, request_options=request_options)
+        return _response.data
+
+    async def purchases(
+        self,
+        id: str,
+        *,
+        skip: typing.Optional[int] = None,
+        limit: typing.Optional[int] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> typing.List[PurchaseResponse]:
+        """
+        Get a user's purchases, latest first. Page through them with `skip` and `limit`.
+
+        Parameters
+        ----------
+        id : str
+            The user's ID in your database.
+
+        skip : typing.Optional[int]
+            Number of purchases to skip. Defaults to 0.
+
+        limit : typing.Optional[int]
+            Maximum number of purchases to return. Defaults to 100 and cannot exceed 100.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        typing.List[PurchaseResponse]
+            The user's purchases, latest first.
+
+        Examples
+        --------
+        import asyncio
+
+        from trophy import AsyncTrophyApi
+
+        client = AsyncTrophyApi(
+            "1.33.0",
+            tenant_id="YOUR_TENANT_ID",
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.users.purchases(
+                id="user-123",
+                skip=1,
+                limit=1,
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.purchases(id, skip=skip, limit=limit, request_options=request_options)
+        return _response.data
+
+    async def create_purchase(
+        self,
+        id: str,
+        *,
+        key: str,
+        product: str,
+        amount: float,
+        currency: Currency,
+        purchased_at: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> PurchaseResponse:
+        """
+        Record a purchase for a user: a one-time payment, like for credits. Subscriptions, and lifetime purchases of a plan, are set with subscriptions instead.
+
+        Parameters
+        ----------
+        id : str
+            The user's ID in your database.
+
+        key : str
+            The purchase's key, unique per user, like your payment provider's payment ID. 1–100 letters, numbers, hyphens or underscores.
+
+        product : str
+            Your product's ID.
+
+        amount : float
+            What the user paid, in `currency`.
+
+        currency : Currency
+            The ISO 4217 code of `amount`.
+
+        purchased_at : typing.Optional[str]
+            When the user made the purchase, as an ISO 8601 date and time. Without an offset, it's in the user's timezone. Defaults to now.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        PurchaseResponse
+            The purchase, recorded.
+
+        Examples
+        --------
+        import asyncio
+
+        from trophy import AsyncTrophyApi
+
+        client = AsyncTrophyApi(
+            "1.33.0",
+            tenant_id="YOUR_TENANT_ID",
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.users.create_purchase(
+                id="user-123",
+                key="pi_3PqRs",
+                product="credits_500",
+                amount=19.99,
+                currency="USD",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.create_purchase(
+            id,
+            key=key,
+            product=product,
+            amount=amount,
+            currency=currency,
+            purchased_at=purchased_at,
+            request_options=request_options,
+        )
+        return _response.data
+
+    async def update_purchase(
+        self,
+        id: str,
+        key: str,
+        *,
+        refunded_at: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> PurchaseResponse:
+        """
+        Mark a user's purchase refunded, or with null not refunded.
+
+        Parameters
+        ----------
+        id : str
+            The user's ID in your database.
+
+        key : str
+            The purchase's key.
+
+        refunded_at : typing.Optional[str]
+            When it was refunded, as an ISO 8601 date and time, or null if it wasn't. Not before purchasedAt. Without an offset, it's in the user's timezone.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        PurchaseResponse
+            The purchase, updated.
+
+        Examples
+        --------
+        import asyncio
+
+        from trophy import AsyncTrophyApi
+
+        client = AsyncTrophyApi(
+            "1.33.0",
+            tenant_id="YOUR_TENANT_ID",
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.users.update_purchase(
+                id="user-123",
+                key="pi_2LmNo",
+                refunded_at="2026-10-04T10:00:00Z",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.update_purchase(
+            id, key, refunded_at=refunded_at, request_options=request_options
         )
         return _response.data
 
@@ -2337,7 +3130,7 @@ class AsyncUsersClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -2392,7 +3185,7 @@ class AsyncUsersClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -2440,7 +3233,7 @@ class AsyncUsersClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -2503,7 +3296,7 @@ class AsyncUsersClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -2567,7 +3360,7 @@ class AsyncUsersClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -2618,7 +3411,7 @@ class AsyncUsersClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )

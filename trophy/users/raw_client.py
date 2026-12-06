@@ -17,6 +17,7 @@ from ..errors.forbidden_error import ForbiddenError
 from ..errors.not_found_error import NotFoundError
 from ..errors.unauthorized_error import UnauthorizedError
 from ..errors.unprocessable_entity_error import UnprocessableEntityError
+from ..types.currency import Currency
 from ..types.error_body import ErrorBody
 from ..types.get_user_points_response import GetUserPointsResponse
 from ..types.goal_completion import GoalCompletion
@@ -27,8 +28,12 @@ from ..types.messaging_preferences import MessagingPreferences
 from ..types.metric_response import MetricResponse
 from ..types.notification_preferences import NotificationPreferences
 from ..types.points_boost import PointsBoost
+from ..types.purchase_response import PurchaseResponse
 from ..types.streak_preferences import StreakPreferences
 from ..types.streak_response import StreakResponse
+from ..types.subscription_interval import SubscriptionInterval
+from ..types.subscription_response import SubscriptionResponse
+from ..types.subscription_status import SubscriptionStatus
 from ..types.user import User
 from ..types.user_achievement_with_stats_response import UserAchievementWithStatsResponse
 from ..types.user_leaderboard_response_with_history import UserLeaderboardResponseWithHistory
@@ -1814,6 +1819,699 @@ class RawUsersClient:
                         ErrorBody,
                         parse_obj_as(
                             type_=ErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def subscriptions(
+        self,
+        id: str,
+        *,
+        skip: typing.Optional[int] = None,
+        limit: typing.Optional[int] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[typing.List[SubscriptionResponse]]:
+        """
+        Get a user's subscriptions, those not expired first, each with its plan's key. Page through them with `skip` and `limit`.
+
+        Parameters
+        ----------
+        id : str
+            The user's ID in your database.
+
+        skip : typing.Optional[int]
+            Number of subscriptions to skip. Defaults to 0.
+
+        limit : typing.Optional[int]
+            Maximum number of subscriptions to return. Defaults to 100 and cannot exceed 100.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[typing.List[SubscriptionResponse]]
+            The user's subscriptions, those not expired first, then latest started first.
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"users/{encode_path_param(id)}/subscriptions",
+            base_url=self._client_wrapper.get_environment().api,
+            method="GET",
+            params={
+                "skip": skip,
+                "limit": limit,
+            },
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    typing.List[SubscriptionResponse],
+                    parse_obj_as(
+                        type_=typing.List[SubscriptionResponse],  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def set_subscription(
+        self,
+        id: str,
+        key: str,
+        *,
+        plan: str,
+        status: SubscriptionStatus,
+        product: typing.Optional[str] = OMIT,
+        will_renew: typing.Optional[bool] = OMIT,
+        interval: typing.Optional[SubscriptionInterval] = OMIT,
+        interval_count: typing.Optional[int] = OMIT,
+        price: typing.Optional[float] = OMIT,
+        currency: typing.Optional[Currency] = OMIT,
+        started_at: typing.Optional[str] = OMIT,
+        trial_ends_at: typing.Optional[str] = OMIT,
+        period_ends_at: typing.Optional[str] = OMIT,
+        ended_at: typing.Optional[str] = OMIT,
+        amount: typing.Optional[float] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[SubscriptionResponse]:
+        """
+        Create or replace a user's subscription to one of your plans. Every field is set: those left out take their defaults, so send the whole subscription each time, like when your payment provider tells you it changed.
+
+        Parameters
+        ----------
+        id : str
+            The user's ID in your database.
+
+        key : str
+            The subscription's key, unique per user, like your payment provider's subscription ID. 1–100 letters, numbers, hyphens or underscores.
+
+        plan : str
+            The key of the plan it's for, one of your plans.
+
+        status : SubscriptionStatus
+
+        product : typing.Optional[str]
+            Your product's ID, like your payment provider's.
+
+        will_renew : typing.Optional[bool]
+            Whether it renews at the end of its period: false once the user cancels. Defaults to true, or false for an expired or lifetime subscription, which can't renew.
+
+        interval : typing.Optional[SubscriptionInterval]
+            The unit of its billing period. Defaults to the plan's; null makes it a lifetime purchase, which can't have a `periodEndsAt`, be `trialing` or renew.
+
+        interval_count : typing.Optional[int]
+            How many intervals each period is, like 3 for quarterly. Only with `interval`; defaults to 1.
+
+        price : typing.Optional[float]
+            Its price per period. Needs a `currency`. Defaults to the plan's price, in your settings' currency, so a `currency` other than your settings' needs a `price` when the plan has one.
+
+        currency : typing.Optional[Currency]
+            The ISO 4217 code of `price` and `amount`.
+
+        started_at : typing.Optional[str]
+            When it started. Defaults to when it was first set.
+
+        trial_ends_at : typing.Optional[str]
+            When its trial ends. Not before startedAt.
+
+        period_ends_at : typing.Optional[str]
+            When it renews or ends. Not before startedAt.
+
+        ended_at : typing.Optional[str]
+            When it ended. Only for an expired subscription, and not before startedAt; defaults to when it became expired.
+
+        amount : typing.Optional[float]
+            The payment this change records, like a renewal's, in `currency`, which it needs.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[SubscriptionResponse]
+            The subscription, created or replaced.
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"users/{encode_path_param(id)}/subscriptions/{encode_path_param(key)}",
+            base_url=self._client_wrapper.get_environment().api,
+            method="PUT",
+            json={
+                "plan": plan,
+                "status": status,
+                "product": product,
+                "willRenew": will_renew,
+                "interval": interval,
+                "intervalCount": interval_count,
+                "price": price,
+                "currency": currency,
+                "startedAt": started_at,
+                "trialEndsAt": trial_ends_at,
+                "periodEndsAt": period_ends_at,
+                "endedAt": ended_at,
+                "amount": amount,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    SubscriptionResponse,
+                    parse_obj_as(
+                        type_=SubscriptionResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def delete_subscription(
+        self, id: str, key: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> HttpResponse[None]:
+        """
+        Delete a user's subscription.
+
+        Parameters
+        ----------
+        id : str
+            The user's ID in your database.
+
+        key : str
+            The subscription's key.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[None]
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"users/{encode_path_param(id)}/subscriptions/{encode_path_param(key)}",
+            base_url=self._client_wrapper.get_environment().api,
+            method="DELETE",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                return HttpResponse(response=_response, data=None)
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def purchases(
+        self,
+        id: str,
+        *,
+        skip: typing.Optional[int] = None,
+        limit: typing.Optional[int] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[typing.List[PurchaseResponse]]:
+        """
+        Get a user's purchases, latest first. Page through them with `skip` and `limit`.
+
+        Parameters
+        ----------
+        id : str
+            The user's ID in your database.
+
+        skip : typing.Optional[int]
+            Number of purchases to skip. Defaults to 0.
+
+        limit : typing.Optional[int]
+            Maximum number of purchases to return. Defaults to 100 and cannot exceed 100.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[typing.List[PurchaseResponse]]
+            The user's purchases, latest first.
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"users/{encode_path_param(id)}/purchases",
+            base_url=self._client_wrapper.get_environment().api,
+            method="GET",
+            params={
+                "skip": skip,
+                "limit": limit,
+            },
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    typing.List[PurchaseResponse],
+                    parse_obj_as(
+                        type_=typing.List[PurchaseResponse],  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def create_purchase(
+        self,
+        id: str,
+        *,
+        key: str,
+        product: str,
+        amount: float,
+        currency: Currency,
+        purchased_at: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[PurchaseResponse]:
+        """
+        Record a purchase for a user: a one-time payment, like for credits. Subscriptions, and lifetime purchases of a plan, are set with subscriptions instead.
+
+        Parameters
+        ----------
+        id : str
+            The user's ID in your database.
+
+        key : str
+            The purchase's key, unique per user, like your payment provider's payment ID. 1–100 letters, numbers, hyphens or underscores.
+
+        product : str
+            Your product's ID.
+
+        amount : float
+            What the user paid, in `currency`.
+
+        currency : Currency
+            The ISO 4217 code of `amount`.
+
+        purchased_at : typing.Optional[str]
+            When the user made the purchase, as an ISO 8601 date and time. Without an offset, it's in the user's timezone. Defaults to now.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[PurchaseResponse]
+            The purchase, recorded.
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"users/{encode_path_param(id)}/purchases",
+            base_url=self._client_wrapper.get_environment().api,
+            method="POST",
+            json={
+                "key": key,
+                "product": product,
+                "amount": amount,
+                "currency": currency,
+                "purchasedAt": purchased_at,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    PurchaseResponse,
+                    parse_obj_as(
+                        type_=PurchaseResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorBody,
+                        parse_obj_as(
+                            type_=ErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def update_purchase(
+        self,
+        id: str,
+        key: str,
+        *,
+        refunded_at: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[PurchaseResponse]:
+        """
+        Mark a user's purchase refunded, or with null not refunded.
+
+        Parameters
+        ----------
+        id : str
+            The user's ID in your database.
+
+        key : str
+            The purchase's key.
+
+        refunded_at : typing.Optional[str]
+            When it was refunded, as an ISO 8601 date and time, or null if it wasn't. Not before purchasedAt. Without an offset, it's in the user's timezone.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[PurchaseResponse]
+            The purchase, updated.
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"users/{encode_path_param(id)}/purchases/{encode_path_param(key)}",
+            base_url=self._client_wrapper.get_environment().api,
+            method="PATCH",
+            json={
+                "refundedAt": refunded_at,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    PurchaseResponse,
+                    parse_obj_as(
+                        type_=PurchaseResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -4212,6 +4910,699 @@ class AsyncRawUsersClient:
                         ErrorBody,
                         parse_obj_as(
                             type_=ErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def subscriptions(
+        self,
+        id: str,
+        *,
+        skip: typing.Optional[int] = None,
+        limit: typing.Optional[int] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[typing.List[SubscriptionResponse]]:
+        """
+        Get a user's subscriptions, those not expired first, each with its plan's key. Page through them with `skip` and `limit`.
+
+        Parameters
+        ----------
+        id : str
+            The user's ID in your database.
+
+        skip : typing.Optional[int]
+            Number of subscriptions to skip. Defaults to 0.
+
+        limit : typing.Optional[int]
+            Maximum number of subscriptions to return. Defaults to 100 and cannot exceed 100.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[typing.List[SubscriptionResponse]]
+            The user's subscriptions, those not expired first, then latest started first.
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"users/{encode_path_param(id)}/subscriptions",
+            base_url=self._client_wrapper.get_environment().api,
+            method="GET",
+            params={
+                "skip": skip,
+                "limit": limit,
+            },
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    typing.List[SubscriptionResponse],
+                    parse_obj_as(
+                        type_=typing.List[SubscriptionResponse],  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def set_subscription(
+        self,
+        id: str,
+        key: str,
+        *,
+        plan: str,
+        status: SubscriptionStatus,
+        product: typing.Optional[str] = OMIT,
+        will_renew: typing.Optional[bool] = OMIT,
+        interval: typing.Optional[SubscriptionInterval] = OMIT,
+        interval_count: typing.Optional[int] = OMIT,
+        price: typing.Optional[float] = OMIT,
+        currency: typing.Optional[Currency] = OMIT,
+        started_at: typing.Optional[str] = OMIT,
+        trial_ends_at: typing.Optional[str] = OMIT,
+        period_ends_at: typing.Optional[str] = OMIT,
+        ended_at: typing.Optional[str] = OMIT,
+        amount: typing.Optional[float] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[SubscriptionResponse]:
+        """
+        Create or replace a user's subscription to one of your plans. Every field is set: those left out take their defaults, so send the whole subscription each time, like when your payment provider tells you it changed.
+
+        Parameters
+        ----------
+        id : str
+            The user's ID in your database.
+
+        key : str
+            The subscription's key, unique per user, like your payment provider's subscription ID. 1–100 letters, numbers, hyphens or underscores.
+
+        plan : str
+            The key of the plan it's for, one of your plans.
+
+        status : SubscriptionStatus
+
+        product : typing.Optional[str]
+            Your product's ID, like your payment provider's.
+
+        will_renew : typing.Optional[bool]
+            Whether it renews at the end of its period: false once the user cancels. Defaults to true, or false for an expired or lifetime subscription, which can't renew.
+
+        interval : typing.Optional[SubscriptionInterval]
+            The unit of its billing period. Defaults to the plan's; null makes it a lifetime purchase, which can't have a `periodEndsAt`, be `trialing` or renew.
+
+        interval_count : typing.Optional[int]
+            How many intervals each period is, like 3 for quarterly. Only with `interval`; defaults to 1.
+
+        price : typing.Optional[float]
+            Its price per period. Needs a `currency`. Defaults to the plan's price, in your settings' currency, so a `currency` other than your settings' needs a `price` when the plan has one.
+
+        currency : typing.Optional[Currency]
+            The ISO 4217 code of `price` and `amount`.
+
+        started_at : typing.Optional[str]
+            When it started. Defaults to when it was first set.
+
+        trial_ends_at : typing.Optional[str]
+            When its trial ends. Not before startedAt.
+
+        period_ends_at : typing.Optional[str]
+            When it renews or ends. Not before startedAt.
+
+        ended_at : typing.Optional[str]
+            When it ended. Only for an expired subscription, and not before startedAt; defaults to when it became expired.
+
+        amount : typing.Optional[float]
+            The payment this change records, like a renewal's, in `currency`, which it needs.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[SubscriptionResponse]
+            The subscription, created or replaced.
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"users/{encode_path_param(id)}/subscriptions/{encode_path_param(key)}",
+            base_url=self._client_wrapper.get_environment().api,
+            method="PUT",
+            json={
+                "plan": plan,
+                "status": status,
+                "product": product,
+                "willRenew": will_renew,
+                "interval": interval,
+                "intervalCount": interval_count,
+                "price": price,
+                "currency": currency,
+                "startedAt": started_at,
+                "trialEndsAt": trial_ends_at,
+                "periodEndsAt": period_ends_at,
+                "endedAt": ended_at,
+                "amount": amount,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    SubscriptionResponse,
+                    parse_obj_as(
+                        type_=SubscriptionResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def delete_subscription(
+        self, id: str, key: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> AsyncHttpResponse[None]:
+        """
+        Delete a user's subscription.
+
+        Parameters
+        ----------
+        id : str
+            The user's ID in your database.
+
+        key : str
+            The subscription's key.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[None]
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"users/{encode_path_param(id)}/subscriptions/{encode_path_param(key)}",
+            base_url=self._client_wrapper.get_environment().api,
+            method="DELETE",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                return AsyncHttpResponse(response=_response, data=None)
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def purchases(
+        self,
+        id: str,
+        *,
+        skip: typing.Optional[int] = None,
+        limit: typing.Optional[int] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[typing.List[PurchaseResponse]]:
+        """
+        Get a user's purchases, latest first. Page through them with `skip` and `limit`.
+
+        Parameters
+        ----------
+        id : str
+            The user's ID in your database.
+
+        skip : typing.Optional[int]
+            Number of purchases to skip. Defaults to 0.
+
+        limit : typing.Optional[int]
+            Maximum number of purchases to return. Defaults to 100 and cannot exceed 100.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[typing.List[PurchaseResponse]]
+            The user's purchases, latest first.
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"users/{encode_path_param(id)}/purchases",
+            base_url=self._client_wrapper.get_environment().api,
+            method="GET",
+            params={
+                "skip": skip,
+                "limit": limit,
+            },
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    typing.List[PurchaseResponse],
+                    parse_obj_as(
+                        type_=typing.List[PurchaseResponse],  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def create_purchase(
+        self,
+        id: str,
+        *,
+        key: str,
+        product: str,
+        amount: float,
+        currency: Currency,
+        purchased_at: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[PurchaseResponse]:
+        """
+        Record a purchase for a user: a one-time payment, like for credits. Subscriptions, and lifetime purchases of a plan, are set with subscriptions instead.
+
+        Parameters
+        ----------
+        id : str
+            The user's ID in your database.
+
+        key : str
+            The purchase's key, unique per user, like your payment provider's payment ID. 1–100 letters, numbers, hyphens or underscores.
+
+        product : str
+            Your product's ID.
+
+        amount : float
+            What the user paid, in `currency`.
+
+        currency : Currency
+            The ISO 4217 code of `amount`.
+
+        purchased_at : typing.Optional[str]
+            When the user made the purchase, as an ISO 8601 date and time. Without an offset, it's in the user's timezone. Defaults to now.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[PurchaseResponse]
+            The purchase, recorded.
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"users/{encode_path_param(id)}/purchases",
+            base_url=self._client_wrapper.get_environment().api,
+            method="POST",
+            json={
+                "key": key,
+                "product": product,
+                "amount": amount,
+                "currency": currency,
+                "purchasedAt": purchased_at,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    PurchaseResponse,
+                    parse_obj_as(
+                        type_=PurchaseResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorBody,
+                        parse_obj_as(
+                            type_=ErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def update_purchase(
+        self,
+        id: str,
+        key: str,
+        *,
+        refunded_at: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[PurchaseResponse]:
+        """
+        Mark a user's purchase refunded, or with null not refunded.
+
+        Parameters
+        ----------
+        id : str
+            The user's ID in your database.
+
+        key : str
+            The purchase's key.
+
+        refunded_at : typing.Optional[str]
+            When it was refunded, as an ISO 8601 date and time, or null if it wasn't. Not before purchasedAt. Without an offset, it's in the user's timezone.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[PurchaseResponse]
+            The purchase, updated.
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"users/{encode_path_param(id)}/purchases/{encode_path_param(key)}",
+            base_url=self._client_wrapper.get_environment().api,
+            method="PATCH",
+            json={
+                "refundedAt": refunded_at,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    PurchaseResponse,
+                    parse_obj_as(
+                        type_=PurchaseResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),

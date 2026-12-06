@@ -13,6 +13,7 @@ from ...core.serialization import convert_and_respect_annotation_metadata
 from ...errors.unauthorized_error import UnauthorizedError
 from ...errors.unprocessable_entity_error import UnprocessableEntityError
 from ...types.admin_aggregation_period import AdminAggregationPeriod
+from ...types.admin_currency import AdminCurrency
 from ...types.admin_settings import AdminSettings
 from ...types.update_admin_settings_branding import UpdateAdminSettingsBranding
 from ...types.update_admin_settings_experimentation import UpdateAdminSettingsExperimentation
@@ -28,7 +29,7 @@ class RawSettingsClient:
 
     def get(self, *, request_options: typing.Optional[RequestOptions] = None) -> HttpResponse[AdminSettings]:
         """
-        Get branding, experimentation, and aggregation settings.
+        Get branding, experimentation, aggregation and currency settings.
 
         Parameters
         ----------
@@ -93,10 +94,11 @@ class RawSettingsClient:
         branding: typing.Optional[UpdateAdminSettingsBranding] = OMIT,
         experimentation: typing.Optional[UpdateAdminSettingsExperimentation] = OMIT,
         aggregation_period: typing.Optional[AdminAggregationPeriod] = OMIT,
+        currency: typing.Optional[AdminCurrency] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[AdminSettings]:
         """
-        Update branding, experimentation, and aggregation settings.
+        Update branding, experimentation, aggregation and currency settings.
 
         Parameters
         ----------
@@ -105,6 +107,8 @@ class RawSettingsClient:
         experimentation : typing.Optional[UpdateAdminSettingsExperimentation]
 
         aggregation_period : typing.Optional[AdminAggregationPeriod]
+
+        currency : typing.Optional[AdminCurrency]
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -126,6 +130,7 @@ class RawSettingsClient:
                     object_=experimentation, annotation=UpdateAdminSettingsExperimentation, direction="write"
                 ),
                 "aggregationPeriod": aggregation_period,
+                "currency": currency,
             },
             headers={
                 "content-type": "application/json",
@@ -181,7 +186,7 @@ class AsyncRawSettingsClient:
 
     async def get(self, *, request_options: typing.Optional[RequestOptions] = None) -> AsyncHttpResponse[AdminSettings]:
         """
-        Get branding, experimentation, and aggregation settings.
+        Get branding, experimentation, aggregation and currency settings.
 
         Parameters
         ----------
@@ -246,10 +251,11 @@ class AsyncRawSettingsClient:
         branding: typing.Optional[UpdateAdminSettingsBranding] = OMIT,
         experimentation: typing.Optional[UpdateAdminSettingsExperimentation] = OMIT,
         aggregation_period: typing.Optional[AdminAggregationPeriod] = OMIT,
+        currency: typing.Optional[AdminCurrency] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[AdminSettings]:
         """
-        Update branding, experimentation, and aggregation settings.
+        Update branding, experimentation, aggregation and currency settings.
 
         Parameters
         ----------
@@ -258,6 +264,8 @@ class AsyncRawSettingsClient:
         experimentation : typing.Optional[UpdateAdminSettingsExperimentation]
 
         aggregation_period : typing.Optional[AdminAggregationPeriod]
+
+        currency : typing.Optional[AdminCurrency]
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -279,6 +287,7 @@ class AsyncRawSettingsClient:
                     object_=experimentation, annotation=UpdateAdminSettingsExperimentation, direction="write"
                 ),
                 "aggregationPeriod": aggregation_period,
+                "currency": currency,
             },
             headers={
                 "content-type": "application/json",

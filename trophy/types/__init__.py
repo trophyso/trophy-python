@@ -211,6 +211,7 @@ if typing.TYPE_CHECKING:
     from .metric_response import MetricResponse
     from .notification_channel import NotificationChannel
     from .notification_preferences import NotificationPreferences
+    from .objective_completion_response import ObjectiveCompletionResponse
     from .patch_points_boosts_request import PatchPointsBoostsRequest
     from .patch_points_boosts_request_item import PatchPointsBoostsRequestItem
     from .patch_points_boosts_request_item_rounding import PatchPointsBoostsRequestItemRounding
@@ -570,6 +571,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "MetricResponse": ".metric_response",
     "NotificationChannel": ".notification_channel",
     "NotificationPreferences": ".notification_preferences",
+    "ObjectiveCompletionResponse": ".objective_completion_response",
     "PatchPointsBoostsRequest": ".patch_points_boosts_request",
     "PatchPointsBoostsRequestItem": ".patch_points_boosts_request_item",
     "PatchPointsBoostsRequestItemRounding": ".patch_points_boosts_request_item_rounding",
@@ -945,6 +947,7 @@ __all__ = [
     "MetricResponse",
     "NotificationChannel",
     "NotificationPreferences",
+    "ObjectiveCompletionResponse",
     "PatchPointsBoostsRequest",
     "PatchPointsBoostsRequestItem",
     "PatchPointsBoostsRequestItemRounding",

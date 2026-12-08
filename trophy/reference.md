@@ -2585,6 +2585,97 @@ client.users.update_purchase(
 </dl>
 </details>
 
+<details><summary><code>client.users.<a href="src/trophy/users/client.py">complete_objective</a>(...) -> ObjectiveCompletionResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Mark an activation objective completed for a user.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from trophy import TrophyApi
+from trophy.environment import TrophyApiEnvironment
+
+client = TrophyApi(
+    api_key="<value>",
+    sdk_version="<X-SDK-VERSION>",
+    environment=TrophyApiEnvironment.PRODUCTION,
+)
+
+client.users.complete_objective(
+    id="user-123",
+    key="finish-onboarding",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `str` — The user's ID in your database.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**key:** `str` — The activation objective's key.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**completed_at:** `typing.Optional[str]` — When the user completed it, as an ISO 8601 date and time, for completions that happened before you report them. Not in the future. Without an offset, it's in the user's timezone. Now when left out.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.users.<a href="src/trophy/users/client.py">streak</a>(...) -> StreakResponse</code></summary>
 <dl>
 <dd>

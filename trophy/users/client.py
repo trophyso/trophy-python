@@ -988,7 +988,7 @@ class UsersClient:
         Returns
         -------
         ObjectiveCompletionResponse
-            Already completed. Returns the original completion.
+            The activation objective completion.
 
         Examples
         --------
@@ -2382,7 +2382,7 @@ class AsyncUsersClient:
         Returns
         -------
         ObjectiveCompletionResponse
-            Already completed. Returns the original completion.
+            The activation objective completion.
 
         Examples
         --------

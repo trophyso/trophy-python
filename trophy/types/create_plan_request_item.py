@@ -16,7 +16,7 @@ class CreatePlanRequestItem(UniversalBaseModel):
 
     key: str = pydantic.Field()
     """
-    A unique key for the plan, used to set subscriptions to it. 1–100 letters, numbers, hyphens or underscores, except `plural` and `singular`. Can't be changed.
+    A unique key for the plan, used when setting subscriptions. 1–100 letters, numbers, hyphens or underscores, except `plural` and `singular`. Can't be changed.
     """
 
     name: str = pydantic.Field()
@@ -31,7 +31,7 @@ class CreatePlanRequestItem(UniversalBaseModel):
 
     interval: typing.Optional[AdminPlanInterval] = pydantic.Field(default=None)
     """
-    How often the plan renews. Leave it out, or `null`, for a lifetime plan.
+    How often the plan renews. Leave out, or set to `null`, for a lifetime plan.
     """
 
     interval_count: typing_extensions.Annotated[

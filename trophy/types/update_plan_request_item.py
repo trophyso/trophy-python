@@ -26,7 +26,7 @@ class UpdatePlanRequestItem(UniversalBaseModel):
 
     price: typing.Optional[float] = pydantic.Field(default=None)
     """
-    The new price, or `null` to clear it.
+    The new price, or `null` to clear the price.
     """
 
     interval: typing.Optional[AdminPlanInterval] = pydantic.Field(default=None)

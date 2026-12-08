@@ -36,7 +36,7 @@ class RawSubscriptionsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[ListSubscriptionsResponse]:
         """
-        List a user's subscriptions, unexpired first, then newest first.
+        List a user's subscriptions.
 
         Parameters
         ----------
@@ -199,7 +199,7 @@ class RawSubscriptionsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[DeleteSubscriptionsResponse]:
         """
-        Delete subscriptions by ID. Their history is kept. Setting the same user and key again creates a new subscription with a new ID.
+        Delete subscriptions by ID.
 
         Parameters
         ----------
@@ -278,7 +278,7 @@ class AsyncRawSubscriptionsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[ListSubscriptionsResponse]:
         """
-        List a user's subscriptions, unexpired first, then newest first.
+        List a user's subscriptions.
 
         Parameters
         ----------
@@ -441,7 +441,7 @@ class AsyncRawSubscriptionsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[DeleteSubscriptionsResponse]:
         """
-        Delete subscriptions by ID. Their history is kept. Setting the same user and key again creates a new subscription with a new ID.
+        Delete subscriptions by ID.
 
         Parameters
         ----------

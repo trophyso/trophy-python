@@ -1867,7 +1867,7 @@ class RawUsersClient:
         Returns
         -------
         HttpResponse[ObjectiveCompletionResponse]
-            Already completed. Returns the original completion.
+            The activation objective completion.
         """
         _response = self._client_wrapper.httpx_client.request(
             f"users/{encode_path_param(id)}/objectives/{encode_path_param(key)}/complete",
@@ -4360,7 +4360,7 @@ class AsyncRawUsersClient:
         Returns
         -------
         AsyncHttpResponse[ObjectiveCompletionResponse]
-            Already completed. Returns the original completion.
+            The activation objective completion.
         """
         _response = await self._client_wrapper.httpx_client.request(
             f"users/{encode_path_param(id)}/objectives/{encode_path_param(key)}/complete",

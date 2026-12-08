@@ -5184,7 +5184,7 @@ client.admin.plans.delete(
 <dl>
 <dd>
 
-Update plans by ID. Fields you leave out don't change, and `key` can't be changed. Set `price` to `null` to clear it, or `interval` to `null` to make the plan lifetime.
+Update plans by ID. Fields you leave out don't change, and `key` can't be changed. Set `price` to `null` to clear the price, or `interval` to `null` to make the plan lifetime.
 </dd>
 </dl>
 </dd>
@@ -5344,7 +5344,7 @@ client.admin.plans.get(
 <dl>
 <dd>
 
-List a user's subscriptions, unexpired first, then newest first.
+List a user's subscriptions.
 </dd>
 </dl>
 </dd>
@@ -5521,7 +5521,7 @@ client.admin.subscriptions.set(
 <dl>
 <dd>
 
-Delete subscriptions by ID. Their history is kept. Setting the same user and key again creates a new subscription with a new ID.
+Delete subscriptions by ID.
 </dd>
 </dl>
 </dd>

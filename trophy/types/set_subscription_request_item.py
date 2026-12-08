@@ -13,7 +13,7 @@ from .admin_subscription_status import AdminSubscriptionStatus
 
 class SetSubscriptionRequestItem(UniversalBaseModel):
     """
-    A subscription as it is now. Fields you leave out reset to their defaults. Times are ISO 8601; without an offset, they're in the user's timezone.
+    The subscription's current state. Fields you leave out reset to their defaults. Times are ISO 8601; without an offset, they're in the user's timezone.
     """
 
     user_id: typing_extensions.Annotated[
@@ -34,20 +34,19 @@ class SetSubscriptionRequestItem(UniversalBaseModel):
     status: AdminSubscriptionStatus
     product: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Your product ID, like your payment provider's.
+    The product ID, usually from your billing provider.
     """
 
     will_renew: typing_extensions.Annotated[
         typing.Optional[bool],
         FieldMetadata(alias="willRenew"),
         pydantic.Field(
-            alias="willRenew",
-            description="Whether it renews at the end of the billing period. Set it to `false` once the user cancels. Defaults to `true`, or `false` for expired and lifetime subscriptions.",
+            alias="willRenew", description="Whether the subscription will renew at the end of the billing period."
         ),
     ] = None
     interval: typing.Optional[AdminPlanInterval] = pydantic.Field(default=None)
     """
-    How often it renews. Defaults to the plan's. `null` makes it lifetime, which can't have a `periodEndsAt`, be `trialing` or renew.
+    How often the subscription renews. Defaults to the plan's. `null` makes the subscription lifetime, which can't have a `periodEndsAt`, be `trialing` or renew.
     """
 
     interval_count: typing_extensions.Annotated[
@@ -71,7 +70,10 @@ class SetSubscriptionRequestItem(UniversalBaseModel):
     started_at: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="startedAt"),
-        pydantic.Field(alias="startedAt", description="When it started. Defaults to when it was first set."),
+        pydantic.Field(
+            alias="startedAt",
+            description="When the subscription started. Defaults to when the subscription was first set.",
+        ),
     ] = None
     trial_ends_at: typing_extensions.Annotated[
         typing.Optional[str],
@@ -90,7 +92,7 @@ class SetSubscriptionRequestItem(UniversalBaseModel):
         FieldMetadata(alias="endedAt"),
         pydantic.Field(
             alias="endedAt",
-            description="When it ended. Only for expired subscriptions. Defaults to when it became expired.",
+            description="When the subscription ended. Only for expired subscriptions. Defaults to when the subscription became expired.",
         ),
     ] = None
     amount: typing.Optional[float] = pydantic.Field(default=None)

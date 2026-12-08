@@ -170,7 +170,7 @@ class PlansClient:
         self, *, request: UpdatePlansRequest, request_options: typing.Optional[RequestOptions] = None
     ) -> UpdatePlansResponse:
         """
-        Update plans by ID. Fields you leave out don't change, and `key` can't be changed. Set `price` to `null` to clear it, or `interval` to `null` to make the plan lifetime.
+        Update plans by ID. Fields you leave out don't change, and `key` can't be changed. Set `price` to `null` to clear the price, or `interval` to `null` to make the plan lifetime.
 
         Parameters
         ----------
@@ -422,7 +422,7 @@ class AsyncPlansClient:
         self, *, request: UpdatePlansRequest, request_options: typing.Optional[RequestOptions] = None
     ) -> UpdatePlansResponse:
         """
-        Update plans by ID. Fields you leave out don't change, and `key` can't be changed. Set `price` to `null` to clear it, or `interval` to `null` to make the plan lifetime.
+        Update plans by ID. Fields you leave out don't change, and `key` can't be changed. Set `price` to `null` to clear the price, or `interval` to `null` to make the plan lifetime.
 
         Parameters
         ----------

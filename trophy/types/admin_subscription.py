@@ -38,7 +38,7 @@ class AdminSubscription(UniversalBaseModel):
 
     product: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Your product ID, like your payment provider's.
+    The product ID, usually from your billing provider.
     """
 
     status: AdminSubscriptionStatus
@@ -46,13 +46,12 @@ class AdminSubscription(UniversalBaseModel):
         bool,
         FieldMetadata(alias="willRenew"),
         pydantic.Field(
-            alias="willRenew",
-            description="Whether it renews at the end of the billing period. `false` once the user cancels.",
+            alias="willRenew", description="Whether the subscription will renew at the end of the billing period."
         ),
     ]
     interval: typing.Optional[AdminPlanInterval] = pydantic.Field(default=None)
     """
-    How often it renews; `null` for lifetime.
+    How often the subscription renews; `null` for lifetime.
     """
 
     interval_count: typing_extensions.Annotated[
@@ -73,7 +72,9 @@ class AdminSubscription(UniversalBaseModel):
     """
 
     started_at: typing_extensions.Annotated[
-        dt.datetime, FieldMetadata(alias="startedAt"), pydantic.Field(alias="startedAt", description="When it started.")
+        dt.datetime,
+        FieldMetadata(alias="startedAt"),
+        pydantic.Field(alias="startedAt", description="When the subscription started."),
     ]
     trial_ends_at: typing_extensions.Annotated[
         typing.Optional[dt.datetime],
@@ -88,7 +89,7 @@ class AdminSubscription(UniversalBaseModel):
     ended_at: typing_extensions.Annotated[
         typing.Optional[dt.datetime],
         FieldMetadata(alias="endedAt"),
-        pydantic.Field(alias="endedAt", description="When it ended. Only set for expired subscriptions."),
+        pydantic.Field(alias="endedAt", description="When the subscription ended. Only set for expired subscriptions."),
     ] = None
     created: dt.datetime = pydantic.Field()
     """

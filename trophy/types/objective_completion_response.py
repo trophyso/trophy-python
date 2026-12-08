@@ -10,10 +10,6 @@ from ..core.serialization import FieldMetadata
 
 
 class ObjectiveCompletionResponse(UniversalBaseModel):
-    """
-    An activation objective completed for a user.
-    """
-
     key: str = pydantic.Field()
     """
     The objective's key.

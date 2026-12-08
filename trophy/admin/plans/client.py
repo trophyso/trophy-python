@@ -40,7 +40,7 @@ class PlansClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> ListPlansResponse:
         """
-        List plans that aren't archived, oldest first.
+        List plans, oldest first. Deleted plans aren't included.
 
         Parameters
         ----------
@@ -79,7 +79,7 @@ class PlansClient:
         self, *, request: CreatePlansRequest, request_options: typing.Optional[RequestOptions] = None
     ) -> CreatePlansResponse:
         """
-        Create plans. A key that a plan that isn't archived has is an issue.
+        Create plans. Each key must be unique among your plans.
 
         Parameters
         ----------
@@ -109,6 +109,7 @@ class PlansClient:
                     name="Pro",
                     price=10.0,
                     interval="month",
+                    worth=120.0,
                 ),
                 CreatePlanRequestItem(
                     key="quarterly",
@@ -131,7 +132,7 @@ class PlansClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> DeletePlansResponse:
         """
-        Delete plans by ID. A deleted plan is archived: its key can be used by a new plan, and subscriptions to it have no plan.
+        Delete plans by ID. Subscriptions to a deleted plan stay, with `plan` set to `null`.
 
         Parameters
         ----------
@@ -169,7 +170,7 @@ class PlansClient:
         self, *, request: UpdatePlansRequest, request_options: typing.Optional[RequestOptions] = None
     ) -> UpdatePlansResponse:
         """
-        Update plans by ID. Fields left out stay as they are. `null` clears `price` or `worth`, or `interval` with its `intervalCount`. Setting an interval sets `intervalCount` to 1 unless it's given. `key` can't be changed.
+        Update plans by ID. Fields you leave out don't change, and `key` can't be changed. Set `price` to `null` to clear it, or `interval` to `null` to make the plan lifetime.
 
         Parameters
         ----------
@@ -202,6 +203,7 @@ class PlansClient:
                 ),
                 UpdatePlanRequestItem(
                     id="550e8400-e29b-41d4-a716-446655440001",
+                    worth=150.0,
                 ),
             ],
         )
@@ -266,7 +268,7 @@ class AsyncPlansClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> ListPlansResponse:
         """
-        List plans that aren't archived, oldest first.
+        List plans, oldest first. Deleted plans aren't included.
 
         Parameters
         ----------
@@ -313,7 +315,7 @@ class AsyncPlansClient:
         self, *, request: CreatePlansRequest, request_options: typing.Optional[RequestOptions] = None
     ) -> CreatePlansResponse:
         """
-        Create plans. A key that a plan that isn't archived has is an issue.
+        Create plans. Each key must be unique among your plans.
 
         Parameters
         ----------
@@ -348,6 +350,7 @@ class AsyncPlansClient:
                         name="Pro",
                         price=10.0,
                         interval="month",
+                        worth=120.0,
                     ),
                     CreatePlanRequestItem(
                         key="quarterly",
@@ -373,7 +376,7 @@ class AsyncPlansClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> DeletePlansResponse:
         """
-        Delete plans by ID. A deleted plan is archived: its key can be used by a new plan, and subscriptions to it have no plan.
+        Delete plans by ID. Subscriptions to a deleted plan stay, with `plan` set to `null`.
 
         Parameters
         ----------
@@ -419,7 +422,7 @@ class AsyncPlansClient:
         self, *, request: UpdatePlansRequest, request_options: typing.Optional[RequestOptions] = None
     ) -> UpdatePlansResponse:
         """
-        Update plans by ID. Fields left out stay as they are. `null` clears `price` or `worth`, or `interval` with its `intervalCount`. Setting an interval sets `intervalCount` to 1 unless it's given. `key` can't be changed.
+        Update plans by ID. Fields you leave out don't change, and `key` can't be changed. Set `price` to `null` to clear it, or `interval` to `null` to make the plan lifetime.
 
         Parameters
         ----------
@@ -457,6 +460,7 @@ class AsyncPlansClient:
                     ),
                     UpdatePlanRequestItem(
                         id="550e8400-e29b-41d4-a716-446655440001",
+                        worth=150.0,
                     ),
                 ],
             )

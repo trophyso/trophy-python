@@ -11,12 +11,12 @@ from .admin_plan_interval import AdminPlanInterval
 
 class CreatePlanRequestItem(UniversalBaseModel):
     """
-    A plan to create. Prices and worths are in the settings' `currency`.
+    A plan to create. Amounts are in your settings' `currency`.
     """
 
     key: str = pydantic.Field()
     """
-    The plan key, unique among plans that aren't archived. 1-100 letters, numbers, hyphens or underscores; not `plural` or `singular`. It can't be changed.
+    A unique key for the plan, used to set subscriptions to it. 1–100 letters, numbers, hyphens or underscores, except `plural` and `singular`. Can't be changed.
     """
 
     name: str = pydantic.Field()
@@ -26,12 +26,12 @@ class CreatePlanRequestItem(UniversalBaseModel):
 
     price: typing.Optional[float] = pydantic.Field(default=None)
     """
-    The price per `intervalCount` intervals, or per lifetime purchase without an interval.
+    The price per billing period, or the one-time price of a lifetime plan.
     """
 
     interval: typing.Optional[AdminPlanInterval] = pydantic.Field(default=None)
     """
-    The unit of the billing period. Leave it out, or `null`, for a lifetime plan.
+    How often the plan renews. Leave it out, or `null`, for a lifetime plan.
     """
 
     interval_count: typing_extensions.Annotated[
@@ -39,12 +39,12 @@ class CreatePlanRequestItem(UniversalBaseModel):
         FieldMetadata(alias="intervalCount"),
         pydantic.Field(
             alias="intervalCount",
-            description="How many intervals a billing period is, like 3 months for a quarterly plan. Defaults to 1 with an interval; needs an interval.",
+            description="How many intervals make one billing period, like 3 with `interval: month` for a quarterly plan. Defaults to 1. Needs an `interval`.",
         ),
     ] = None
-    worth: typing.Optional[float] = pydantic.Field(default=None)
+    worth: float = pydantic.Field()
     """
-    What a user subscribing to the plan is worth, like its lifetime value. Without one, its worth is a year of its price.
+    What a subscriber to the plan is worth to you, like their lifetime value (LTV).
     """
 
     if IS_PYDANTIC_V2:

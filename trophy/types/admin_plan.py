@@ -11,44 +11,44 @@ from .admin_plan_interval import AdminPlanInterval
 
 class AdminPlan(UniversalBaseModel):
     """
-    A plan. Prices and worths are in the settings' `currency`.
+    A plan. Amounts are in your settings' `currency`.
     """
 
     id: str = pydantic.Field()
     """
-    The UUID of the plan.
+    The plan's ID.
     """
 
     key: str = pydantic.Field()
     """
-    The plan key.
+    The plan's key.
     """
 
     name: str = pydantic.Field()
     """
-    The plan name.
+    The plan's name.
     """
 
     price: typing.Optional[float] = pydantic.Field(default=None)
     """
-    The price per `intervalCount` intervals, or per lifetime purchase without an interval.
+    The price per billing period, or the one-time price of a lifetime plan.
     """
 
     interval: typing.Optional[AdminPlanInterval] = pydantic.Field(default=None)
     """
-    The unit of the billing period; `null` for a lifetime plan.
+    How often the plan renews; `null` for a lifetime plan.
     """
 
     interval_count: typing_extensions.Annotated[
         typing.Optional[int],
         FieldMetadata(alias="intervalCount"),
         pydantic.Field(
-            alias="intervalCount", description="How many intervals a billing period is; `null` for a lifetime plan."
+            alias="intervalCount", description="How many intervals make one billing period; `null` for a lifetime plan."
         ),
     ] = None
-    worth: typing.Optional[float] = pydantic.Field(default=None)
+    worth: float = pydantic.Field()
     """
-    What a user subscribing to the plan is worth; `null` for a year of its price.
+    What a subscriber to the plan is worth to you, like their lifetime value (LTV).
     """
 
     if IS_PYDANTIC_V2:

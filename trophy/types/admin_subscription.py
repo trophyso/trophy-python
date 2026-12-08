@@ -7,20 +7,25 @@ import pydantic
 import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
-from .subscription_interval import SubscriptionInterval
-from .subscription_status import SubscriptionStatus
+from .admin_plan_interval import AdminPlanInterval
+from .admin_subscription_status import AdminSubscriptionStatus
 
 
-class SubscriptionResponse(UniversalBaseModel):
+class AdminSubscription(UniversalBaseModel):
     """
     A user's subscription to one of your plans.
     """
 
     id: str = pydantic.Field()
     """
-    The subscription's unique ID. A subscription deleted and created again with the same key gets a new one.
+    The subscription's ID.
     """
 
+    user_id: typing_extensions.Annotated[
+        str,
+        FieldMetadata(alias="userId"),
+        pydantic.Field(alias="userId", description="The user's ID in your database."),
+    ]
     key: str = pydantic.Field()
     """
     The subscription's key, unique per user.
@@ -28,43 +33,43 @@ class SubscriptionResponse(UniversalBaseModel):
 
     plan: typing.Optional[str] = pydantic.Field(default=None)
     """
-    The key of the plan it's for, or null if the plan was deleted.
+    The plan's key, or `null` if the plan was deleted.
     """
 
     product: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Your product's ID, like your payment provider's, or null.
+    Your product ID, like your payment provider's.
     """
 
-    status: SubscriptionStatus
+    status: AdminSubscriptionStatus
     will_renew: typing_extensions.Annotated[
         bool,
         FieldMetadata(alias="willRenew"),
         pydantic.Field(
-            alias="willRenew", description="Whether it renews at the end of its period; false once the user cancels."
+            alias="willRenew",
+            description="Whether it renews at the end of the billing period. `false` once the user cancels.",
         ),
     ]
-    interval: typing.Optional[SubscriptionInterval] = pydantic.Field(default=None)
+    interval: typing.Optional[AdminPlanInterval] = pydantic.Field(default=None)
     """
-    The unit of its billing period, or null for a lifetime purchase.
+    How often it renews; `null` for lifetime.
     """
 
     interval_count: typing_extensions.Annotated[
         typing.Optional[int],
         FieldMetadata(alias="intervalCount"),
         pydantic.Field(
-            alias="intervalCount",
-            description="How many intervals each period is, like 3 for quarterly, or null for a lifetime purchase.",
+            alias="intervalCount", description="How many intervals make one billing period; `null` for lifetime."
         ),
     ] = None
     price: typing.Optional[float] = pydantic.Field(default=None)
     """
-    Its price per period, in `currency`, or null.
+    The price per billing period, in `currency`.
     """
 
     currency: typing.Optional[str] = pydantic.Field(default=None)
     """
-    The ISO 4217 code of its price.
+    The currency of `price`, as an ISO 4217 code.
     """
 
     started_at: typing_extensions.Annotated[
@@ -73,17 +78,17 @@ class SubscriptionResponse(UniversalBaseModel):
     trial_ends_at: typing_extensions.Annotated[
         typing.Optional[dt.datetime],
         FieldMetadata(alias="trialEndsAt"),
-        pydantic.Field(alias="trialEndsAt", description="When its trial ends, or null."),
+        pydantic.Field(alias="trialEndsAt", description="When the trial ends."),
     ] = None
     period_ends_at: typing_extensions.Annotated[
         typing.Optional[dt.datetime],
         FieldMetadata(alias="periodEndsAt"),
-        pydantic.Field(alias="periodEndsAt", description="When it renews or ends, or null."),
+        pydantic.Field(alias="periodEndsAt", description="When the current billing period ends."),
     ] = None
     ended_at: typing_extensions.Annotated[
         typing.Optional[dt.datetime],
         FieldMetadata(alias="endedAt"),
-        pydantic.Field(alias="endedAt", description="When it ended, for an expired subscription; null otherwise."),
+        pydantic.Field(alias="endedAt", description="When it ended. Only set for expired subscriptions."),
     ] = None
     created: dt.datetime = pydantic.Field()
     """

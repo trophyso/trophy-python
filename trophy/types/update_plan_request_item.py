@@ -11,40 +11,37 @@ from .admin_plan_interval import AdminPlanInterval
 
 class UpdatePlanRequestItem(UniversalBaseModel):
     """
-    A plan update. `id` is required; fields left out stay as they are. `key` cannot be changed through this endpoint.
+    Changes to a plan. Fields you leave out don't change.
     """
 
     id: str = pydantic.Field()
     """
-    The UUID of the plan to update.
+    The plan's ID.
     """
 
     name: typing.Optional[str] = pydantic.Field(default=None)
     """
-    The updated plan name.
+    The new name.
     """
 
     price: typing.Optional[float] = pydantic.Field(default=None)
     """
-    The updated price, or `null` to clear it.
+    The new price, or `null` to clear it.
     """
 
     interval: typing.Optional[AdminPlanInterval] = pydantic.Field(default=None)
     """
-    The updated interval, which sets `intervalCount` to 1 unless it's given, or `null` to make the plan lifetime and clear `intervalCount`.
+    The new interval, which resets `intervalCount` to 1 unless you send one. `null` makes the plan lifetime.
     """
 
     interval_count: typing_extensions.Annotated[
         typing.Optional[int],
         FieldMetadata(alias="intervalCount"),
-        pydantic.Field(
-            alias="intervalCount",
-            description="The updated interval count. Needs an interval; `null` only with `interval` set to `null`.",
-        ),
+        pydantic.Field(alias="intervalCount", description="The new interval count. Needs an interval."),
     ] = None
     worth: typing.Optional[float] = pydantic.Field(default=None)
     """
-    The updated worth, or `null` to clear it.
+    The new worth (LTV).
     """
 
     if IS_PYDANTIC_V2:

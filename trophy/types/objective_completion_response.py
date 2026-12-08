@@ -27,7 +27,7 @@ class ObjectiveCompletionResponse(UniversalBaseModel):
     completed_at: typing_extensions.Annotated[
         dt.datetime,
         FieldMetadata(alias="completedAt"),
-        pydantic.Field(alias="completedAt", description="When the user completed it."),
+        pydantic.Field(alias="completedAt", description="When the user completed the objective."),
     ]
 
     if IS_PYDANTIC_V2:

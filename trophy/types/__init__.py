@@ -68,6 +68,8 @@ if typing.TYPE_CHECKING:
     from .admin_streak_frequency import AdminStreakFrequency
     from .admin_streak_pause import AdminStreakPause
     from .admin_streak_pause_status import AdminStreakPauseStatus
+    from .admin_subscription import AdminSubscription
+    from .admin_subscription_status import AdminSubscriptionStatus
     from .admin_tenant import AdminTenant
     from .admin_tenant_status import AdminTenantStatus
     from .base_streak_response import BaseStreakResponse
@@ -157,7 +159,6 @@ if typing.TYPE_CHECKING:
     from .created_application_key import CreatedApplicationKey
     from .created_metric import CreatedMetric
     from .created_metric_unit_type import CreatedMetricUnitType
-    from .currency import Currency
     from .delete_achievements_response import DeleteAchievementsResponse
     from .delete_application_keys_response import DeleteApplicationKeysResponse
     from .delete_attributes_response import DeleteAttributesResponse
@@ -171,6 +172,7 @@ if typing.TYPE_CHECKING:
     from .delete_reward_triggers_response import DeleteRewardTriggersResponse
     from .delete_rewards_response import DeleteRewardsResponse
     from .delete_streak_pauses_response import DeleteStreakPausesResponse
+    from .delete_subscriptions_response import DeleteSubscriptionsResponse
     from .delete_tenants_response import DeleteTenantsResponse
     from .deleted_resource import DeletedResource
     from .error_body import ErrorBody
@@ -200,6 +202,7 @@ if typing.TYPE_CHECKING:
     from .list_points_triggers_response import ListPointsTriggersResponse
     from .list_reward_triggers_response import ListRewardTriggersResponse
     from .list_rewards_response import ListRewardsResponse
+    from .list_subscriptions_response import ListSubscriptionsResponse
     from .list_tenants_response import ListTenantsResponse
     from .messaging_preferences import MessagingPreferences
     from .metric_event_leaderboard_response import MetricEventLeaderboardResponse
@@ -254,7 +257,6 @@ if typing.TYPE_CHECKING:
     from .points_trigger_time_unit import PointsTriggerTimeUnit
     from .points_trigger_type import PointsTriggerType
     from .points_trigger_user_attributes_item import PointsTriggerUserAttributesItem
-    from .purchase_response import PurchaseResponse
     from .redeem_reward_response import RedeemRewardResponse
     from .redeemed_reward import RedeemedReward
     from .reset_streaks_response import ResetStreaksResponse
@@ -264,6 +266,9 @@ if typing.TYPE_CHECKING:
     from .reward_webhook_event import RewardWebhookEvent
     from .reward_webhook_event_redemption import RewardWebhookEventRedemption
     from .reward_webhook_event_type import RewardWebhookEventType
+    from .set_subscription_request_item import SetSubscriptionRequestItem
+    from .set_subscriptions_request import SetSubscriptionsRequest
+    from .set_subscriptions_response import SetSubscriptionsResponse
     from .streak_evaluation_mode_preference import StreakEvaluationModePreference
     from .streak_frequency import StreakFrequency
     from .streak_metric_preference import StreakMetricPreference
@@ -274,9 +279,6 @@ if typing.TYPE_CHECKING:
     from .streak_settings import StreakSettings
     from .streak_settings_freezes import StreakSettingsFreezes
     from .streak_settings_metric import StreakSettingsMetric
-    from .subscription_interval import SubscriptionInterval
-    from .subscription_response import SubscriptionResponse
-    from .subscription_status import SubscriptionStatus
     from .update_achievement_request_item import UpdateAchievementRequestItem
     from .update_achievement_request_item_badge import UpdateAchievementRequestItemBadge
     from .update_achievement_request_item_event_attributes_item import UpdateAchievementRequestItemEventAttributesItem
@@ -438,6 +440,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AdminStreakFrequency": ".admin_streak_frequency",
     "AdminStreakPause": ".admin_streak_pause",
     "AdminStreakPauseStatus": ".admin_streak_pause_status",
+    "AdminSubscription": ".admin_subscription",
+    "AdminSubscriptionStatus": ".admin_subscription_status",
     "AdminTenant": ".admin_tenant",
     "AdminTenantStatus": ".admin_tenant_status",
     "BaseStreakResponse": ".base_streak_response",
@@ -519,7 +523,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreatedApplicationKey": ".created_application_key",
     "CreatedMetric": ".created_metric",
     "CreatedMetricUnitType": ".created_metric_unit_type",
-    "Currency": ".currency",
     "DeleteAchievementsResponse": ".delete_achievements_response",
     "DeleteApplicationKeysResponse": ".delete_application_keys_response",
     "DeleteAttributesResponse": ".delete_attributes_response",
@@ -533,6 +536,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "DeleteRewardTriggersResponse": ".delete_reward_triggers_response",
     "DeleteRewardsResponse": ".delete_rewards_response",
     "DeleteStreakPausesResponse": ".delete_streak_pauses_response",
+    "DeleteSubscriptionsResponse": ".delete_subscriptions_response",
     "DeleteTenantsResponse": ".delete_tenants_response",
     "DeletedResource": ".deleted_resource",
     "ErrorBody": ".error_body",
@@ -562,6 +566,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListPointsTriggersResponse": ".list_points_triggers_response",
     "ListRewardTriggersResponse": ".list_reward_triggers_response",
     "ListRewardsResponse": ".list_rewards_response",
+    "ListSubscriptionsResponse": ".list_subscriptions_response",
     "ListTenantsResponse": ".list_tenants_response",
     "MessagingPreferences": ".messaging_preferences",
     "MetricEventLeaderboardResponse": ".metric_event_leaderboard_response",
@@ -610,7 +615,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PointsTriggerTimeUnit": ".points_trigger_time_unit",
     "PointsTriggerType": ".points_trigger_type",
     "PointsTriggerUserAttributesItem": ".points_trigger_user_attributes_item",
-    "PurchaseResponse": ".purchase_response",
     "RedeemRewardResponse": ".redeem_reward_response",
     "RedeemedReward": ".redeemed_reward",
     "ResetStreaksResponse": ".reset_streaks_response",
@@ -620,6 +624,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "RewardWebhookEvent": ".reward_webhook_event",
     "RewardWebhookEventRedemption": ".reward_webhook_event_redemption",
     "RewardWebhookEventType": ".reward_webhook_event_type",
+    "SetSubscriptionRequestItem": ".set_subscription_request_item",
+    "SetSubscriptionsRequest": ".set_subscriptions_request",
+    "SetSubscriptionsResponse": ".set_subscriptions_response",
     "StreakEvaluationModePreference": ".streak_evaluation_mode_preference",
     "StreakFrequency": ".streak_frequency",
     "StreakMetricPreference": ".streak_metric_preference",
@@ -630,9 +637,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "StreakSettings": ".streak_settings",
     "StreakSettingsFreezes": ".streak_settings_freezes",
     "StreakSettingsMetric": ".streak_settings_metric",
-    "SubscriptionInterval": ".subscription_interval",
-    "SubscriptionResponse": ".subscription_response",
-    "SubscriptionStatus": ".subscription_status",
     "UpdateAchievementRequestItem": ".update_achievement_request_item",
     "UpdateAchievementRequestItemBadge": ".update_achievement_request_item_badge",
     "UpdateAchievementRequestItemEventAttributesItem": ".update_achievement_request_item_event_attributes_item",
@@ -814,6 +818,8 @@ __all__ = [
     "AdminStreakFrequency",
     "AdminStreakPause",
     "AdminStreakPauseStatus",
+    "AdminSubscription",
+    "AdminSubscriptionStatus",
     "AdminTenant",
     "AdminTenantStatus",
     "BaseStreakResponse",
@@ -895,7 +901,6 @@ __all__ = [
     "CreatedApplicationKey",
     "CreatedMetric",
     "CreatedMetricUnitType",
-    "Currency",
     "DeleteAchievementsResponse",
     "DeleteApplicationKeysResponse",
     "DeleteAttributesResponse",
@@ -909,6 +914,7 @@ __all__ = [
     "DeleteRewardTriggersResponse",
     "DeleteRewardsResponse",
     "DeleteStreakPausesResponse",
+    "DeleteSubscriptionsResponse",
     "DeleteTenantsResponse",
     "DeletedResource",
     "ErrorBody",
@@ -938,6 +944,7 @@ __all__ = [
     "ListPointsTriggersResponse",
     "ListRewardTriggersResponse",
     "ListRewardsResponse",
+    "ListSubscriptionsResponse",
     "ListTenantsResponse",
     "MessagingPreferences",
     "MetricEventLeaderboardResponse",
@@ -986,7 +993,6 @@ __all__ = [
     "PointsTriggerTimeUnit",
     "PointsTriggerType",
     "PointsTriggerUserAttributesItem",
-    "PurchaseResponse",
     "RedeemRewardResponse",
     "RedeemedReward",
     "ResetStreaksResponse",
@@ -996,6 +1002,9 @@ __all__ = [
     "RewardWebhookEvent",
     "RewardWebhookEventRedemption",
     "RewardWebhookEventType",
+    "SetSubscriptionRequestItem",
+    "SetSubscriptionsRequest",
+    "SetSubscriptionsResponse",
     "StreakEvaluationModePreference",
     "StreakFrequency",
     "StreakMetricPreference",
@@ -1006,9 +1015,6 @@ __all__ = [
     "StreakSettings",
     "StreakSettingsFreezes",
     "StreakSettingsMetric",
-    "SubscriptionInterval",
-    "SubscriptionResponse",
-    "SubscriptionStatus",
     "UpdateAchievementRequestItem",
     "UpdateAchievementRequestItemBadge",
     "UpdateAchievementRequestItemEventAttributesItem",

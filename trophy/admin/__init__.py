@@ -18,6 +18,7 @@ if typing.TYPE_CHECKING:
         rewards,
         settings,
         streaks,
+        subscriptions,
         tenants,
     )
     from .streaks import ResetStreaksRequestUsersItem, RestoreStreaksRequestUsersItem
@@ -35,6 +36,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "rewards": ".rewards",
     "settings": ".settings",
     "streaks": ".streaks",
+    "subscriptions": ".subscriptions",
     "tenants": ".tenants",
 }
 
@@ -74,5 +76,6 @@ __all__ = [
     "rewards",
     "settings",
     "streaks",
+    "subscriptions",
     "tenants",
 ]

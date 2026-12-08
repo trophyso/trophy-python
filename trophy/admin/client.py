@@ -19,6 +19,7 @@ if typing.TYPE_CHECKING:
     from .rewards.client import AsyncRewardsClient, RewardsClient
     from .settings.client import AsyncSettingsClient, SettingsClient
     from .streaks.client import AsyncStreaksClient, StreaksClient
+    from .subscriptions.client import AsyncSubscriptionsClient, SubscriptionsClient
     from .tenants.client import AsyncTenantsClient, TenantsClient
 
 
@@ -31,6 +32,7 @@ class AdminClient:
         self._rewards: typing.Optional[RewardsClient] = None
         self._metrics: typing.Optional[MetricsClient] = None
         self._plans: typing.Optional[PlansClient] = None
+        self._subscriptions: typing.Optional[SubscriptionsClient] = None
         self._leaderboards: typing.Optional[LeaderboardsClient] = None
         self._streaks: typing.Optional[StreaksClient] = None
         self._settings: typing.Optional[SettingsClient] = None
@@ -89,6 +91,14 @@ class AdminClient:
 
             self._plans = PlansClient(client_wrapper=self._client_wrapper)
         return self._plans
+
+    @property
+    def subscriptions(self):
+        if self._subscriptions is None:
+            from .subscriptions.client import SubscriptionsClient  # noqa: E402
+
+            self._subscriptions = SubscriptionsClient(client_wrapper=self._client_wrapper)
+        return self._subscriptions
 
     @property
     def leaderboards(self):
@@ -156,6 +166,7 @@ class AsyncAdminClient:
         self._rewards: typing.Optional[AsyncRewardsClient] = None
         self._metrics: typing.Optional[AsyncMetricsClient] = None
         self._plans: typing.Optional[AsyncPlansClient] = None
+        self._subscriptions: typing.Optional[AsyncSubscriptionsClient] = None
         self._leaderboards: typing.Optional[AsyncLeaderboardsClient] = None
         self._streaks: typing.Optional[AsyncStreaksClient] = None
         self._settings: typing.Optional[AsyncSettingsClient] = None
@@ -214,6 +225,14 @@ class AsyncAdminClient:
 
             self._plans = AsyncPlansClient(client_wrapper=self._client_wrapper)
         return self._plans
+
+    @property
+    def subscriptions(self):
+        if self._subscriptions is None:
+            from .subscriptions.client import AsyncSubscriptionsClient  # noqa: E402
+
+            self._subscriptions = AsyncSubscriptionsClient(client_wrapper=self._client_wrapper)
+        return self._subscriptions
 
     @property
     def leaderboards(self):

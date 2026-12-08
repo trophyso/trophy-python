@@ -39,7 +39,7 @@ class RawPlansClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[ListPlansResponse]:
         """
-        List plans that aren't archived, oldest first.
+        List plans, oldest first. Deleted plans aren't included.
 
         Parameters
         ----------
@@ -112,7 +112,7 @@ class RawPlansClient:
         self, *, request: CreatePlansRequest, request_options: typing.Optional[RequestOptions] = None
     ) -> HttpResponse[CreatePlansResponse]:
         """
-        Create plans. A key that a plan that isn't archived has is an issue.
+        Create plans. Each key must be unique among your plans.
 
         Parameters
         ----------
@@ -187,7 +187,7 @@ class RawPlansClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[DeletePlansResponse]:
         """
-        Delete plans by ID. A deleted plan is archived: its key can be used by a new plan, and subscriptions to it have no plan.
+        Delete plans by ID. Subscriptions to a deleted plan stay, with `plan` set to `null`.
 
         Parameters
         ----------
@@ -256,7 +256,7 @@ class RawPlansClient:
         self, *, request: UpdatePlansRequest, request_options: typing.Optional[RequestOptions] = None
     ) -> HttpResponse[UpdatePlansResponse]:
         """
-        Update plans by ID. Fields left out stay as they are. `null` clears `price` or `worth`, or `interval` with its `intervalCount`. Setting an interval sets `intervalCount` to 1 unless it's given. `key` can't be changed.
+        Update plans by ID. Fields you leave out don't change, and `key` can't be changed. Set `price` to `null` to clear it, or `interval` to `null` to make the plan lifetime.
 
         Parameters
         ----------
@@ -412,7 +412,7 @@ class AsyncRawPlansClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[ListPlansResponse]:
         """
-        List plans that aren't archived, oldest first.
+        List plans, oldest first. Deleted plans aren't included.
 
         Parameters
         ----------
@@ -485,7 +485,7 @@ class AsyncRawPlansClient:
         self, *, request: CreatePlansRequest, request_options: typing.Optional[RequestOptions] = None
     ) -> AsyncHttpResponse[CreatePlansResponse]:
         """
-        Create plans. A key that a plan that isn't archived has is an issue.
+        Create plans. Each key must be unique among your plans.
 
         Parameters
         ----------
@@ -560,7 +560,7 @@ class AsyncRawPlansClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[DeletePlansResponse]:
         """
-        Delete plans by ID. A deleted plan is archived: its key can be used by a new plan, and subscriptions to it have no plan.
+        Delete plans by ID. Subscriptions to a deleted plan stay, with `plan` set to `null`.
 
         Parameters
         ----------
@@ -629,7 +629,7 @@ class AsyncRawPlansClient:
         self, *, request: UpdatePlansRequest, request_options: typing.Optional[RequestOptions] = None
     ) -> AsyncHttpResponse[UpdatePlansResponse]:
         """
-        Update plans by ID. Fields left out stay as they are. `null` clears `price` or `worth`, or `interval` with its `intervalCount`. Setting an interval sets `intervalCount` to 1 unless it's given. `key` can't be changed.
+        Update plans by ID. Fields you leave out don't change, and `key` can't be changed. Set `price` to `null` to clear it, or `interval` to `null` to make the plan lifetime.
 
         Parameters
         ----------

@@ -39,7 +39,7 @@ class RawPlansClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[ListPlansResponse]:
         """
-        List plans, oldest first. Deleted plans aren't included.
+        List plans.
 
         Parameters
         ----------
@@ -112,7 +112,7 @@ class RawPlansClient:
         self, *, request: CreatePlansRequest, request_options: typing.Optional[RequestOptions] = None
     ) -> HttpResponse[CreatePlansResponse]:
         """
-        Create plans. Each key must be unique among your plans.
+        Create plans.
 
         Parameters
         ----------
@@ -256,7 +256,7 @@ class RawPlansClient:
         self, *, request: UpdatePlansRequest, request_options: typing.Optional[RequestOptions] = None
     ) -> HttpResponse[UpdatePlansResponse]:
         """
-        Update plans by ID. Fields you leave out don't change, and `key` can't be changed. Set `price` to `null` to clear the price, or `interval` to `null` to make the plan lifetime.
+        Update plans by ID. Fields you leave out don't change.
 
         Parameters
         ----------
@@ -412,7 +412,7 @@ class AsyncRawPlansClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[ListPlansResponse]:
         """
-        List plans, oldest first. Deleted plans aren't included.
+        List plans.
 
         Parameters
         ----------
@@ -485,7 +485,7 @@ class AsyncRawPlansClient:
         self, *, request: CreatePlansRequest, request_options: typing.Optional[RequestOptions] = None
     ) -> AsyncHttpResponse[CreatePlansResponse]:
         """
-        Create plans. Each key must be unique among your plans.
+        Create plans.
 
         Parameters
         ----------
@@ -629,7 +629,7 @@ class AsyncRawPlansClient:
         self, *, request: UpdatePlansRequest, request_options: typing.Optional[RequestOptions] = None
     ) -> AsyncHttpResponse[UpdatePlansResponse]:
         """
-        Update plans by ID. Fields you leave out don't change, and `key` can't be changed. Set `price` to `null` to clear the price, or `interval` to `null` to make the plan lifetime.
+        Update plans by ID. Fields you leave out don't change.
 
         Parameters
         ----------

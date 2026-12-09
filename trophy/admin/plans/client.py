@@ -40,7 +40,7 @@ class PlansClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> ListPlansResponse:
         """
-        List plans, oldest first. Deleted plans aren't included.
+        List plans.
 
         Parameters
         ----------
@@ -79,7 +79,7 @@ class PlansClient:
         self, *, request: CreatePlansRequest, request_options: typing.Optional[RequestOptions] = None
     ) -> CreatePlansResponse:
         """
-        Create plans. Each key must be unique among your plans.
+        Create plans.
 
         Parameters
         ----------
@@ -170,7 +170,7 @@ class PlansClient:
         self, *, request: UpdatePlansRequest, request_options: typing.Optional[RequestOptions] = None
     ) -> UpdatePlansResponse:
         """
-        Update plans by ID. Fields you leave out don't change, and `key` can't be changed. Set `price` to `null` to clear the price, or `interval` to `null` to make the plan lifetime.
+        Update plans by ID. Fields you leave out don't change.
 
         Parameters
         ----------
@@ -268,7 +268,7 @@ class AsyncPlansClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> ListPlansResponse:
         """
-        List plans, oldest first. Deleted plans aren't included.
+        List plans.
 
         Parameters
         ----------
@@ -315,7 +315,7 @@ class AsyncPlansClient:
         self, *, request: CreatePlansRequest, request_options: typing.Optional[RequestOptions] = None
     ) -> CreatePlansResponse:
         """
-        Create plans. Each key must be unique among your plans.
+        Create plans.
 
         Parameters
         ----------
@@ -422,7 +422,7 @@ class AsyncPlansClient:
         self, *, request: UpdatePlansRequest, request_options: typing.Optional[RequestOptions] = None
     ) -> UpdatePlansResponse:
         """
-        Update plans by ID. Fields you leave out don't change, and `key` can't be changed. Set `price` to `null` to clear the price, or `interval` to `null` to make the plan lifetime.
+        Update plans by ID. Fields you leave out don't change.
 
         Parameters
         ----------

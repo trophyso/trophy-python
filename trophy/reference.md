@@ -4934,7 +4934,7 @@ client.admin.metrics.batch_events(
 <dl>
 <dd>
 
-List plans, oldest first. Deleted plans aren't included.
+List plans.
 </dd>
 </dl>
 </dd>
@@ -5017,7 +5017,7 @@ client.admin.plans.list(
 <dl>
 <dd>
 
-Create plans. Each key must be unique among your plans.
+Create plans.
 </dd>
 </dl>
 </dd>
@@ -5184,7 +5184,7 @@ client.admin.plans.delete(
 <dl>
 <dd>
 
-Update plans by ID. Fields you leave out don't change, and `key` can't be changed. Set `price` to `null` to clear the price, or `interval` to `null` to make the plan lifetime.
+Update plans by ID. Fields you leave out don't change.
 </dd>
 </dl>
 </dd>

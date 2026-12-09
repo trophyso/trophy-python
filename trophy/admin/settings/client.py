@@ -5,6 +5,7 @@ import typing
 from ...core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ...core.request_options import RequestOptions
 from ...types.admin_aggregation_period import AdminAggregationPeriod
+from ...types.admin_currency import AdminCurrency
 from ...types.admin_settings import AdminSettings
 from ...types.update_admin_settings_branding import UpdateAdminSettingsBranding
 from ...types.update_admin_settings_experimentation import UpdateAdminSettingsExperimentation
@@ -31,7 +32,7 @@ class SettingsClient:
 
     def get(self, *, request_options: typing.Optional[RequestOptions] = None) -> AdminSettings:
         """
-        Get branding, experimentation, and aggregation settings.
+        Get branding, experimentation, aggregation and currency settings.
 
         Parameters
         ----------
@@ -48,7 +49,7 @@ class SettingsClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -63,10 +64,11 @@ class SettingsClient:
         branding: typing.Optional[UpdateAdminSettingsBranding] = OMIT,
         experimentation: typing.Optional[UpdateAdminSettingsExperimentation] = OMIT,
         aggregation_period: typing.Optional[AdminAggregationPeriod] = OMIT,
+        currency: typing.Optional[AdminCurrency] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AdminSettings:
         """
-        Update branding, experimentation, and aggregation settings.
+        Update branding, experimentation, aggregation and currency settings.
 
         Parameters
         ----------
@@ -75,6 +77,8 @@ class SettingsClient:
         experimentation : typing.Optional[UpdateAdminSettingsExperimentation]
 
         aggregation_period : typing.Optional[AdminAggregationPeriod]
+
+        currency : typing.Optional[AdminCurrency]
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -94,7 +98,7 @@ class SettingsClient:
         )
 
         client = TrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -112,12 +116,14 @@ class SettingsClient:
                 user_activation_window=14,
             ),
             aggregation_period="weekly",
+            currency="USD",
         )
         """
         _response = self._raw_client.update(
             branding=branding,
             experimentation=experimentation,
             aggregation_period=aggregation_period,
+            currency=currency,
             request_options=request_options,
         )
         return _response.data
@@ -140,7 +146,7 @@ class AsyncSettingsClient:
 
     async def get(self, *, request_options: typing.Optional[RequestOptions] = None) -> AdminSettings:
         """
-        Get branding, experimentation, and aggregation settings.
+        Get branding, experimentation, aggregation and currency settings.
 
         Parameters
         ----------
@@ -159,7 +165,7 @@ class AsyncSettingsClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -180,10 +186,11 @@ class AsyncSettingsClient:
         branding: typing.Optional[UpdateAdminSettingsBranding] = OMIT,
         experimentation: typing.Optional[UpdateAdminSettingsExperimentation] = OMIT,
         aggregation_period: typing.Optional[AdminAggregationPeriod] = OMIT,
+        currency: typing.Optional[AdminCurrency] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AdminSettings:
         """
-        Update branding, experimentation, and aggregation settings.
+        Update branding, experimentation, aggregation and currency settings.
 
         Parameters
         ----------
@@ -192,6 +199,8 @@ class AsyncSettingsClient:
         experimentation : typing.Optional[UpdateAdminSettingsExperimentation]
 
         aggregation_period : typing.Optional[AdminAggregationPeriod]
+
+        currency : typing.Optional[AdminCurrency]
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -213,7 +222,7 @@ class AsyncSettingsClient:
         )
 
         client = AsyncTrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -234,6 +243,7 @@ class AsyncSettingsClient:
                     user_activation_window=14,
                 ),
                 aggregation_period="weekly",
+                currency="USD",
             )
 
 
@@ -243,6 +253,7 @@ class AsyncSettingsClient:
             branding=branding,
             experimentation=experimentation,
             aggregation_period=aggregation_period,
+            currency=currency,
             request_options=request_options,
         )
         return _response.data

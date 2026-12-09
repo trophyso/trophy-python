@@ -7,13 +7,14 @@ import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
 from .admin_aggregation_period import AdminAggregationPeriod
+from .admin_currency import AdminCurrency
 from .admin_settings_branding import AdminSettingsBranding
 from .admin_settings_experimentation import AdminSettingsExperimentation
 
 
 class AdminSettings(UniversalBaseModel):
     """
-    The organization's branding, experimentation, and aggregation settings.
+    The organization's branding, experimentation, aggregation and currency settings.
     """
 
     branding: AdminSettingsBranding
@@ -21,6 +22,7 @@ class AdminSettings(UniversalBaseModel):
     aggregation_period: typing_extensions.Annotated[
         AdminAggregationPeriod, FieldMetadata(alias="aggregationPeriod"), pydantic.Field(alias="aggregationPeriod")
     ]
+    currency: AdminCurrency
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

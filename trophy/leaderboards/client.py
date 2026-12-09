@@ -48,7 +48,7 @@ class LeaderboardsClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -85,7 +85,7 @@ class LeaderboardsClient:
             Maximum number of rankings to return. Cannot be greater than the size of the leaderboard.
 
         run : typing.Optional[str]
-            Specific run date in YYYY-MM-DD format. If not provided, returns the current run.
+            Specific run date in YYYY-MM-DD format, on or before today in any timezone. If not provided, returns the current run, in the timezone of the user given by userId, or in UTC without one, or the last run once the leaderboard has ended.
 
         user_id : typing.Optional[str]
             When provided, offset is relative to this user's position on the leaderboard. If the user is not found in the leaderboard, returns empty rankings array.
@@ -106,7 +106,7 @@ class LeaderboardsClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -172,7 +172,7 @@ class AsyncLeaderboardsClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -215,7 +215,7 @@ class AsyncLeaderboardsClient:
             Maximum number of rankings to return. Cannot be greater than the size of the leaderboard.
 
         run : typing.Optional[str]
-            Specific run date in YYYY-MM-DD format. If not provided, returns the current run.
+            Specific run date in YYYY-MM-DD format, on or before today in any timezone. If not provided, returns the current run, in the timezone of the user given by userId, or in UTC without one, or the last run once the leaderboard has ended.
 
         user_id : typing.Optional[str]
             When provided, offset is relative to this user's position on the leaderboard. If the user is not found in the leaderboard, returns empty rankings array.
@@ -238,7 +238,7 @@ class AsyncLeaderboardsClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.32.0",
+            "1.33.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )

@@ -22,6 +22,7 @@ if typing.TYPE_CHECKING:
     from .admin_aggregation_period import AdminAggregationPeriod
     from .admin_attribute import AdminAttribute
     from .admin_attribute_type import AdminAttributeType
+    from .admin_currency import AdminCurrency
     from .admin_environment import AdminEnvironment
     from .admin_error_body import AdminErrorBody
     from .admin_font_family import AdminFontFamily
@@ -32,6 +33,8 @@ if typing.TYPE_CHECKING:
     from .admin_leaderboard_run_unit import AdminLeaderboardRunUnit
     from .admin_leaderboard_status import AdminLeaderboardStatus
     from .admin_leaderboard_user_attributes_item import AdminLeaderboardUserAttributesItem
+    from .admin_plan import AdminPlan
+    from .admin_plan_interval import AdminPlanInterval
     from .admin_points_boost import AdminPointsBoost
     from .admin_points_boost_rounding import AdminPointsBoostRounding
     from .admin_points_boost_status import AdminPointsBoostStatus
@@ -65,6 +68,8 @@ if typing.TYPE_CHECKING:
     from .admin_streak_frequency import AdminStreakFrequency
     from .admin_streak_pause import AdminStreakPause
     from .admin_streak_pause_status import AdminStreakPauseStatus
+    from .admin_subscription import AdminSubscription
+    from .admin_subscription_status import AdminSubscriptionStatus
     from .admin_tenant import AdminTenant
     from .admin_tenant_status import AdminTenantStatus
     from .base_streak_response import BaseStreakResponse
@@ -99,6 +104,9 @@ if typing.TYPE_CHECKING:
     from .create_metric_request_item_unit_type import CreateMetricRequestItemUnitType
     from .create_metrics_request import CreateMetricsRequest
     from .create_metrics_response import CreateMetricsResponse
+    from .create_plan_request_item import CreatePlanRequestItem
+    from .create_plans_request import CreatePlansRequest
+    from .create_plans_response import CreatePlansResponse
     from .create_points_boost_request_item import CreatePointsBoostRequestItem
     from .create_points_boost_request_item_rounding import CreatePointsBoostRequestItemRounding
     from .create_points_boost_request_item_user_attributes_item import CreatePointsBoostRequestItemUserAttributesItem
@@ -156,6 +164,7 @@ if typing.TYPE_CHECKING:
     from .delete_attributes_response import DeleteAttributesResponse
     from .delete_leaderboards_response import DeleteLeaderboardsResponse
     from .delete_metrics_response import DeleteMetricsResponse
+    from .delete_plans_response import DeletePlansResponse
     from .delete_points_boosts_response import DeletePointsBoostsResponse
     from .delete_points_levels_response import DeletePointsLevelsResponse
     from .delete_points_systems_response import DeletePointsSystemsResponse
@@ -163,6 +172,7 @@ if typing.TYPE_CHECKING:
     from .delete_reward_triggers_response import DeleteRewardTriggersResponse
     from .delete_rewards_response import DeleteRewardsResponse
     from .delete_streak_pauses_response import DeleteStreakPausesResponse
+    from .delete_subscriptions_response import DeleteSubscriptionsResponse
     from .delete_tenants_response import DeleteTenantsResponse
     from .deleted_resource import DeletedResource
     from .error_body import ErrorBody
@@ -185,12 +195,14 @@ if typing.TYPE_CHECKING:
     from .list_environments_response import ListEnvironmentsResponse
     from .list_leaderboards_response import ListLeaderboardsResponse
     from .list_metrics_response import ListMetricsResponse
+    from .list_plans_response import ListPlansResponse
     from .list_points_boosts_response import ListPointsBoostsResponse
     from .list_points_levels_response import ListPointsLevelsResponse
     from .list_points_systems_response import ListPointsSystemsResponse
     from .list_points_triggers_response import ListPointsTriggersResponse
     from .list_reward_triggers_response import ListRewardTriggersResponse
     from .list_rewards_response import ListRewardsResponse
+    from .list_subscriptions_response import ListSubscriptionsResponse
     from .list_tenants_response import ListTenantsResponse
     from .messaging_preferences import MessagingPreferences
     from .metric_event_leaderboard_response import MetricEventLeaderboardResponse
@@ -202,6 +214,7 @@ if typing.TYPE_CHECKING:
     from .metric_response import MetricResponse
     from .notification_channel import NotificationChannel
     from .notification_preferences import NotificationPreferences
+    from .objective_completion_response import ObjectiveCompletionResponse
     from .patch_points_boosts_request import PatchPointsBoostsRequest
     from .patch_points_boosts_request_item import PatchPointsBoostsRequestItem
     from .patch_points_boosts_request_item_rounding import PatchPointsBoostsRequestItemRounding
@@ -253,6 +266,9 @@ if typing.TYPE_CHECKING:
     from .reward_webhook_event import RewardWebhookEvent
     from .reward_webhook_event_redemption import RewardWebhookEventRedemption
     from .reward_webhook_event_type import RewardWebhookEventType
+    from .set_subscription_request_item import SetSubscriptionRequestItem
+    from .set_subscriptions_request import SetSubscriptionsRequest
+    from .set_subscriptions_response import SetSubscriptionsResponse
     from .streak_evaluation_mode_preference import StreakEvaluationModePreference
     from .streak_frequency import StreakFrequency
     from .streak_metric_preference import StreakMetricPreference
@@ -289,6 +305,9 @@ if typing.TYPE_CHECKING:
     from .update_metric_request_item_unit_type import UpdateMetricRequestItemUnitType
     from .update_metrics_request import UpdateMetricsRequest
     from .update_metrics_response import UpdateMetricsResponse
+    from .update_plan_request_item import UpdatePlanRequestItem
+    from .update_plans_request import UpdatePlansRequest
+    from .update_plans_response import UpdatePlansResponse
     from .update_points_system_request_item import UpdatePointsSystemRequestItem
     from .update_points_system_request_item_badge import UpdatePointsSystemRequestItemBadge
     from .update_points_systems_request import UpdatePointsSystemsRequest
@@ -375,6 +394,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AdminAggregationPeriod": ".admin_aggregation_period",
     "AdminAttribute": ".admin_attribute",
     "AdminAttributeType": ".admin_attribute_type",
+    "AdminCurrency": ".admin_currency",
     "AdminEnvironment": ".admin_environment",
     "AdminErrorBody": ".admin_error_body",
     "AdminFontFamily": ".admin_font_family",
@@ -385,6 +405,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AdminLeaderboardRunUnit": ".admin_leaderboard_run_unit",
     "AdminLeaderboardStatus": ".admin_leaderboard_status",
     "AdminLeaderboardUserAttributesItem": ".admin_leaderboard_user_attributes_item",
+    "AdminPlan": ".admin_plan",
+    "AdminPlanInterval": ".admin_plan_interval",
     "AdminPointsBoost": ".admin_points_boost",
     "AdminPointsBoostRounding": ".admin_points_boost_rounding",
     "AdminPointsBoostStatus": ".admin_points_boost_status",
@@ -418,6 +440,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AdminStreakFrequency": ".admin_streak_frequency",
     "AdminStreakPause": ".admin_streak_pause",
     "AdminStreakPauseStatus": ".admin_streak_pause_status",
+    "AdminSubscription": ".admin_subscription",
+    "AdminSubscriptionStatus": ".admin_subscription_status",
     "AdminTenant": ".admin_tenant",
     "AdminTenantStatus": ".admin_tenant_status",
     "BaseStreakResponse": ".base_streak_response",
@@ -452,6 +476,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateMetricRequestItemUnitType": ".create_metric_request_item_unit_type",
     "CreateMetricsRequest": ".create_metrics_request",
     "CreateMetricsResponse": ".create_metrics_response",
+    "CreatePlanRequestItem": ".create_plan_request_item",
+    "CreatePlansRequest": ".create_plans_request",
+    "CreatePlansResponse": ".create_plans_response",
     "CreatePointsBoostRequestItem": ".create_points_boost_request_item",
     "CreatePointsBoostRequestItemRounding": ".create_points_boost_request_item_rounding",
     "CreatePointsBoostRequestItemUserAttributesItem": ".create_points_boost_request_item_user_attributes_item",
@@ -501,6 +528,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "DeleteAttributesResponse": ".delete_attributes_response",
     "DeleteLeaderboardsResponse": ".delete_leaderboards_response",
     "DeleteMetricsResponse": ".delete_metrics_response",
+    "DeletePlansResponse": ".delete_plans_response",
     "DeletePointsBoostsResponse": ".delete_points_boosts_response",
     "DeletePointsLevelsResponse": ".delete_points_levels_response",
     "DeletePointsSystemsResponse": ".delete_points_systems_response",
@@ -508,6 +536,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "DeleteRewardTriggersResponse": ".delete_reward_triggers_response",
     "DeleteRewardsResponse": ".delete_rewards_response",
     "DeleteStreakPausesResponse": ".delete_streak_pauses_response",
+    "DeleteSubscriptionsResponse": ".delete_subscriptions_response",
     "DeleteTenantsResponse": ".delete_tenants_response",
     "DeletedResource": ".deleted_resource",
     "ErrorBody": ".error_body",
@@ -530,12 +559,14 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListEnvironmentsResponse": ".list_environments_response",
     "ListLeaderboardsResponse": ".list_leaderboards_response",
     "ListMetricsResponse": ".list_metrics_response",
+    "ListPlansResponse": ".list_plans_response",
     "ListPointsBoostsResponse": ".list_points_boosts_response",
     "ListPointsLevelsResponse": ".list_points_levels_response",
     "ListPointsSystemsResponse": ".list_points_systems_response",
     "ListPointsTriggersResponse": ".list_points_triggers_response",
     "ListRewardTriggersResponse": ".list_reward_triggers_response",
     "ListRewardsResponse": ".list_rewards_response",
+    "ListSubscriptionsResponse": ".list_subscriptions_response",
     "ListTenantsResponse": ".list_tenants_response",
     "MessagingPreferences": ".messaging_preferences",
     "MetricEventLeaderboardResponse": ".metric_event_leaderboard_response",
@@ -545,6 +576,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "MetricResponse": ".metric_response",
     "NotificationChannel": ".notification_channel",
     "NotificationPreferences": ".notification_preferences",
+    "ObjectiveCompletionResponse": ".objective_completion_response",
     "PatchPointsBoostsRequest": ".patch_points_boosts_request",
     "PatchPointsBoostsRequestItem": ".patch_points_boosts_request_item",
     "PatchPointsBoostsRequestItemRounding": ".patch_points_boosts_request_item_rounding",
@@ -592,6 +624,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "RewardWebhookEvent": ".reward_webhook_event",
     "RewardWebhookEventRedemption": ".reward_webhook_event_redemption",
     "RewardWebhookEventType": ".reward_webhook_event_type",
+    "SetSubscriptionRequestItem": ".set_subscription_request_item",
+    "SetSubscriptionsRequest": ".set_subscriptions_request",
+    "SetSubscriptionsResponse": ".set_subscriptions_response",
     "StreakEvaluationModePreference": ".streak_evaluation_mode_preference",
     "StreakFrequency": ".streak_frequency",
     "StreakMetricPreference": ".streak_metric_preference",
@@ -628,6 +663,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateMetricRequestItemUnitType": ".update_metric_request_item_unit_type",
     "UpdateMetricsRequest": ".update_metrics_request",
     "UpdateMetricsResponse": ".update_metrics_response",
+    "UpdatePlanRequestItem": ".update_plan_request_item",
+    "UpdatePlansRequest": ".update_plans_request",
+    "UpdatePlansResponse": ".update_plans_response",
     "UpdatePointsSystemRequestItem": ".update_points_system_request_item",
     "UpdatePointsSystemRequestItemBadge": ".update_points_system_request_item_badge",
     "UpdatePointsSystemsRequest": ".update_points_systems_request",
@@ -734,6 +772,7 @@ __all__ = [
     "AdminAggregationPeriod",
     "AdminAttribute",
     "AdminAttributeType",
+    "AdminCurrency",
     "AdminEnvironment",
     "AdminErrorBody",
     "AdminFontFamily",
@@ -744,6 +783,8 @@ __all__ = [
     "AdminLeaderboardRunUnit",
     "AdminLeaderboardStatus",
     "AdminLeaderboardUserAttributesItem",
+    "AdminPlan",
+    "AdminPlanInterval",
     "AdminPointsBoost",
     "AdminPointsBoostRounding",
     "AdminPointsBoostStatus",
@@ -777,6 +818,8 @@ __all__ = [
     "AdminStreakFrequency",
     "AdminStreakPause",
     "AdminStreakPauseStatus",
+    "AdminSubscription",
+    "AdminSubscriptionStatus",
     "AdminTenant",
     "AdminTenantStatus",
     "BaseStreakResponse",
@@ -811,6 +854,9 @@ __all__ = [
     "CreateMetricRequestItemUnitType",
     "CreateMetricsRequest",
     "CreateMetricsResponse",
+    "CreatePlanRequestItem",
+    "CreatePlansRequest",
+    "CreatePlansResponse",
     "CreatePointsBoostRequestItem",
     "CreatePointsBoostRequestItemRounding",
     "CreatePointsBoostRequestItemUserAttributesItem",
@@ -860,6 +906,7 @@ __all__ = [
     "DeleteAttributesResponse",
     "DeleteLeaderboardsResponse",
     "DeleteMetricsResponse",
+    "DeletePlansResponse",
     "DeletePointsBoostsResponse",
     "DeletePointsLevelsResponse",
     "DeletePointsSystemsResponse",
@@ -867,6 +914,7 @@ __all__ = [
     "DeleteRewardTriggersResponse",
     "DeleteRewardsResponse",
     "DeleteStreakPausesResponse",
+    "DeleteSubscriptionsResponse",
     "DeleteTenantsResponse",
     "DeletedResource",
     "ErrorBody",
@@ -889,12 +937,14 @@ __all__ = [
     "ListEnvironmentsResponse",
     "ListLeaderboardsResponse",
     "ListMetricsResponse",
+    "ListPlansResponse",
     "ListPointsBoostsResponse",
     "ListPointsLevelsResponse",
     "ListPointsSystemsResponse",
     "ListPointsTriggersResponse",
     "ListRewardTriggersResponse",
     "ListRewardsResponse",
+    "ListSubscriptionsResponse",
     "ListTenantsResponse",
     "MessagingPreferences",
     "MetricEventLeaderboardResponse",
@@ -904,6 +954,7 @@ __all__ = [
     "MetricResponse",
     "NotificationChannel",
     "NotificationPreferences",
+    "ObjectiveCompletionResponse",
     "PatchPointsBoostsRequest",
     "PatchPointsBoostsRequestItem",
     "PatchPointsBoostsRequestItemRounding",
@@ -951,6 +1002,9 @@ __all__ = [
     "RewardWebhookEvent",
     "RewardWebhookEventRedemption",
     "RewardWebhookEventType",
+    "SetSubscriptionRequestItem",
+    "SetSubscriptionsRequest",
+    "SetSubscriptionsResponse",
     "StreakEvaluationModePreference",
     "StreakFrequency",
     "StreakMetricPreference",
@@ -987,6 +1041,9 @@ __all__ = [
     "UpdateMetricRequestItemUnitType",
     "UpdateMetricsRequest",
     "UpdateMetricsResponse",
+    "UpdatePlanRequestItem",
+    "UpdatePlansRequest",
+    "UpdatePlansResponse",
     "UpdatePointsSystemRequestItem",
     "UpdatePointsSystemRequestItemBadge",
     "UpdatePointsSystemsRequest",

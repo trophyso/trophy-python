@@ -13,10 +13,12 @@ if typing.TYPE_CHECKING:
         environments,
         leaderboards,
         metrics,
+        plans,
         points,
         rewards,
         settings,
         streaks,
+        subscriptions,
         tenants,
     )
     from .streaks import ResetStreaksRequestUsersItem, RestoreStreaksRequestUsersItem
@@ -29,10 +31,12 @@ _dynamic_imports: typing.Dict[str, str] = {
     "environments": ".environments",
     "leaderboards": ".leaderboards",
     "metrics": ".metrics",
+    "plans": ".plans",
     "points": ".points",
     "rewards": ".rewards",
     "settings": ".settings",
     "streaks": ".streaks",
+    "subscriptions": ".subscriptions",
     "tenants": ".tenants",
 }
 
@@ -67,9 +71,11 @@ __all__ = [
     "environments",
     "leaderboards",
     "metrics",
+    "plans",
     "points",
     "rewards",
     "settings",
     "streaks",
+    "subscriptions",
     "tenants",
 ]

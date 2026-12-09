@@ -26,6 +26,7 @@ from ..types.goal_step_request import GoalStepRequest
 from ..types.messaging_preferences import MessagingPreferences
 from ..types.metric_response import MetricResponse
 from ..types.notification_preferences import NotificationPreferences
+from ..types.objective_completion_response import ObjectiveCompletionResponse
 from ..types.points_boost import PointsBoost
 from ..types.streak_preferences import StreakPreferences
 from ..types.streak_response import StreakResponse
@@ -1838,6 +1839,101 @@ class RawUsersClient:
             )
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
+    def complete_objective(
+        self,
+        id: str,
+        key: str,
+        *,
+        completed_at: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[ObjectiveCompletionResponse]:
+        """
+        Mark an API activation objective as completed for a user.
+
+        Parameters
+        ----------
+        id : str
+            The user's ID in your database.
+
+        key : str
+            The activation objective's key.
+
+        completed_at : typing.Optional[str]
+            When the user completed the objective, in ISO 8601.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[ObjectiveCompletionResponse]
+            The activation objective completion.
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"users/{encode_path_param(id)}/objectives/{encode_path_param(key)}/complete",
+            base_url=self._client_wrapper.get_environment().api,
+            method="POST",
+            json={
+                "completedAt": completed_at,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    ObjectiveCompletionResponse,
+                    parse_obj_as(
+                        type_=ObjectiveCompletionResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
     def streak(
         self,
         id: str,
@@ -2262,7 +2358,7 @@ class RawUsersClient:
             Unique key of the leaderboard as set when created.
 
         run : typing.Optional[str]
-            Specific run date in YYYY-MM-DD format. If not provided, returns the current run.
+            Specific run date in YYYY-MM-DD format. If not provided, returns the user's current run, in their timezone, or the last run once the leaderboard has ended.
 
         num_events : typing.Optional[int]
             The number of days to return in the leaderboard history for the user.
@@ -4236,6 +4332,101 @@ class AsyncRawUsersClient:
             )
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
+    async def complete_objective(
+        self,
+        id: str,
+        key: str,
+        *,
+        completed_at: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[ObjectiveCompletionResponse]:
+        """
+        Mark an API activation objective as completed for a user.
+
+        Parameters
+        ----------
+        id : str
+            The user's ID in your database.
+
+        key : str
+            The activation objective's key.
+
+        completed_at : typing.Optional[str]
+            When the user completed the objective, in ISO 8601.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[ObjectiveCompletionResponse]
+            The activation objective completion.
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"users/{encode_path_param(id)}/objectives/{encode_path_param(key)}/complete",
+            base_url=self._client_wrapper.get_environment().api,
+            method="POST",
+            json={
+                "completedAt": completed_at,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    ObjectiveCompletionResponse,
+                    parse_obj_as(
+                        type_=ObjectiveCompletionResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
     async def streak(
         self,
         id: str,
@@ -4660,7 +4851,7 @@ class AsyncRawUsersClient:
             Unique key of the leaderboard as set when created.
 
         run : typing.Optional[str]
-            Specific run date in YYYY-MM-DD format. If not provided, returns the current run.
+            Specific run date in YYYY-MM-DD format. If not provided, returns the user's current run, in their timezone, or the last run once the leaderboard has ended.
 
         num_events : typing.Optional[int]
             The number of days to return in the leaderboard history for the user.

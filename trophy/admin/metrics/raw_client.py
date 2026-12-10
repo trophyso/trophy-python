@@ -22,8 +22,10 @@ from ...types.create_metrics_response import CreateMetricsResponse
 from ...types.created_metric import CreatedMetric
 from ...types.delete_metrics_response import DeleteMetricsResponse
 from ...types.list_metrics_response import ListMetricsResponse
+from ...types.set_metric_baselines_response import SetMetricBaselinesResponse
 from ...types.update_metrics_request import UpdateMetricsRequest
 from ...types.update_metrics_response import UpdateMetricsResponse
+from .types.set_metric_baselines_request_baselines_item import SetMetricBaselinesRequestBaselinesItem
 from pydantic import ValidationError
 
 # this is used as the default value for optional parameters
@@ -493,6 +495,91 @@ class RawMetricsClient:
             )
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
+    def set_baselines(
+        self,
+        *,
+        baselines: typing.Sequence[SetMetricBaselinesRequestBaselinesItem],
+        notify: typing.Optional[bool] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[SetMetricBaselinesResponse]:
+        """
+        Set historical metric totals for users from before tracking started in Trophy.
+
+        Parameters
+        ----------
+        baselines : typing.Sequence[SetMetricBaselinesRequestBaselinesItem]
+            Baselines to set. Maximum 100 per request.
+
+        notify : typing.Optional[bool]
+            Send achievement emails, push notifications, and webhooks for any achievements completed. Defaults to false.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[SetMetricBaselinesResponse]
+            Successful operation (no baselines set)
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            "metrics/baselines",
+            base_url=self._client_wrapper.get_environment().admin,
+            method="POST",
+            json={
+                "baselines": convert_and_respect_annotation_metadata(
+                    object_=baselines,
+                    annotation=typing.Sequence[SetMetricBaselinesRequestBaselinesItem],
+                    direction="write",
+                ),
+                "notify": notify,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    SetMetricBaselinesResponse,
+                    parse_obj_as(
+                        type_=SetMetricBaselinesResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
 
 class AsyncRawMetricsClient:
     def __init__(self, *, client_wrapper: AsyncClientWrapper):
@@ -930,6 +1017,91 @@ class AsyncRawMetricsClient:
                 )
             if _response.status_code == 404:
                 raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def set_baselines(
+        self,
+        *,
+        baselines: typing.Sequence[SetMetricBaselinesRequestBaselinesItem],
+        notify: typing.Optional[bool] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[SetMetricBaselinesResponse]:
+        """
+        Set historical metric totals for users from before tracking started in Trophy.
+
+        Parameters
+        ----------
+        baselines : typing.Sequence[SetMetricBaselinesRequestBaselinesItem]
+            Baselines to set. Maximum 100 per request.
+
+        notify : typing.Optional[bool]
+            Send achievement emails, push notifications, and webhooks for any achievements completed. Defaults to false.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[SetMetricBaselinesResponse]
+            Successful operation (no baselines set)
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            "metrics/baselines",
+            base_url=self._client_wrapper.get_environment().admin,
+            method="POST",
+            json={
+                "baselines": convert_and_respect_annotation_metadata(
+                    object_=baselines,
+                    annotation=typing.Sequence[SetMetricBaselinesRequestBaselinesItem],
+                    direction="write",
+                ),
+                "notify": notify,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    SetMetricBaselinesResponse,
+                    parse_obj_as(
+                        type_=SetMetricBaselinesResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 401:
+                raise UnauthorizedError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,

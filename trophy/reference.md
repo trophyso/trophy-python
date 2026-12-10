@@ -4921,6 +4921,106 @@ client.admin.metrics.batch_events(
 </dl>
 </details>
 
+<details><summary><code>client.admin.metrics.<a href="src/trophy/admin/metrics/client.py">set_baselines</a>(...) -> SetMetricBaselinesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Set historical metric totals for users from before tracking started in Trophy.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from trophy import TrophyApi, AdminUpsertedUser
+from trophy.environment import TrophyApiEnvironment
+from trophy.admin.metrics import SetMetricBaselinesRequestBaselinesItem
+
+client = TrophyApi(
+    api_key="<value>",
+    sdk_version="<X-SDK-VERSION>",
+    environment=TrophyApiEnvironment.PRODUCTION,
+)
+
+client.admin.metrics.set_baselines(
+    baselines=[
+        SetMetricBaselinesRequestBaselinesItem(
+            user=AdminUpsertedUser(
+                id="user-123",
+                email="user@example.com",
+                tz="Europe/London",
+            ),
+            metric_id="d01dcbcb-d51e-4c12-b054-dc811dcdc623",
+            value=48000,
+        ),
+        SetMetricBaselinesRequestBaselinesItem(
+            user=AdminUpsertedUser(
+                id="user-456",
+            ),
+            metric_id="d01dcbcb-d51e-4c12-b054-dc811dcdc623",
+            value=1200,
+        )
+    ],
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**baselines:** `typing.List[SetMetricBaselinesRequestBaselinesItem]` — Baselines to set. Maximum 100 per request.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**notify:** `typing.Optional[bool]` — Send achievement emails, push notifications, and webhooks for any achievements completed. Defaults to false.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Admin Plans
 <details><summary><code>client.admin.plans.<a href="src/trophy/admin/plans/client.py">list</a>(...) -> ListPlansResponse</code></summary>
 <dl>

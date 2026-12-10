@@ -11,9 +11,11 @@ from ...types.create_metrics_response import CreateMetricsResponse
 from ...types.created_metric import CreatedMetric
 from ...types.delete_metrics_response import DeleteMetricsResponse
 from ...types.list_metrics_response import ListMetricsResponse
+from ...types.set_metric_baselines_response import SetMetricBaselinesResponse
 from ...types.update_metrics_request import UpdateMetricsRequest
 from ...types.update_metrics_response import UpdateMetricsResponse
 from .raw_client import AsyncRawMetricsClient, RawMetricsClient
+from .types.set_metric_baselines_request_baselines_item import SetMetricBaselinesRequestBaselinesItem
 
 # this is used as the default value for optional parameters
 OMIT = typing.cast(typing.Any, ...)
@@ -65,7 +67,7 @@ class MetricsClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.33.0",
+            "1.34.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -100,7 +102,7 @@ class MetricsClient:
         from trophy import CreateMetricRequestItem, TrophyApi
 
         client = TrophyApi(
-            "1.33.0",
+            "1.34.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -149,7 +151,7 @@ class MetricsClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.33.0",
+            "1.34.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -186,7 +188,7 @@ class MetricsClient:
         from trophy import TrophyApi, UpdateMetricRequestItem
 
         client = TrophyApi(
-            "1.33.0",
+            "1.34.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -230,7 +232,7 @@ class MetricsClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.33.0",
+            "1.34.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -264,7 +266,7 @@ class MetricsClient:
         from trophy import BatchMetricEvent, BatchMetricEventUser, TrophyApi
 
         client = TrophyApi(
-            "1.33.0",
+            "1.34.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -286,6 +288,66 @@ class MetricsClient:
         )
         """
         _response = self._raw_client.batch_events(request=request, request_options=request_options)
+        return _response.data
+
+    def set_baselines(
+        self,
+        *,
+        baselines: typing.Sequence[SetMetricBaselinesRequestBaselinesItem],
+        notify: typing.Optional[bool] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> SetMetricBaselinesResponse:
+        """
+        Set historical metric totals for users from before tracking started in Trophy.
+
+        Parameters
+        ----------
+        baselines : typing.Sequence[SetMetricBaselinesRequestBaselinesItem]
+            Baselines to set. Maximum 100 per request.
+
+        notify : typing.Optional[bool]
+            Send achievement emails, push notifications, and webhooks for any achievements completed. Defaults to false.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        SetMetricBaselinesResponse
+            Successful operation (no baselines set)
+
+        Examples
+        --------
+        from trophy import AdminUpsertedUser, TrophyApi
+        from trophy.admin.metrics import SetMetricBaselinesRequestBaselinesItem
+
+        client = TrophyApi(
+            "1.34.0",
+            tenant_id="YOUR_TENANT_ID",
+            api_key="YOUR_API_KEY",
+        )
+        client.admin.metrics.set_baselines(
+            baselines=[
+                SetMetricBaselinesRequestBaselinesItem(
+                    user=AdminUpsertedUser(
+                        id="user-123",
+                        email="user@example.com",
+                        tz="Europe/London",
+                    ),
+                    metric_id="d01dcbcb-d51e-4c12-b054-dc811dcdc623",
+                    value=48000.0,
+                ),
+                SetMetricBaselinesRequestBaselinesItem(
+                    user=AdminUpsertedUser(
+                        id="user-456",
+                    ),
+                    metric_id="d01dcbcb-d51e-4c12-b054-dc811dcdc623",
+                    value=1200.0,
+                ),
+            ],
+        )
+        """
+        _response = self._raw_client.set_baselines(baselines=baselines, notify=notify, request_options=request_options)
         return _response.data
 
 
@@ -337,7 +399,7 @@ class AsyncMetricsClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.33.0",
+            "1.34.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -380,7 +442,7 @@ class AsyncMetricsClient:
         from trophy import AsyncTrophyApi, CreateMetricRequestItem
 
         client = AsyncTrophyApi(
-            "1.33.0",
+            "1.34.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -437,7 +499,7 @@ class AsyncMetricsClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.33.0",
+            "1.34.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -482,7 +544,7 @@ class AsyncMetricsClient:
         from trophy import AsyncTrophyApi, UpdateMetricRequestItem
 
         client = AsyncTrophyApi(
-            "1.33.0",
+            "1.34.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -534,7 +596,7 @@ class AsyncMetricsClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.33.0",
+            "1.34.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -576,7 +638,7 @@ class AsyncMetricsClient:
         from trophy import AsyncTrophyApi, BatchMetricEvent, BatchMetricEventUser
 
         client = AsyncTrophyApi(
-            "1.33.0",
+            "1.34.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -607,4 +669,74 @@ class AsyncMetricsClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.batch_events(request=request, request_options=request_options)
+        return _response.data
+
+    async def set_baselines(
+        self,
+        *,
+        baselines: typing.Sequence[SetMetricBaselinesRequestBaselinesItem],
+        notify: typing.Optional[bool] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> SetMetricBaselinesResponse:
+        """
+        Set historical metric totals for users from before tracking started in Trophy.
+
+        Parameters
+        ----------
+        baselines : typing.Sequence[SetMetricBaselinesRequestBaselinesItem]
+            Baselines to set. Maximum 100 per request.
+
+        notify : typing.Optional[bool]
+            Send achievement emails, push notifications, and webhooks for any achievements completed. Defaults to false.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        SetMetricBaselinesResponse
+            Successful operation (no baselines set)
+
+        Examples
+        --------
+        import asyncio
+
+        from trophy import AdminUpsertedUser, AsyncTrophyApi
+        from trophy.admin.metrics import SetMetricBaselinesRequestBaselinesItem
+
+        client = AsyncTrophyApi(
+            "1.34.0",
+            tenant_id="YOUR_TENANT_ID",
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.admin.metrics.set_baselines(
+                baselines=[
+                    SetMetricBaselinesRequestBaselinesItem(
+                        user=AdminUpsertedUser(
+                            id="user-123",
+                            email="user@example.com",
+                            tz="Europe/London",
+                        ),
+                        metric_id="d01dcbcb-d51e-4c12-b054-dc811dcdc623",
+                        value=48000.0,
+                    ),
+                    SetMetricBaselinesRequestBaselinesItem(
+                        user=AdminUpsertedUser(
+                            id="user-456",
+                        ),
+                        metric_id="d01dcbcb-d51e-4c12-b054-dc811dcdc623",
+                        value=1200.0,
+                    ),
+                ],
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.set_baselines(
+            baselines=baselines, notify=notify, request_options=request_options
+        )
         return _response.data

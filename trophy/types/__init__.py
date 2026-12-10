@@ -72,6 +72,7 @@ if typing.TYPE_CHECKING:
     from .admin_subscription_status import AdminSubscriptionStatus
     from .admin_tenant import AdminTenant
     from .admin_tenant_status import AdminTenantStatus
+    from .admin_upserted_user import AdminUpsertedUser
     from .base_streak_response import BaseStreakResponse
     from .batch_events_response import BatchEventsResponse
     from .batch_metric_event import BatchMetricEvent
@@ -205,6 +206,7 @@ if typing.TYPE_CHECKING:
     from .list_subscriptions_response import ListSubscriptionsResponse
     from .list_tenants_response import ListTenantsResponse
     from .messaging_preferences import MessagingPreferences
+    from .metric_baseline import MetricBaseline
     from .metric_event_leaderboard_response import MetricEventLeaderboardResponse
     from .metric_event_leaderboard_response_breakdown_attribute_values_item import (
         MetricEventLeaderboardResponseBreakdownAttributeValuesItem,
@@ -266,6 +268,7 @@ if typing.TYPE_CHECKING:
     from .reward_webhook_event import RewardWebhookEvent
     from .reward_webhook_event_redemption import RewardWebhookEventRedemption
     from .reward_webhook_event_type import RewardWebhookEventType
+    from .set_metric_baselines_response import SetMetricBaselinesResponse
     from .set_subscription_request_item import SetSubscriptionRequestItem
     from .set_subscriptions_request import SetSubscriptionsRequest
     from .set_subscriptions_response import SetSubscriptionsResponse
@@ -444,6 +447,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AdminSubscriptionStatus": ".admin_subscription_status",
     "AdminTenant": ".admin_tenant",
     "AdminTenantStatus": ".admin_tenant_status",
+    "AdminUpsertedUser": ".admin_upserted_user",
     "BaseStreakResponse": ".base_streak_response",
     "BatchEventsResponse": ".batch_events_response",
     "BatchMetricEvent": ".batch_metric_event",
@@ -569,6 +573,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListSubscriptionsResponse": ".list_subscriptions_response",
     "ListTenantsResponse": ".list_tenants_response",
     "MessagingPreferences": ".messaging_preferences",
+    "MetricBaseline": ".metric_baseline",
     "MetricEventLeaderboardResponse": ".metric_event_leaderboard_response",
     "MetricEventLeaderboardResponseBreakdownAttributeValuesItem": ".metric_event_leaderboard_response_breakdown_attribute_values_item",
     "MetricEventPointsResponse": ".metric_event_points_response",
@@ -624,6 +629,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "RewardWebhookEvent": ".reward_webhook_event",
     "RewardWebhookEventRedemption": ".reward_webhook_event_redemption",
     "RewardWebhookEventType": ".reward_webhook_event_type",
+    "SetMetricBaselinesResponse": ".set_metric_baselines_response",
     "SetSubscriptionRequestItem": ".set_subscription_request_item",
     "SetSubscriptionsRequest": ".set_subscriptions_request",
     "SetSubscriptionsResponse": ".set_subscriptions_response",
@@ -822,6 +828,7 @@ __all__ = [
     "AdminSubscriptionStatus",
     "AdminTenant",
     "AdminTenantStatus",
+    "AdminUpsertedUser",
     "BaseStreakResponse",
     "BatchEventsResponse",
     "BatchMetricEvent",
@@ -947,6 +954,7 @@ __all__ = [
     "ListSubscriptionsResponse",
     "ListTenantsResponse",
     "MessagingPreferences",
+    "MetricBaseline",
     "MetricEventLeaderboardResponse",
     "MetricEventLeaderboardResponseBreakdownAttributeValuesItem",
     "MetricEventPointsResponse",
@@ -1002,6 +1010,7 @@ __all__ = [
     "RewardWebhookEvent",
     "RewardWebhookEventRedemption",
     "RewardWebhookEventType",
+    "SetMetricBaselinesResponse",
     "SetSubscriptionRequestItem",
     "SetSubscriptionsRequest",
     "SetSubscriptionsResponse",

@@ -31,6 +31,11 @@ class AdminIssue(UniversalBaseModel):
             alias="boostId", description="The ID of the points boost the issue relates to, when applicable."
         ),
     ] = None
+    metric_id: typing_extensions.Annotated[
+        typing.Optional[str],
+        FieldMetadata(alias="metricId"),
+        pydantic.Field(alias="metricId", description="The ID of the metric the issue relates to, when applicable."),
+    ] = None
     index: typing.Optional[int] = pydantic.Field(default=None)
     """
     The zero-based index of the item the issue relates to, when no resource ID exists yet.

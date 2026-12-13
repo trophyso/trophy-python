@@ -207,6 +207,7 @@ if typing.TYPE_CHECKING:
     from .list_tenants_response import ListTenantsResponse
     from .messaging_preferences import MessagingPreferences
     from .metric_baseline import MetricBaseline
+    from .metric_baseline_event_attribute import MetricBaselineEventAttribute
     from .metric_event_leaderboard_response import MetricEventLeaderboardResponse
     from .metric_event_leaderboard_response_breakdown_attribute_values_item import (
         MetricEventLeaderboardResponseBreakdownAttributeValuesItem,
@@ -574,6 +575,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListTenantsResponse": ".list_tenants_response",
     "MessagingPreferences": ".messaging_preferences",
     "MetricBaseline": ".metric_baseline",
+    "MetricBaselineEventAttribute": ".metric_baseline_event_attribute",
     "MetricEventLeaderboardResponse": ".metric_event_leaderboard_response",
     "MetricEventLeaderboardResponseBreakdownAttributeValuesItem": ".metric_event_leaderboard_response_breakdown_attribute_values_item",
     "MetricEventPointsResponse": ".metric_event_points_response",
@@ -955,6 +957,7 @@ __all__ = [
     "ListTenantsResponse",
     "MessagingPreferences",
     "MetricBaseline",
+    "MetricBaselineEventAttribute",
     "MetricEventLeaderboardResponse",
     "MetricEventLeaderboardResponseBreakdownAttributeValuesItem",
     "MetricEventPointsResponse",

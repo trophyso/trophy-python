@@ -67,7 +67,7 @@ class MetricsClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.33.0",
+            "1.34.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -102,7 +102,7 @@ class MetricsClient:
         from trophy import CreateMetricRequestItem, TrophyApi
 
         client = TrophyApi(
-            "1.33.0",
+            "1.34.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -151,7 +151,7 @@ class MetricsClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.33.0",
+            "1.34.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -188,7 +188,7 @@ class MetricsClient:
         from trophy import TrophyApi, UpdateMetricRequestItem
 
         client = TrophyApi(
-            "1.33.0",
+            "1.34.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -232,7 +232,7 @@ class MetricsClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.33.0",
+            "1.34.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -266,7 +266,7 @@ class MetricsClient:
         from trophy import BatchMetricEvent, BatchMetricEventUser, TrophyApi
 
         client = TrophyApi(
-            "1.33.0",
+            "1.34.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -318,11 +318,11 @@ class MetricsClient:
 
         Examples
         --------
-        from trophy import AdminUpsertedUser, TrophyApi
+        from trophy import AdminUpsertedUser, MetricBaselineEventAttribute, TrophyApi
         from trophy.admin.metrics import SetMetricBaselinesRequestBaselinesItem
 
         client = TrophyApi(
-            "1.33.0",
+            "1.34.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -343,6 +343,17 @@ class MetricsClient:
                     ),
                     metric_id="d01dcbcb-d51e-4c12-b054-dc811dcdc623",
                     value=1200.0,
+                ),
+                SetMetricBaselinesRequestBaselinesItem(
+                    user=AdminUpsertedUser(
+                        id="user-456",
+                    ),
+                    metric_id="d01dcbcb-d51e-4c12-b054-dc811dcdc623",
+                    event_attribute=MetricBaselineEventAttribute(
+                        attribute_id="4f1c2a9e-7b3d-4e9a-9c51-0d2e5f7b8c34",
+                        attribute_value="web",
+                    ),
+                    value=800.0,
                 ),
             ],
         )
@@ -399,7 +410,7 @@ class AsyncMetricsClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.33.0",
+            "1.34.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -442,7 +453,7 @@ class AsyncMetricsClient:
         from trophy import AsyncTrophyApi, CreateMetricRequestItem
 
         client = AsyncTrophyApi(
-            "1.33.0",
+            "1.34.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -499,7 +510,7 @@ class AsyncMetricsClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.33.0",
+            "1.34.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -544,7 +555,7 @@ class AsyncMetricsClient:
         from trophy import AsyncTrophyApi, UpdateMetricRequestItem
 
         client = AsyncTrophyApi(
-            "1.33.0",
+            "1.34.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -596,7 +607,7 @@ class AsyncMetricsClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.33.0",
+            "1.34.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -638,7 +649,7 @@ class AsyncMetricsClient:
         from trophy import AsyncTrophyApi, BatchMetricEvent, BatchMetricEventUser
 
         client = AsyncTrophyApi(
-            "1.33.0",
+            "1.34.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -701,11 +712,15 @@ class AsyncMetricsClient:
         --------
         import asyncio
 
-        from trophy import AdminUpsertedUser, AsyncTrophyApi
+        from trophy import (
+            AdminUpsertedUser,
+            AsyncTrophyApi,
+            MetricBaselineEventAttribute,
+        )
         from trophy.admin.metrics import SetMetricBaselinesRequestBaselinesItem
 
         client = AsyncTrophyApi(
-            "1.33.0",
+            "1.34.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -729,6 +744,17 @@ class AsyncMetricsClient:
                         ),
                         metric_id="d01dcbcb-d51e-4c12-b054-dc811dcdc623",
                         value=1200.0,
+                    ),
+                    SetMetricBaselinesRequestBaselinesItem(
+                        user=AdminUpsertedUser(
+                            id="user-456",
+                        ),
+                        metric_id="d01dcbcb-d51e-4c12-b054-dc811dcdc623",
+                        event_attribute=MetricBaselineEventAttribute(
+                            attribute_id="4f1c2a9e-7b3d-4e9a-9c51-0d2e5f7b8c34",
+                            attribute_value="web",
+                        ),
+                        value=800.0,
                     ),
                 ],
             )

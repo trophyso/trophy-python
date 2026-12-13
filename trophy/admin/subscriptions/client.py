@@ -64,7 +64,7 @@ class SubscriptionsClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.33.0",
+            "1.34.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -100,7 +100,7 @@ class SubscriptionsClient:
         from trophy import SetSubscriptionRequestItem, TrophyApi
 
         client = TrophyApi(
-            "1.33.0",
+            "1.34.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -149,7 +149,7 @@ class SubscriptionsClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.33.0",
+            "1.34.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -216,7 +216,7 @@ class AsyncSubscriptionsClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.33.0",
+            "1.34.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -262,7 +262,7 @@ class AsyncSubscriptionsClient:
         from trophy import AsyncTrophyApi, SetSubscriptionRequestItem
 
         client = AsyncTrophyApi(
-            "1.33.0",
+            "1.34.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -319,7 +319,7 @@ class AsyncSubscriptionsClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.33.0",
+            "1.34.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )

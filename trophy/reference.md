@@ -4948,7 +4948,7 @@ Set historical metric totals for users from before tracking started in Trophy.
 <dd>
 
 ```python
-from trophy import TrophyApi, AdminUpsertedUser
+from trophy import TrophyApi, AdminUpsertedUser, MetricBaselineEventAttribute
 from trophy.environment import TrophyApiEnvironment
 from trophy.admin.metrics import SetMetricBaselinesRequestBaselinesItem
 
@@ -4975,6 +4975,17 @@ client.admin.metrics.set_baselines(
             ),
             metric_id="d01dcbcb-d51e-4c12-b054-dc811dcdc623",
             value=1200,
+        ),
+        SetMetricBaselinesRequestBaselinesItem(
+            user=AdminUpsertedUser(
+                id="user-456",
+            ),
+            metric_id="d01dcbcb-d51e-4c12-b054-dc811dcdc623",
+            event_attribute=MetricBaselineEventAttribute(
+                attribute_id="4f1c2a9e-7b3d-4e9a-9c51-0d2e5f7b8c34",
+                attribute_value="web",
+            ),
+            value=800,
         )
     ],
 )

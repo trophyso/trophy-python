@@ -7,6 +7,7 @@ import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
 from .admin_issue_severity import AdminIssueSeverity
+from .metric_baseline_event_attribute import MetricBaselineEventAttribute
 
 
 class AdminIssue(UniversalBaseModel):
@@ -35,6 +36,14 @@ class AdminIssue(UniversalBaseModel):
         typing.Optional[str],
         FieldMetadata(alias="metricId"),
         pydantic.Field(alias="metricId", description="The ID of the metric the issue relates to, when applicable."),
+    ] = None
+    event_attribute: typing_extensions.Annotated[
+        typing.Optional[MetricBaselineEventAttribute],
+        FieldMetadata(alias="eventAttribute"),
+        pydantic.Field(
+            alias="eventAttribute",
+            description="The event attribute value of the metric baseline the issue relates to, when applicable.",
+        ),
     ] = None
     index: typing.Optional[int] = pydantic.Field(default=None)
     """

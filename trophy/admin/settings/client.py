@@ -49,7 +49,7 @@ class SettingsClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.33.0",
+            "1.34.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -98,7 +98,7 @@ class SettingsClient:
         )
 
         client = TrophyApi(
-            "1.33.0",
+            "1.34.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -165,7 +165,7 @@ class AsyncSettingsClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.33.0",
+            "1.34.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -222,7 +222,7 @@ class AsyncSettingsClient:
         )
 
         client = AsyncTrophyApi(
-            "1.33.0",
+            "1.34.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )

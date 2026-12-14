@@ -6,6 +6,7 @@ import pydantic
 import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
+from .metric_baseline_event_attribute import MetricBaselineEventAttribute
 
 
 class MetricBaseline(UniversalBaseModel):
@@ -21,14 +22,22 @@ class MetricBaseline(UniversalBaseModel):
     metric_id: typing_extensions.Annotated[
         str, FieldMetadata(alias="metricId"), pydantic.Field(alias="metricId", description="The UUID of the metric.")
     ]
+    event_attribute: typing_extensions.Annotated[
+        typing.Optional[MetricBaselineEventAttribute],
+        FieldMetadata(alias="eventAttribute"),
+        pydantic.Field(
+            alias="eventAttribute",
+            description="The event attribute value the baseline is for, or null for the metric's baseline.",
+        ),
+    ] = None
     value: float = pydantic.Field()
     """
-    The baseline value set for this metric.
+    The baseline value set.
     """
 
     total: float = pydantic.Field()
     """
-    The user's lifetime total for this metric, including the baseline.
+    The user's lifetime total for this metric, or for the event attribute value, including the baseline.
     """
 
     completed_achievement_ids: typing_extensions.Annotated[

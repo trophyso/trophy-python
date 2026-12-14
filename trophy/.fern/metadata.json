@@ -3,7 +3,7 @@
   "generatorName": "fernapi/fern-python-sdk",
   "generatorVersion": "5.15.1",
   "generatorConfig": {},
-  "originGitCommit": "0b1e8ee0a3a8af08dd6dfe9acca85e07baadbe6e",
+  "originGitCommit": "82c5726977746a2b0e6a3681a91dfc7e63ead4ad",
   "originGitCommitIsDirty": true,
   "invokedBy": "ci",
   "ciProvider": "github"

@@ -51,6 +51,12 @@ class AdminPlan(UniversalBaseModel):
     What a subscriber to the plan is worth to you, like their lifetime value (LTV).
     """
 
+    entitlement_ids: typing_extensions.Annotated[
+        typing.List[str],
+        FieldMetadata(alias="entitlementIds"),
+        pydantic.Field(alias="entitlementIds", description="Entitlement IDs attached to this plan."),
+    ]
+
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
     else:

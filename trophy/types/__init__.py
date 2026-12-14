@@ -23,6 +23,7 @@ if typing.TYPE_CHECKING:
     from .admin_attribute import AdminAttribute
     from .admin_attribute_type import AdminAttributeType
     from .admin_currency import AdminCurrency
+    from .admin_entitlement import AdminEntitlement
     from .admin_environment import AdminEnvironment
     from .admin_error_body import AdminErrorBody
     from .admin_font_family import AdminFontFamily
@@ -94,6 +95,9 @@ if typing.TYPE_CHECKING:
     from .create_attribute_request_item_type import CreateAttributeRequestItemType
     from .create_attributes_request import CreateAttributesRequest
     from .create_attributes_response import CreateAttributesResponse
+    from .create_entitlement_request_item import CreateEntitlementRequestItem
+    from .create_entitlements_request import CreateEntitlementsRequest
+    from .create_entitlements_response import CreateEntitlementsResponse
     from .create_leaderboard_request_item import CreateLeaderboardRequestItem
     from .create_leaderboard_request_item_rank_by import CreateLeaderboardRequestItemRankBy
     from .create_leaderboard_request_item_run_unit import CreateLeaderboardRequestItemRunUnit
@@ -163,6 +167,7 @@ if typing.TYPE_CHECKING:
     from .delete_achievements_response import DeleteAchievementsResponse
     from .delete_application_keys_response import DeleteApplicationKeysResponse
     from .delete_attributes_response import DeleteAttributesResponse
+    from .delete_entitlements_response import DeleteEntitlementsResponse
     from .delete_leaderboards_response import DeleteLeaderboardsResponse
     from .delete_metrics_response import DeleteMetricsResponse
     from .delete_plans_response import DeletePlansResponse
@@ -193,6 +198,7 @@ if typing.TYPE_CHECKING:
     from .leaderboard_response_with_rankings_status import LeaderboardResponseWithRankingsStatus
     from .list_achievements_response import ListAchievementsResponse
     from .list_attributes_response import ListAttributesResponse
+    from .list_entitlements_response import ListEntitlementsResponse
     from .list_environments_response import ListEnvironmentsResponse
     from .list_leaderboards_response import ListLeaderboardsResponse
     from .list_metrics_response import ListMetricsResponse
@@ -298,6 +304,9 @@ if typing.TYPE_CHECKING:
     from .update_attribute_request_item import UpdateAttributeRequestItem
     from .update_attributes_request import UpdateAttributesRequest
     from .update_attributes_response import UpdateAttributesResponse
+    from .update_entitlement_request_item import UpdateEntitlementRequestItem
+    from .update_entitlements_request import UpdateEntitlementsRequest
+    from .update_entitlements_response import UpdateEntitlementsResponse
     from .update_leaderboard_request_item import UpdateLeaderboardRequestItem
     from .update_leaderboard_request_item_rank_by import UpdateLeaderboardRequestItemRankBy
     from .update_leaderboard_request_item_run_unit import UpdateLeaderboardRequestItemRunUnit
@@ -399,6 +408,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AdminAttribute": ".admin_attribute",
     "AdminAttributeType": ".admin_attribute_type",
     "AdminCurrency": ".admin_currency",
+    "AdminEntitlement": ".admin_entitlement",
     "AdminEnvironment": ".admin_environment",
     "AdminErrorBody": ".admin_error_body",
     "AdminFontFamily": ".admin_font_family",
@@ -470,6 +480,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateAttributeRequestItemType": ".create_attribute_request_item_type",
     "CreateAttributesRequest": ".create_attributes_request",
     "CreateAttributesResponse": ".create_attributes_response",
+    "CreateEntitlementRequestItem": ".create_entitlement_request_item",
+    "CreateEntitlementsRequest": ".create_entitlements_request",
+    "CreateEntitlementsResponse": ".create_entitlements_response",
     "CreateLeaderboardRequestItem": ".create_leaderboard_request_item",
     "CreateLeaderboardRequestItemRankBy": ".create_leaderboard_request_item_rank_by",
     "CreateLeaderboardRequestItemRunUnit": ".create_leaderboard_request_item_run_unit",
@@ -531,6 +544,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "DeleteAchievementsResponse": ".delete_achievements_response",
     "DeleteApplicationKeysResponse": ".delete_application_keys_response",
     "DeleteAttributesResponse": ".delete_attributes_response",
+    "DeleteEntitlementsResponse": ".delete_entitlements_response",
     "DeleteLeaderboardsResponse": ".delete_leaderboards_response",
     "DeleteMetricsResponse": ".delete_metrics_response",
     "DeletePlansResponse": ".delete_plans_response",
@@ -561,6 +575,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "LeaderboardResponseWithRankingsStatus": ".leaderboard_response_with_rankings_status",
     "ListAchievementsResponse": ".list_achievements_response",
     "ListAttributesResponse": ".list_attributes_response",
+    "ListEntitlementsResponse": ".list_entitlements_response",
     "ListEnvironmentsResponse": ".list_environments_response",
     "ListLeaderboardsResponse": ".list_leaderboards_response",
     "ListMetricsResponse": ".list_metrics_response",
@@ -660,6 +675,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateAttributeRequestItem": ".update_attribute_request_item",
     "UpdateAttributesRequest": ".update_attributes_request",
     "UpdateAttributesResponse": ".update_attributes_response",
+    "UpdateEntitlementRequestItem": ".update_entitlement_request_item",
+    "UpdateEntitlementsRequest": ".update_entitlements_request",
+    "UpdateEntitlementsResponse": ".update_entitlements_response",
     "UpdateLeaderboardRequestItem": ".update_leaderboard_request_item",
     "UpdateLeaderboardRequestItemRankBy": ".update_leaderboard_request_item_rank_by",
     "UpdateLeaderboardRequestItemRunUnit": ".update_leaderboard_request_item_run_unit",
@@ -781,6 +799,7 @@ __all__ = [
     "AdminAttribute",
     "AdminAttributeType",
     "AdminCurrency",
+    "AdminEntitlement",
     "AdminEnvironment",
     "AdminErrorBody",
     "AdminFontFamily",
@@ -852,6 +871,9 @@ __all__ = [
     "CreateAttributeRequestItemType",
     "CreateAttributesRequest",
     "CreateAttributesResponse",
+    "CreateEntitlementRequestItem",
+    "CreateEntitlementsRequest",
+    "CreateEntitlementsResponse",
     "CreateLeaderboardRequestItem",
     "CreateLeaderboardRequestItemRankBy",
     "CreateLeaderboardRequestItemRunUnit",
@@ -913,6 +935,7 @@ __all__ = [
     "DeleteAchievementsResponse",
     "DeleteApplicationKeysResponse",
     "DeleteAttributesResponse",
+    "DeleteEntitlementsResponse",
     "DeleteLeaderboardsResponse",
     "DeleteMetricsResponse",
     "DeletePlansResponse",
@@ -943,6 +966,7 @@ __all__ = [
     "LeaderboardResponseWithRankingsStatus",
     "ListAchievementsResponse",
     "ListAttributesResponse",
+    "ListEntitlementsResponse",
     "ListEnvironmentsResponse",
     "ListLeaderboardsResponse",
     "ListMetricsResponse",
@@ -1042,6 +1066,9 @@ __all__ = [
     "UpdateAttributeRequestItem",
     "UpdateAttributesRequest",
     "UpdateAttributesResponse",
+    "UpdateEntitlementRequestItem",
+    "UpdateEntitlementsRequest",
+    "UpdateEntitlementsResponse",
     "UpdateLeaderboardRequestItem",
     "UpdateLeaderboardRequestItemRankBy",
     "UpdateLeaderboardRequestItemRunUnit",

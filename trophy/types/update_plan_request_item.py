@@ -44,6 +44,15 @@ class UpdatePlanRequestItem(UniversalBaseModel):
     The new worth (LTV).
     """
 
+    entitlement_ids: typing_extensions.Annotated[
+        typing.Optional[typing.List[str]],
+        FieldMetadata(alias="entitlementIds"),
+        pydantic.Field(
+            alias="entitlementIds",
+            description="Replaces the plan's attached entitlements with these entitlement IDs. Leave out to keep existing attachments; pass `[]` to clear them.",
+        ),
+    ] = None
+
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
     else:

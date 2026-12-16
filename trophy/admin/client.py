@@ -11,6 +11,7 @@ if typing.TYPE_CHECKING:
     from .achievements.client import AchievementsClient, AsyncAchievementsClient
     from .application_api_keys.client import ApplicationApiKeysClient, AsyncApplicationApiKeysClient
     from .attributes.client import AsyncAttributesClient, AttributesClient
+    from .entitlements.client import AsyncEntitlementsClient, EntitlementsClient
     from .environments.client import AsyncEnvironmentsClient, EnvironmentsClient
     from .leaderboards.client import AsyncLeaderboardsClient, LeaderboardsClient
     from .metrics.client import AsyncMetricsClient, MetricsClient
@@ -31,6 +32,7 @@ class AdminClient:
         self._achievements: typing.Optional[AchievementsClient] = None
         self._rewards: typing.Optional[RewardsClient] = None
         self._metrics: typing.Optional[MetricsClient] = None
+        self._entitlements: typing.Optional[EntitlementsClient] = None
         self._plans: typing.Optional[PlansClient] = None
         self._subscriptions: typing.Optional[SubscriptionsClient] = None
         self._leaderboards: typing.Optional[LeaderboardsClient] = None
@@ -83,6 +85,14 @@ class AdminClient:
 
             self._metrics = MetricsClient(client_wrapper=self._client_wrapper)
         return self._metrics
+
+    @property
+    def entitlements(self):
+        if self._entitlements is None:
+            from .entitlements.client import EntitlementsClient  # noqa: E402
+
+            self._entitlements = EntitlementsClient(client_wrapper=self._client_wrapper)
+        return self._entitlements
 
     @property
     def plans(self):
@@ -165,6 +175,7 @@ class AsyncAdminClient:
         self._achievements: typing.Optional[AsyncAchievementsClient] = None
         self._rewards: typing.Optional[AsyncRewardsClient] = None
         self._metrics: typing.Optional[AsyncMetricsClient] = None
+        self._entitlements: typing.Optional[AsyncEntitlementsClient] = None
         self._plans: typing.Optional[AsyncPlansClient] = None
         self._subscriptions: typing.Optional[AsyncSubscriptionsClient] = None
         self._leaderboards: typing.Optional[AsyncLeaderboardsClient] = None
@@ -217,6 +228,14 @@ class AsyncAdminClient:
 
             self._metrics = AsyncMetricsClient(client_wrapper=self._client_wrapper)
         return self._metrics
+
+    @property
+    def entitlements(self):
+        if self._entitlements is None:
+            from .entitlements.client import AsyncEntitlementsClient  # noqa: E402
+
+            self._entitlements = AsyncEntitlementsClient(client_wrapper=self._client_wrapper)
+        return self._entitlements
 
     @property
     def plans(self):

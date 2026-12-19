@@ -6102,6 +6102,107 @@ client.admin.subscriptions.delete(
 </dl>
 </details>
 
+## Admin Points
+<details><summary><code>client.admin.points.<a href="src/trophy/admin/points/client.py">set_totals</a>(...) -> SetPointsTotalsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Set users' totals in points systems.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from trophy import TrophyApi, AdminUpsertedUser
+from trophy.environment import TrophyApiEnvironment
+from trophy.admin.points import SetPointsTotalsRequestTotalsItem
+
+client = TrophyApi(
+    api_key="<value>",
+    sdk_version="<X-SDK-VERSION>",
+    environment=TrophyApiEnvironment.PRODUCTION,
+)
+
+client.admin.points.set_totals(
+    totals=[
+        SetPointsTotalsRequestTotalsItem(
+            user=AdminUpsertedUser(
+                id="user-123",
+                email="user@example.com",
+                tz="Europe/London",
+            ),
+            system_id="0040fe51-6bce-4b44-b0ad-bddc4e123534",
+            total=1200,
+        ),
+        SetPointsTotalsRequestTotalsItem(
+            user=AdminUpsertedUser(
+                id="user-456",
+            ),
+            system_id="0040fe51-6bce-4b44-b0ad-bddc4e123534",
+            total=300,
+        )
+    ],
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**totals:** `typing.List[SetPointsTotalsRequestTotalsItem]` — Totals to set. Maximum 100 per request.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**notify:** `typing.Optional[bool]` — Send points webhooks for the changes. Defaults to false.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Admin Leaderboards
 <details><summary><code>client.admin.leaderboards.<a href="src/trophy/admin/leaderboards/client.py">list</a>(...) -> ListLeaderboardsResponse</code></summary>
 <dl>

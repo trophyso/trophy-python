@@ -5,13 +5,18 @@ from __future__ import annotations
 import typing
 
 from ...core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
+from ...core.request_options import RequestOptions
+from ...types.set_points_totals_response import SetPointsTotalsResponse
 from .raw_client import AsyncRawPointsClient, RawPointsClient
+from .types.set_points_totals_request_totals_item import SetPointsTotalsRequestTotalsItem
 
 if typing.TYPE_CHECKING:
     from .boosts.client import AsyncBoostsClient, BoostsClient
     from .levels.client import AsyncLevelsClient, LevelsClient
     from .systems.client import AsyncSystemsClient, SystemsClient
     from .triggers.client import AsyncTriggersClient, TriggersClient
+# this is used as the default value for optional parameters
+OMIT = typing.cast(typing.Any, ...)
 
 
 class PointsClient:
@@ -33,6 +38,66 @@ class PointsClient:
         RawPointsClient
         """
         return self._raw_client
+
+    def set_totals(
+        self,
+        *,
+        totals: typing.Sequence[SetPointsTotalsRequestTotalsItem],
+        notify: typing.Optional[bool] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> SetPointsTotalsResponse:
+        """
+        Set users' totals in points systems.
+
+        Parameters
+        ----------
+        totals : typing.Sequence[SetPointsTotalsRequestTotalsItem]
+            Totals to set. Maximum 100 per request.
+
+        notify : typing.Optional[bool]
+            Send points webhooks for the changes. Defaults to false.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        SetPointsTotalsResponse
+            Successful operation (no totals set)
+
+        Examples
+        --------
+        from trophy import AdminUpsertedUser, TrophyApi
+        from trophy.admin.points import SetPointsTotalsRequestTotalsItem
+
+        client = TrophyApi(
+            "1.37.0",
+            tenant_id="YOUR_TENANT_ID",
+            api_key="YOUR_API_KEY",
+        )
+        client.admin.points.set_totals(
+            totals=[
+                SetPointsTotalsRequestTotalsItem(
+                    user=AdminUpsertedUser(
+                        id="user-123",
+                        email="user@example.com",
+                        tz="Europe/London",
+                    ),
+                    system_id="0040fe51-6bce-4b44-b0ad-bddc4e123534",
+                    total=1200,
+                ),
+                SetPointsTotalsRequestTotalsItem(
+                    user=AdminUpsertedUser(
+                        id="user-456",
+                    ),
+                    system_id="0040fe51-6bce-4b44-b0ad-bddc4e123534",
+                    total=300,
+                ),
+            ],
+        )
+        """
+        _response = self._raw_client.set_totals(totals=totals, notify=notify, request_options=request_options)
+        return _response.data
 
     @property
     def systems(self):
@@ -86,6 +151,74 @@ class AsyncPointsClient:
         AsyncRawPointsClient
         """
         return self._raw_client
+
+    async def set_totals(
+        self,
+        *,
+        totals: typing.Sequence[SetPointsTotalsRequestTotalsItem],
+        notify: typing.Optional[bool] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> SetPointsTotalsResponse:
+        """
+        Set users' totals in points systems.
+
+        Parameters
+        ----------
+        totals : typing.Sequence[SetPointsTotalsRequestTotalsItem]
+            Totals to set. Maximum 100 per request.
+
+        notify : typing.Optional[bool]
+            Send points webhooks for the changes. Defaults to false.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        SetPointsTotalsResponse
+            Successful operation (no totals set)
+
+        Examples
+        --------
+        import asyncio
+
+        from trophy import AdminUpsertedUser, AsyncTrophyApi
+        from trophy.admin.points import SetPointsTotalsRequestTotalsItem
+
+        client = AsyncTrophyApi(
+            "1.37.0",
+            tenant_id="YOUR_TENANT_ID",
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.admin.points.set_totals(
+                totals=[
+                    SetPointsTotalsRequestTotalsItem(
+                        user=AdminUpsertedUser(
+                            id="user-123",
+                            email="user@example.com",
+                            tz="Europe/London",
+                        ),
+                        system_id="0040fe51-6bce-4b44-b0ad-bddc4e123534",
+                        total=1200,
+                    ),
+                    SetPointsTotalsRequestTotalsItem(
+                        user=AdminUpsertedUser(
+                            id="user-456",
+                        ),
+                        system_id="0040fe51-6bce-4b44-b0ad-bddc4e123534",
+                        total=300,
+                    ),
+                ],
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.set_totals(totals=totals, notify=notify, request_options=request_options)
+        return _response.data
 
     @property
     def systems(self):

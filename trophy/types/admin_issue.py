@@ -45,6 +45,13 @@ class AdminIssue(UniversalBaseModel):
             description="The event attribute value of the metric baseline the issue relates to, when applicable.",
         ),
     ] = None
+    system_id: typing_extensions.Annotated[
+        typing.Optional[str],
+        FieldMetadata(alias="systemId"),
+        pydantic.Field(
+            alias="systemId", description="The ID of the points system the issue relates to, when applicable."
+        ),
+    ] = None
     index: typing.Optional[int] = pydantic.Field(default=None)
     """
     The zero-based index of the item the issue relates to, when no resource ID exists yet.

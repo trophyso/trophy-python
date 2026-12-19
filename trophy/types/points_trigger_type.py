@@ -3,5 +3,5 @@
 import typing
 
 PointsTriggerType = typing.Union[
-    typing.Literal["metric", "achievement", "streak", "time", "user_creation", "reward"], typing.Any
+    typing.Literal["metric", "achievement", "streak", "time", "user_creation", "reward", "adjustment"], typing.Any
 ]

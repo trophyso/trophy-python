@@ -63,7 +63,7 @@ class PlansClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.36.0",
+            "1.37.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -98,7 +98,7 @@ class PlansClient:
         from trophy import CreatePlanRequestItem, TrophyApi
 
         client = TrophyApi(
-            "1.36.0",
+            "1.37.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -153,7 +153,7 @@ class PlansClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.36.0",
+            "1.37.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -190,7 +190,7 @@ class PlansClient:
         from trophy import TrophyApi, UpdatePlanRequestItem
 
         client = TrophyApi(
-            "1.36.0",
+            "1.37.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -234,7 +234,7 @@ class PlansClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.36.0",
+            "1.37.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -294,7 +294,7 @@ class AsyncPlansClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.36.0",
+            "1.37.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -337,7 +337,7 @@ class AsyncPlansClient:
         from trophy import AsyncTrophyApi, CreatePlanRequestItem
 
         client = AsyncTrophyApi(
-            "1.36.0",
+            "1.37.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -400,7 +400,7 @@ class AsyncPlansClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.36.0",
+            "1.37.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -445,7 +445,7 @@ class AsyncPlansClient:
         from trophy import AsyncTrophyApi, UpdatePlanRequestItem
 
         client = AsyncTrophyApi(
-            "1.36.0",
+            "1.37.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -497,7 +497,7 @@ class AsyncPlansClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.36.0",
+            "1.37.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )

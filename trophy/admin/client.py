@@ -35,13 +35,13 @@ class AdminClient:
         self._entitlements: typing.Optional[EntitlementsClient] = None
         self._plans: typing.Optional[PlansClient] = None
         self._subscriptions: typing.Optional[SubscriptionsClient] = None
+        self._points: typing.Optional[PointsClient] = None
         self._leaderboards: typing.Optional[LeaderboardsClient] = None
         self._streaks: typing.Optional[StreaksClient] = None
         self._settings: typing.Optional[SettingsClient] = None
         self._application_api_keys: typing.Optional[ApplicationApiKeysClient] = None
         self._environments: typing.Optional[EnvironmentsClient] = None
         self._tenants: typing.Optional[TenantsClient] = None
-        self._points: typing.Optional[PointsClient] = None
 
     @property
     def with_raw_response(self) -> RawAdminClient:
@@ -111,6 +111,14 @@ class AdminClient:
         return self._subscriptions
 
     @property
+    def points(self):
+        if self._points is None:
+            from .points.client import PointsClient  # noqa: E402
+
+            self._points = PointsClient(client_wrapper=self._client_wrapper)
+        return self._points
+
+    @property
     def leaderboards(self):
         if self._leaderboards is None:
             from .leaderboards.client import LeaderboardsClient  # noqa: E402
@@ -158,14 +166,6 @@ class AdminClient:
             self._tenants = TenantsClient(client_wrapper=self._client_wrapper)
         return self._tenants
 
-    @property
-    def points(self):
-        if self._points is None:
-            from .points.client import PointsClient  # noqa: E402
-
-            self._points = PointsClient(client_wrapper=self._client_wrapper)
-        return self._points
-
 
 class AsyncAdminClient:
     def __init__(self, *, client_wrapper: AsyncClientWrapper):
@@ -178,13 +178,13 @@ class AsyncAdminClient:
         self._entitlements: typing.Optional[AsyncEntitlementsClient] = None
         self._plans: typing.Optional[AsyncPlansClient] = None
         self._subscriptions: typing.Optional[AsyncSubscriptionsClient] = None
+        self._points: typing.Optional[AsyncPointsClient] = None
         self._leaderboards: typing.Optional[AsyncLeaderboardsClient] = None
         self._streaks: typing.Optional[AsyncStreaksClient] = None
         self._settings: typing.Optional[AsyncSettingsClient] = None
         self._application_api_keys: typing.Optional[AsyncApplicationApiKeysClient] = None
         self._environments: typing.Optional[AsyncEnvironmentsClient] = None
         self._tenants: typing.Optional[AsyncTenantsClient] = None
-        self._points: typing.Optional[AsyncPointsClient] = None
 
     @property
     def with_raw_response(self) -> AsyncRawAdminClient:
@@ -254,6 +254,14 @@ class AsyncAdminClient:
         return self._subscriptions
 
     @property
+    def points(self):
+        if self._points is None:
+            from .points.client import AsyncPointsClient  # noqa: E402
+
+            self._points = AsyncPointsClient(client_wrapper=self._client_wrapper)
+        return self._points
+
+    @property
     def leaderboards(self):
         if self._leaderboards is None:
             from .leaderboards.client import AsyncLeaderboardsClient  # noqa: E402
@@ -300,11 +308,3 @@ class AsyncAdminClient:
 
             self._tenants = AsyncTenantsClient(client_wrapper=self._client_wrapper)
         return self._tenants
-
-    @property
-    def points(self):
-        if self._points is None:
-            from .points.client import AsyncPointsClient  # noqa: E402
-
-            self._points = AsyncPointsClient(client_wrapper=self._client_wrapper)
-        return self._points

@@ -259,6 +259,7 @@ if typing.TYPE_CHECKING:
     from .points_response import PointsResponse
     from .points_summary_response import PointsSummaryResponse
     from .points_system_response import PointsSystemResponse
+    from .points_total import PointsTotal
     from .points_trigger import PointsTrigger
     from .points_trigger_event_attribute import PointsTriggerEventAttribute
     from .points_trigger_event_attributes_item import PointsTriggerEventAttributesItem
@@ -276,6 +277,7 @@ if typing.TYPE_CHECKING:
     from .reward_webhook_event_redemption import RewardWebhookEventRedemption
     from .reward_webhook_event_type import RewardWebhookEventType
     from .set_metric_baselines_response import SetMetricBaselinesResponse
+    from .set_points_totals_response import SetPointsTotalsResponse
     from .set_subscription_request_item import SetSubscriptionRequestItem
     from .set_subscriptions_request import SetSubscriptionsRequest
     from .set_subscriptions_response import SetSubscriptionsResponse
@@ -630,6 +632,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PointsResponse": ".points_response",
     "PointsSummaryResponse": ".points_summary_response",
     "PointsSystemResponse": ".points_system_response",
+    "PointsTotal": ".points_total",
     "PointsTrigger": ".points_trigger",
     "PointsTriggerEventAttribute": ".points_trigger_event_attribute",
     "PointsTriggerEventAttributesItem": ".points_trigger_event_attributes_item",
@@ -647,6 +650,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "RewardWebhookEventRedemption": ".reward_webhook_event_redemption",
     "RewardWebhookEventType": ".reward_webhook_event_type",
     "SetMetricBaselinesResponse": ".set_metric_baselines_response",
+    "SetPointsTotalsResponse": ".set_points_totals_response",
     "SetSubscriptionRequestItem": ".set_subscription_request_item",
     "SetSubscriptionsRequest": ".set_subscriptions_request",
     "SetSubscriptionsResponse": ".set_subscriptions_response",
@@ -1021,6 +1025,7 @@ __all__ = [
     "PointsResponse",
     "PointsSummaryResponse",
     "PointsSystemResponse",
+    "PointsTotal",
     "PointsTrigger",
     "PointsTriggerEventAttribute",
     "PointsTriggerEventAttributesItem",
@@ -1038,6 +1043,7 @@ __all__ = [
     "RewardWebhookEventRedemption",
     "RewardWebhookEventType",
     "SetMetricBaselinesResponse",
+    "SetPointsTotalsResponse",
     "SetSubscriptionRequestItem",
     "SetSubscriptionsRequest",
     "SetSubscriptionsResponse",

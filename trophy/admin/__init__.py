@@ -23,11 +23,13 @@ if typing.TYPE_CHECKING:
         tenants,
     )
     from .metrics import SetMetricBaselinesRequestBaselinesItem
+    from .points import SetPointsTotalsRequestTotalsItem
     from .streaks import ResetStreaksRequestUsersItem, RestoreStreaksRequestUsersItem
 _dynamic_imports: typing.Dict[str, str] = {
     "ResetStreaksRequestUsersItem": ".streaks",
     "RestoreStreaksRequestUsersItem": ".streaks",
     "SetMetricBaselinesRequestBaselinesItem": ".metrics",
+    "SetPointsTotalsRequestTotalsItem": ".points",
     "achievements": ".achievements",
     "application_api_keys": ".application_api_keys",
     "attributes": ".attributes",
@@ -70,6 +72,7 @@ __all__ = [
     "ResetStreaksRequestUsersItem",
     "RestoreStreaksRequestUsersItem",
     "SetMetricBaselinesRequestBaselinesItem",
+    "SetPointsTotalsRequestTotalsItem",
     "achievements",
     "application_api_keys",
     "attributes",

@@ -199,7 +199,7 @@ class RawSubscriptionsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[DeleteSubscriptionsResponse]:
         """
-        Delete subscriptions by ID.
+        Delete subscriptions by ID. Subscriptions from Stripe or RevenueCat are read-only, so each of their IDs is returned as an issue.
 
         Parameters
         ----------
@@ -441,7 +441,7 @@ class AsyncRawSubscriptionsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[DeleteSubscriptionsResponse]:
         """
-        Delete subscriptions by ID.
+        Delete subscriptions by ID. Subscriptions from Stripe or RevenueCat are read-only, so each of their IDs is returned as an issue.
 
         Parameters
         ----------

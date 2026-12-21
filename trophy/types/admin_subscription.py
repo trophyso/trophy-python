@@ -8,6 +8,7 @@ import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
 from .admin_plan_interval import AdminPlanInterval
+from .admin_subscription_source import AdminSubscriptionSource
 from .admin_subscription_status import AdminSubscriptionStatus
 
 
@@ -28,12 +29,17 @@ class AdminSubscription(UniversalBaseModel):
     ]
     key: str = pydantic.Field()
     """
-    The subscription's key, unique per user.
+    The subscription's key, unique per user and source. A Stripe subscription's is its ID, and a Stripe one-time purchase's is its Checkout Session ID. A RevenueCat subscription's or one-time purchase's is its ID.
+    """
+
+    source: AdminSubscriptionSource = pydantic.Field()
+    """
+    Where the subscription comes from. Only `api` subscriptions can be written and deleted through the Admin API; those from Stripe or RevenueCat are read-only.
     """
 
     plan: typing.Optional[str] = pydantic.Field(default=None)
     """
-    The plan's key, or `null` if the plan was deleted.
+    The plan's key, or `null` if the plan was deleted, or the subscription's product grants no plan.
     """
 
     product: typing.Optional[str] = pydantic.Field(default=None)

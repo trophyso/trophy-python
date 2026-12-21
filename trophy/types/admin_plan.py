@@ -11,7 +11,7 @@ from .admin_plan_interval import AdminPlanInterval
 
 class AdminPlan(UniversalBaseModel):
     """
-    A plan. Amounts are in your settings' `currency`.
+    A plan: a tier users pay for, like Pro, whatever their billing period. Its price and interval are its usual price, which subscriptions default to; each subscription keeps its own. Amounts are in your settings' `currency`.
     """
 
     id: str = pydantic.Field()
@@ -31,19 +31,20 @@ class AdminPlan(UniversalBaseModel):
 
     price: typing.Optional[float] = pydantic.Field(default=None)
     """
-    The price per billing period, or the one-time price of a lifetime plan.
+    The plan's usual price per billing period, or its one-time price when it has no interval.
     """
 
     interval: typing.Optional[AdminPlanInterval] = pydantic.Field(default=None)
     """
-    How often the plan renews; `null` for a lifetime plan.
+    How often the usual price renews; `null` when it's one-time.
     """
 
     interval_count: typing_extensions.Annotated[
         typing.Optional[int],
         FieldMetadata(alias="intervalCount"),
         pydantic.Field(
-            alias="intervalCount", description="How many intervals make one billing period; `null` for a lifetime plan."
+            alias="intervalCount",
+            description="How many intervals make the usual price's billing period; `null` when it's one-time.",
         ),
     ] = None
     worth: float = pydantic.Field()

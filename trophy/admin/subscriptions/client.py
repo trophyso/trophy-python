@@ -64,7 +64,7 @@ class SubscriptionsClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.37.0",
+            "1.38.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -100,7 +100,7 @@ class SubscriptionsClient:
         from trophy import SetSubscriptionRequestItem, TrophyApi
 
         client = TrophyApi(
-            "1.37.0",
+            "1.38.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -129,7 +129,7 @@ class SubscriptionsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> DeleteSubscriptionsResponse:
         """
-        Delete subscriptions by ID.
+        Delete subscriptions by ID. Subscriptions from Stripe or RevenueCat are read-only, so each of their IDs is returned as an issue.
 
         Parameters
         ----------
@@ -149,7 +149,7 @@ class SubscriptionsClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.37.0",
+            "1.38.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -216,7 +216,7 @@ class AsyncSubscriptionsClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.37.0",
+            "1.38.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -262,7 +262,7 @@ class AsyncSubscriptionsClient:
         from trophy import AsyncTrophyApi, SetSubscriptionRequestItem
 
         client = AsyncTrophyApi(
-            "1.37.0",
+            "1.38.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -297,7 +297,7 @@ class AsyncSubscriptionsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> DeleteSubscriptionsResponse:
         """
-        Delete subscriptions by ID.
+        Delete subscriptions by ID. Subscriptions from Stripe or RevenueCat are read-only, so each of their IDs is returned as an issue.
 
         Parameters
         ----------
@@ -319,7 +319,7 @@ class AsyncSubscriptionsClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.37.0",
+            "1.38.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )

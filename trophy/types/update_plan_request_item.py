@@ -31,7 +31,7 @@ class UpdatePlanRequestItem(UniversalBaseModel):
 
     interval: typing.Optional[AdminPlanInterval] = pydantic.Field(default=None)
     """
-    The new interval, which resets `intervalCount` to 1 unless you send one. `null` makes the plan lifetime.
+    The new interval, which resets `intervalCount` to 1 unless you send one. `null` makes the usual price one-time.
     """
 
     interval_count: typing_extensions.Annotated[

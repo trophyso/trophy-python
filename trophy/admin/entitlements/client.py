@@ -63,7 +63,7 @@ class EntitlementsClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.37.0",
+            "1.38.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -98,7 +98,7 @@ class EntitlementsClient:
         from trophy import CreateEntitlementRequestItem, TrophyApi
 
         client = TrophyApi(
-            "1.37.0",
+            "1.38.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -146,7 +146,7 @@ class EntitlementsClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.37.0",
+            "1.38.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -183,7 +183,7 @@ class EntitlementsClient:
         from trophy import TrophyApi, UpdateEntitlementRequestItem
 
         client = TrophyApi(
-            "1.37.0",
+            "1.38.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -225,7 +225,7 @@ class EntitlementsClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.37.0",
+            "1.38.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -285,7 +285,7 @@ class AsyncEntitlementsClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.37.0",
+            "1.38.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -328,7 +328,7 @@ class AsyncEntitlementsClient:
         from trophy import AsyncTrophyApi, CreateEntitlementRequestItem
 
         client = AsyncTrophyApi(
-            "1.37.0",
+            "1.38.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -384,7 +384,7 @@ class AsyncEntitlementsClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.37.0",
+            "1.38.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -429,7 +429,7 @@ class AsyncEntitlementsClient:
         from trophy import AsyncTrophyApi, UpdateEntitlementRequestItem
 
         client = AsyncTrophyApi(
-            "1.37.0",
+            "1.38.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -479,7 +479,7 @@ class AsyncEntitlementsClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.37.0",
+            "1.38.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )

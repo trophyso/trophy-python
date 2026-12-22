@@ -6037,7 +6037,7 @@ client.admin.subscriptions.set(
 <dl>
 <dd>
 
-Delete subscriptions by ID.
+Delete subscriptions by ID. Subscriptions from Stripe or RevenueCat are read-only, so each of their IDs is returned as an issue.
 </dd>
 </dl>
 </dd>

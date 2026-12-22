@@ -70,6 +70,7 @@ if typing.TYPE_CHECKING:
     from .admin_streak_pause import AdminStreakPause
     from .admin_streak_pause_status import AdminStreakPauseStatus
     from .admin_subscription import AdminSubscription
+    from .admin_subscription_source import AdminSubscriptionSource
     from .admin_subscription_status import AdminSubscriptionStatus
     from .admin_tenant import AdminTenant
     from .admin_tenant_status import AdminTenantStatus
@@ -457,6 +458,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AdminStreakPause": ".admin_streak_pause",
     "AdminStreakPauseStatus": ".admin_streak_pause_status",
     "AdminSubscription": ".admin_subscription",
+    "AdminSubscriptionSource": ".admin_subscription_source",
     "AdminSubscriptionStatus": ".admin_subscription_status",
     "AdminTenant": ".admin_tenant",
     "AdminTenantStatus": ".admin_tenant_status",
@@ -850,6 +852,7 @@ __all__ = [
     "AdminStreakPause",
     "AdminStreakPauseStatus",
     "AdminSubscription",
+    "AdminSubscriptionSource",
     "AdminSubscriptionStatus",
     "AdminTenant",
     "AdminTenantStatus",

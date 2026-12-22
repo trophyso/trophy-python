@@ -26,12 +26,12 @@ class CreatePlanRequestItem(UniversalBaseModel):
 
     price: typing.Optional[float] = pydantic.Field(default=None)
     """
-    The price per billing period, or the one-time price of a lifetime plan.
+    The plan's usual price per billing period, or its one-time price when it has no interval.
     """
 
     interval: typing.Optional[AdminPlanInterval] = pydantic.Field(default=None)
     """
-    How often the plan renews. Leave out, or set to `null`, for a lifetime plan.
+    How often the usual price renews. Leave out, or set to `null`, when it's one-time.
     """
 
     interval_count: typing_extensions.Annotated[
@@ -39,7 +39,7 @@ class CreatePlanRequestItem(UniversalBaseModel):
         FieldMetadata(alias="intervalCount"),
         pydantic.Field(
             alias="intervalCount",
-            description="How many intervals make one billing period, like 3 with `interval: month` for a quarterly plan. Defaults to 1. Needs an `interval`.",
+            description="How many intervals make the usual price's billing period, like 3 with `interval: month` for a quarterly price. Defaults to 1. Needs an `interval`.",
         ),
     ] = None
     worth: float = pydantic.Field()

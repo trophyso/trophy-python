@@ -934,6 +934,7 @@ class RawUsersClient:
         aggregation: UsersMetricEventSummaryRequestAggregation,
         start_date: str,
         end_date: str,
+        event_attributes: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[typing.List[UsersMetricEventSummaryResponseItem]]:
         """
@@ -956,6 +957,9 @@ class RawUsersClient:
         end_date : str
             The end date for the data range in YYYY-MM-DD format. The endDate must be after the startDate, and the date range must not exceed 400 days.
 
+        event_attributes : typing.Optional[str]
+            Optional event attribute key and value to filter the events by, separated by a colon. For example, `source:mobile`. Only one event attribute is supported.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -972,6 +976,7 @@ class RawUsersClient:
                 "aggregation": aggregation,
                 "startDate": start_date,
                 "endDate": end_date,
+                "eventAttributes": event_attributes,
             },
             request_options=request_options,
         )
@@ -3427,6 +3432,7 @@ class AsyncRawUsersClient:
         aggregation: UsersMetricEventSummaryRequestAggregation,
         start_date: str,
         end_date: str,
+        event_attributes: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[typing.List[UsersMetricEventSummaryResponseItem]]:
         """
@@ -3449,6 +3455,9 @@ class AsyncRawUsersClient:
         end_date : str
             The end date for the data range in YYYY-MM-DD format. The endDate must be after the startDate, and the date range must not exceed 400 days.
 
+        event_attributes : typing.Optional[str]
+            Optional event attribute key and value to filter the events by, separated by a colon. For example, `source:mobile`. Only one event attribute is supported.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -3465,6 +3474,7 @@ class AsyncRawUsersClient:
                 "aggregation": aggregation,
                 "startDate": start_date,
                 "endDate": end_date,
+                "eventAttributes": event_attributes,
             },
             request_options=request_options,
         )

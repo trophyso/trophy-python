@@ -71,7 +71,7 @@ class PointsClient:
         from trophy.admin.points import SetPointsTotalsRequestTotalsItem
 
         client = TrophyApi(
-            "1.40.0",
+            "1.41.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -186,7 +186,7 @@ class AsyncPointsClient:
         from trophy.admin.points import SetPointsTotalsRequestTotalsItem
 
         client = AsyncTrophyApi(
-            "1.40.0",
+            "1.41.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )

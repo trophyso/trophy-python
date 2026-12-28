@@ -246,6 +246,7 @@ if typing.TYPE_CHECKING:
         PatchPointsTriggersRequestItemUserAttributesItem,
     )
     from .patch_points_triggers_response import PatchPointsTriggersResponse
+    from .personal_best_streak_response import PersonalBestStreakResponse
     from .points_award import PointsAward
     from .points_boost import PointsBoost
     from .points_boost_rounding import PointsBoostRounding
@@ -620,6 +621,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PatchPointsTriggersRequestItemType": ".patch_points_triggers_request_item_type",
     "PatchPointsTriggersRequestItemUserAttributesItem": ".patch_points_triggers_request_item_user_attributes_item",
     "PatchPointsTriggersResponse": ".patch_points_triggers_response",
+    "PersonalBestStreakResponse": ".personal_best_streak_response",
     "PointsAward": ".points_award",
     "PointsBoost": ".points_boost",
     "PointsBoostRounding": ".points_boost_rounding",
@@ -1014,6 +1016,7 @@ __all__ = [
     "PatchPointsTriggersRequestItemType",
     "PatchPointsTriggersRequestItemUserAttributesItem",
     "PatchPointsTriggersResponse",
+    "PersonalBestStreakResponse",
     "PointsAward",
     "PointsBoost",
     "PointsBoostRounding",

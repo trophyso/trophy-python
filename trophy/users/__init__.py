@@ -12,11 +12,13 @@ if typing.TYPE_CHECKING:
         UsersPointsEventSummaryRequestAggregation,
         UsersPointsEventSummaryResponseItem,
     )
+    from . import personal_bests
 _dynamic_imports: typing.Dict[str, str] = {
     "UsersMetricEventSummaryRequestAggregation": ".types",
     "UsersMetricEventSummaryResponseItem": ".types",
     "UsersPointsEventSummaryRequestAggregation": ".types",
     "UsersPointsEventSummaryResponseItem": ".types",
+    "personal_bests": ".personal_bests",
 }
 
 
@@ -46,4 +48,5 @@ __all__ = [
     "UsersMetricEventSummaryResponseItem",
     "UsersPointsEventSummaryRequestAggregation",
     "UsersPointsEventSummaryResponseItem",
+    "personal_bests",
 ]

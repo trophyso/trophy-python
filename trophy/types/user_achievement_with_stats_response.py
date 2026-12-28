@@ -19,6 +19,14 @@ class UserAchievementWithStatsResponse(AchievementWithStatsResponse):
             description="The date and time the achievement was completed, in ISO 8601 format. Null if the achievement has not been completed.",
         ),
     ] = None
+    current_metric_value: typing_extensions.Annotated[
+        typing.Optional[float],
+        FieldMetadata(alias="currentMetricValue"),
+        pydantic.Field(
+            alias="currentMetricValue",
+            description="The user's current total for the metric, counting only events that match `eventAttributes` (only applicable if trigger = 'metric')",
+        ),
+    ] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

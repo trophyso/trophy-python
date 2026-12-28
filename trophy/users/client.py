@@ -102,7 +102,7 @@ class UsersClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.38.0",
+            "1.39.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -145,7 +145,7 @@ class UsersClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.38.0",
+            "1.39.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -211,7 +211,7 @@ class UsersClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.38.0",
+            "1.39.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -291,7 +291,7 @@ class UsersClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.38.0",
+            "1.39.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -339,7 +339,7 @@ class UsersClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.38.0",
+            "1.39.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -386,7 +386,7 @@ class UsersClient:
         from trophy import NotificationPreferences, TrophyApi
 
         client = TrophyApi(
-            "1.38.0",
+            "1.39.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -426,7 +426,7 @@ class UsersClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.38.0",
+            "1.39.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -464,7 +464,7 @@ class UsersClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.38.0",
+            "1.39.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -484,6 +484,7 @@ class UsersClient:
         aggregation: UsersMetricEventSummaryRequestAggregation,
         start_date: str,
         end_date: str,
+        event_attributes: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> typing.List[UsersMetricEventSummaryResponseItem]:
         """
@@ -506,6 +507,9 @@ class UsersClient:
         end_date : str
             The end date for the data range in YYYY-MM-DD format. The endDate must be after the startDate, and the date range must not exceed 400 days.
 
+        event_attributes : typing.Optional[str]
+            Optional event attribute key and value to filter the events by, separated by a colon. For example, `source:mobile`. Only one event attribute is supported.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -519,7 +523,7 @@ class UsersClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.38.0",
+            "1.39.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -529,10 +533,17 @@ class UsersClient:
             aggregation="daily",
             start_date="2024-01-01",
             end_date="2024-01-31",
+            event_attributes="source:mobile",
         )
         """
         _response = self._raw_client.metric_event_summary(
-            id, key, aggregation=aggregation, start_date=start_date, end_date=end_date, request_options=request_options
+            id,
+            key,
+            aggregation=aggregation,
+            start_date=start_date,
+            end_date=end_date,
+            event_attributes=event_attributes,
+            request_options=request_options,
         )
         return _response.data
 
@@ -567,7 +578,7 @@ class UsersClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.38.0",
+            "1.39.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -627,7 +638,7 @@ class UsersClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.38.0",
+            "1.39.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -690,7 +701,7 @@ class UsersClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.38.0",
+            "1.39.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -771,7 +782,7 @@ class UsersClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.38.0",
+            "1.39.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -824,7 +835,7 @@ class UsersClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.38.0",
+            "1.39.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -860,7 +871,7 @@ class UsersClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.38.0",
+            "1.39.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -935,7 +946,7 @@ class UsersClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.38.0",
+            "1.39.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -995,7 +1006,7 @@ class UsersClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.38.0",
+            "1.39.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -1040,7 +1051,7 @@ class UsersClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.38.0",
+            "1.39.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -1087,7 +1098,7 @@ class UsersClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.38.0",
+            "1.39.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -1127,7 +1138,7 @@ class UsersClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.38.0",
+            "1.39.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -1182,7 +1193,7 @@ class UsersClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.38.0",
+            "1.39.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -1238,7 +1249,7 @@ class UsersClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.38.0",
+            "1.39.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -1281,7 +1292,7 @@ class UsersClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.38.0",
+            "1.39.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -1366,7 +1377,7 @@ class AsyncUsersClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.38.0",
+            "1.39.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -1417,7 +1428,7 @@ class AsyncUsersClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.38.0",
+            "1.39.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -1491,7 +1502,7 @@ class AsyncUsersClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.38.0",
+            "1.39.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -1579,7 +1590,7 @@ class AsyncUsersClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.38.0",
+            "1.39.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -1635,7 +1646,7 @@ class AsyncUsersClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.38.0",
+            "1.39.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -1690,7 +1701,7 @@ class AsyncUsersClient:
         from trophy import AsyncTrophyApi, NotificationPreferences
 
         client = AsyncTrophyApi(
-            "1.38.0",
+            "1.39.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -1738,7 +1749,7 @@ class AsyncUsersClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.38.0",
+            "1.39.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -1784,7 +1795,7 @@ class AsyncUsersClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.38.0",
+            "1.39.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -1810,6 +1821,7 @@ class AsyncUsersClient:
         aggregation: UsersMetricEventSummaryRequestAggregation,
         start_date: str,
         end_date: str,
+        event_attributes: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> typing.List[UsersMetricEventSummaryResponseItem]:
         """
@@ -1832,6 +1844,9 @@ class AsyncUsersClient:
         end_date : str
             The end date for the data range in YYYY-MM-DD format. The endDate must be after the startDate, and the date range must not exceed 400 days.
 
+        event_attributes : typing.Optional[str]
+            Optional event attribute key and value to filter the events by, separated by a colon. For example, `source:mobile`. Only one event attribute is supported.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -1847,7 +1862,7 @@ class AsyncUsersClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.38.0",
+            "1.39.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -1860,13 +1875,20 @@ class AsyncUsersClient:
                 aggregation="daily",
                 start_date="2024-01-01",
                 end_date="2024-01-31",
+                event_attributes="source:mobile",
             )
 
 
         asyncio.run(main())
         """
         _response = await self._raw_client.metric_event_summary(
-            id, key, aggregation=aggregation, start_date=start_date, end_date=end_date, request_options=request_options
+            id,
+            key,
+            aggregation=aggregation,
+            start_date=start_date,
+            end_date=end_date,
+            event_attributes=event_attributes,
+            request_options=request_options,
         )
         return _response.data
 
@@ -1903,7 +1925,7 @@ class AsyncUsersClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.38.0",
+            "1.39.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -1971,7 +1993,7 @@ class AsyncUsersClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.38.0",
+            "1.39.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -2042,7 +2064,7 @@ class AsyncUsersClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.38.0",
+            "1.39.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -2133,7 +2155,7 @@ class AsyncUsersClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.38.0",
+            "1.39.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -2196,7 +2218,7 @@ class AsyncUsersClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.38.0",
+            "1.39.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -2240,7 +2262,7 @@ class AsyncUsersClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.38.0",
+            "1.39.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -2323,7 +2345,7 @@ class AsyncUsersClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.38.0",
+            "1.39.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -2391,7 +2413,7 @@ class AsyncUsersClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.38.0",
+            "1.39.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -2444,7 +2466,7 @@ class AsyncUsersClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.38.0",
+            "1.39.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -2499,7 +2521,7 @@ class AsyncUsersClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.38.0",
+            "1.39.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -2547,7 +2569,7 @@ class AsyncUsersClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.38.0",
+            "1.39.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -2610,7 +2632,7 @@ class AsyncUsersClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.38.0",
+            "1.39.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -2674,7 +2696,7 @@ class AsyncUsersClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.38.0",
+            "1.39.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -2725,7 +2747,7 @@ class AsyncUsersClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.38.0",
+            "1.39.0",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )

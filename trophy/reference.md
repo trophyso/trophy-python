@@ -1072,6 +1072,7 @@ client.users.metric_event_summary(
     aggregation="daily",
     start_date="2024-01-01",
     end_date="2024-01-31",
+    event_attributes="source:mobile",
 )
 
 ```
@@ -1121,6 +1122,14 @@ client.users.metric_event_summary(
 <dd>
 
 **end_date:** `str` — The end date for the data range in YYYY-MM-DD format. The endDate must be after the startDate, and the date range must not exceed 400 days.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**event_attributes:** `typing.Optional[str]` — Optional event attribute key and value to filter the events by, separated by a colon. For example, `source:mobile`. Only one event attribute is supported.
     
 </dd>
 </dl>

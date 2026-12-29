@@ -7198,6 +7198,258 @@ client.admin.streaks.reset(
 </dl>
 </details>
 
+## Admin BrandKit
+<details><summary><code>client.admin.brand_kit.<a href="src/trophy/admin/brand_kit/client.py">get</a>() -> AdminBrandKit</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the brand kit.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from trophy import TrophyApi
+from trophy.environment import TrophyApiEnvironment
+
+client = TrophyApi(
+    api_key="<value>",
+    sdk_version="<X-SDK-VERSION>",
+    environment=TrophyApiEnvironment.PRODUCTION,
+)
+
+client.admin.brand_kit.get()
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.admin.brand_kit.<a href="src/trophy/admin/brand_kit/client.py">update</a>(...) -> AdminBrandKit</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update the brand kit.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from trophy import TrophyApi, AdminDestination
+from trophy.environment import TrophyApiEnvironment
+
+client = TrophyApi(
+    api_key="<value>",
+    sdk_version="<X-SDK-VERSION>",
+    environment=TrophyApiEnvironment.PRODUCTION,
+)
+
+client.admin.brand_kit.update(
+    app_description="A language learning app for adults.",
+    never_say=[
+        "cheat"
+    ],
+    destinations=[
+        AdminDestination(
+            url="https://app.example.com/lessons",
+            description="Every lesson, for messages about learning.",
+        )
+    ],
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**app_name:** `typing.Optional[str]` — The name of the app or platform.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**app_url:** `typing.Optional[str]` — The URL of the app or platform.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**app_description:** `typing.Optional[str]` — What the app is and who uses it, or `null` to clear it.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**logo:** `typing.Optional[UpdateAdminBrandKitRequestLogo]` — Company logo, or `null` to clear it.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**app_icon:** `typing.Optional[UpdateAdminBrandKitRequestAppIcon]` — App icon, or `null` to clear it.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**brand_color:** `typing.Optional[str]` — Primary brand color as hex (`#RGB` or `#RRGGBB`), `rgb(r,g,b)`, or `rgba(r,g,b,a)`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**font:** `typing.Optional[AdminFontFamily]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**voice_examples:** `typing.Optional[typing.List[AdminVoiceExample]]` — Messages whose tone agents match, replacing the current ones.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**emoji:** `typing.Optional[bool]` — Whether agents can use emoji.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**never_say:** `typing.Optional[typing.List[str]]` — Phrases agents never use, replacing the current ones.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**user_attributes:** `typing.Optional[typing.Dict[str, str]]` — What user attributes mean, keyed by attribute key, replacing the current ones.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**destinations:** `typing.Optional[typing.List[AdminDestination]]` — Pages agents can link to, replacing the current ones.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**assets:** `typing.Optional[typing.List[AdminAsset]]` — Images agents can show in emails, replacing the current ones.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**billing_url:** `typing.Optional[str]` — The URL where users manage their subscription, or `null` to clear it.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Admin Settings
 <details><summary><code>client.admin.settings.<a href="src/trophy/admin/settings/client.py">get</a>() -> AdminSettings</code></summary>
 <dl>
@@ -7211,7 +7463,7 @@ client.admin.streaks.reset(
 <dl>
 <dd>
 
-Get branding, experimentation, aggregation and currency settings.
+Get experimentation, aggregation and currency settings.
 </dd>
 </dl>
 </dd>
@@ -7275,7 +7527,7 @@ client.admin.settings.get()
 <dl>
 <dd>
 
-Update branding, experimentation, aggregation and currency settings.
+Update experimentation, aggregation and currency settings.
 </dd>
 </dl>
 </dd>
@@ -7290,7 +7542,7 @@ Update branding, experimentation, aggregation and currency settings.
 <dd>
 
 ```python
-from trophy import TrophyApi, UpdateAdminSettingsBranding, UpdateAdminSettingsBrandingLogo, UpdateAdminSettingsExperimentation
+from trophy import TrophyApi, UpdateAdminSettingsExperimentation
 from trophy.environment import TrophyApiEnvironment
 
 client = TrophyApi(
@@ -7300,14 +7552,6 @@ client = TrophyApi(
 )
 
 client.admin.settings.update(
-    branding=UpdateAdminSettingsBranding(
-        app_name="Trophy",
-        app_url="https://app.example.com",
-        brand_color="#1a2b3c",
-        logo=UpdateAdminSettingsBrandingLogo(
-            url="https://cdn.example.com/logo.png",
-        ),
-    ),
     experimentation=UpdateAdminSettingsExperimentation(
         control_ratio=10,
         user_activation_window=14,
@@ -7326,14 +7570,6 @@ client.admin.settings.update(
 
 <dl>
 <dd>
-
-<dl>
-<dd>
-
-**branding:** `typing.Optional[UpdateAdminSettingsBranding]` 
-    
-</dd>
-</dl>
 
 <dl>
 <dd>

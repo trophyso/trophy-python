@@ -4,12 +4,22 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .admin_voice_example_channel import AdminVoiceExampleChannel
 
 
-class UpdateAdminSettingsBrandingAppIcon(UniversalBaseModel):
-    url: str = pydantic.Field()
+class AdminVoiceExample(UniversalBaseModel):
     """
-    The URL of the app icon image.
+    A message that sounds like the app.
+    """
+
+    channel: AdminVoiceExampleChannel = pydantic.Field()
+    """
+    The channel the message is for.
+    """
+
+    text: str = pydantic.Field()
+    """
+    The message.
     """
 
     if IS_PYDANTIC_V2:

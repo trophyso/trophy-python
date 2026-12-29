@@ -6,10 +6,19 @@ import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
-class AdminSettingsBrandingLogo(UniversalBaseModel):
+class AdminDestination(UniversalBaseModel):
+    """
+    A page agents can link to.
+    """
+
     url: str = pydantic.Field()
     """
-    The URL of the logo image.
+    The HTTPS URL of the page.
+    """
+
+    description: str = pydantic.Field()
+    """
+    What's on the page and when to link to it.
     """
 
     if IS_PYDANTIC_V2:

@@ -20,9 +20,14 @@ if typing.TYPE_CHECKING:
     from .admin_achievement_trigger import AdminAchievementTrigger
     from .admin_achievement_user_attributes_item import AdminAchievementUserAttributesItem
     from .admin_aggregation_period import AdminAggregationPeriod
+    from .admin_asset import AdminAsset
     from .admin_attribute import AdminAttribute
     from .admin_attribute_type import AdminAttributeType
+    from .admin_brand_kit import AdminBrandKit
+    from .admin_brand_kit_app_icon import AdminBrandKitAppIcon
+    from .admin_brand_kit_logo import AdminBrandKitLogo
     from .admin_currency import AdminCurrency
+    from .admin_destination import AdminDestination
     from .admin_entitlement import AdminEntitlement
     from .admin_environment import AdminEnvironment
     from .admin_error_body import AdminErrorBody
@@ -62,9 +67,6 @@ if typing.TYPE_CHECKING:
     from .admin_reward_type import AdminRewardType
     from .admin_reward_user_attributes_item import AdminRewardUserAttributesItem
     from .admin_settings import AdminSettings
-    from .admin_settings_branding import AdminSettingsBranding
-    from .admin_settings_branding_app_icon import AdminSettingsBrandingAppIcon
-    from .admin_settings_branding_logo import AdminSettingsBrandingLogo
     from .admin_settings_experimentation import AdminSettingsExperimentation
     from .admin_streak_evaluation_mode import AdminStreakEvaluationMode
     from .admin_streak_frequency import AdminStreakFrequency
@@ -76,6 +78,8 @@ if typing.TYPE_CHECKING:
     from .admin_tenant import AdminTenant
     from .admin_tenant_status import AdminTenantStatus
     from .admin_upserted_user import AdminUpsertedUser
+    from .admin_voice_example import AdminVoiceExample
+    from .admin_voice_example_channel import AdminVoiceExampleChannel
     from .base_streak_response import BaseStreakResponse
     from .batch_events_response import BatchEventsResponse
     from .batch_metric_event import BatchMetricEvent
@@ -307,9 +311,6 @@ if typing.TYPE_CHECKING:
     from .update_achievement_request_item_user_attributes_item import UpdateAchievementRequestItemUserAttributesItem
     from .update_achievements_request import UpdateAchievementsRequest
     from .update_achievements_response import UpdateAchievementsResponse
-    from .update_admin_settings_branding import UpdateAdminSettingsBranding
-    from .update_admin_settings_branding_app_icon import UpdateAdminSettingsBrandingAppIcon
-    from .update_admin_settings_branding_logo import UpdateAdminSettingsBrandingLogo
     from .update_admin_settings_experimentation import UpdateAdminSettingsExperimentation
     from .update_attribute_request_item import UpdateAttributeRequestItem
     from .update_attributes_request import UpdateAttributesRequest
@@ -418,9 +419,14 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AdminAchievementTrigger": ".admin_achievement_trigger",
     "AdminAchievementUserAttributesItem": ".admin_achievement_user_attributes_item",
     "AdminAggregationPeriod": ".admin_aggregation_period",
+    "AdminAsset": ".admin_asset",
     "AdminAttribute": ".admin_attribute",
     "AdminAttributeType": ".admin_attribute_type",
+    "AdminBrandKit": ".admin_brand_kit",
+    "AdminBrandKitAppIcon": ".admin_brand_kit_app_icon",
+    "AdminBrandKitLogo": ".admin_brand_kit_logo",
     "AdminCurrency": ".admin_currency",
+    "AdminDestination": ".admin_destination",
     "AdminEntitlement": ".admin_entitlement",
     "AdminEnvironment": ".admin_environment",
     "AdminErrorBody": ".admin_error_body",
@@ -460,9 +466,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AdminRewardType": ".admin_reward_type",
     "AdminRewardUserAttributesItem": ".admin_reward_user_attributes_item",
     "AdminSettings": ".admin_settings",
-    "AdminSettingsBranding": ".admin_settings_branding",
-    "AdminSettingsBrandingAppIcon": ".admin_settings_branding_app_icon",
-    "AdminSettingsBrandingLogo": ".admin_settings_branding_logo",
     "AdminSettingsExperimentation": ".admin_settings_experimentation",
     "AdminStreakEvaluationMode": ".admin_streak_evaluation_mode",
     "AdminStreakFrequency": ".admin_streak_frequency",
@@ -474,6 +477,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AdminTenant": ".admin_tenant",
     "AdminTenantStatus": ".admin_tenant_status",
     "AdminUpsertedUser": ".admin_upserted_user",
+    "AdminVoiceExample": ".admin_voice_example",
+    "AdminVoiceExampleChannel": ".admin_voice_example_channel",
     "BaseStreakResponse": ".base_streak_response",
     "BatchEventsResponse": ".batch_events_response",
     "BatchMetricEvent": ".batch_metric_event",
@@ -691,9 +696,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateAchievementRequestItemUserAttributesItem": ".update_achievement_request_item_user_attributes_item",
     "UpdateAchievementsRequest": ".update_achievements_request",
     "UpdateAchievementsResponse": ".update_achievements_response",
-    "UpdateAdminSettingsBranding": ".update_admin_settings_branding",
-    "UpdateAdminSettingsBrandingAppIcon": ".update_admin_settings_branding_app_icon",
-    "UpdateAdminSettingsBrandingLogo": ".update_admin_settings_branding_logo",
     "UpdateAdminSettingsExperimentation": ".update_admin_settings_experimentation",
     "UpdateAttributeRequestItem": ".update_attribute_request_item",
     "UpdateAttributesRequest": ".update_attributes_request",
@@ -822,9 +824,14 @@ __all__ = [
     "AdminAchievementTrigger",
     "AdminAchievementUserAttributesItem",
     "AdminAggregationPeriod",
+    "AdminAsset",
     "AdminAttribute",
     "AdminAttributeType",
+    "AdminBrandKit",
+    "AdminBrandKitAppIcon",
+    "AdminBrandKitLogo",
     "AdminCurrency",
+    "AdminDestination",
     "AdminEntitlement",
     "AdminEnvironment",
     "AdminErrorBody",
@@ -864,9 +871,6 @@ __all__ = [
     "AdminRewardType",
     "AdminRewardUserAttributesItem",
     "AdminSettings",
-    "AdminSettingsBranding",
-    "AdminSettingsBrandingAppIcon",
-    "AdminSettingsBrandingLogo",
     "AdminSettingsExperimentation",
     "AdminStreakEvaluationMode",
     "AdminStreakFrequency",
@@ -878,6 +882,8 @@ __all__ = [
     "AdminTenant",
     "AdminTenantStatus",
     "AdminUpsertedUser",
+    "AdminVoiceExample",
+    "AdminVoiceExampleChannel",
     "BaseStreakResponse",
     "BatchEventsResponse",
     "BatchMetricEvent",
@@ -1095,9 +1101,6 @@ __all__ = [
     "UpdateAchievementRequestItemUserAttributesItem",
     "UpdateAchievementsRequest",
     "UpdateAchievementsResponse",
-    "UpdateAdminSettingsBranding",
-    "UpdateAdminSettingsBrandingAppIcon",
-    "UpdateAdminSettingsBrandingLogo",
     "UpdateAdminSettingsExperimentation",
     "UpdateAttributeRequestItem",
     "UpdateAttributesRequest",

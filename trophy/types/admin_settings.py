@@ -8,16 +8,14 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
 from .admin_aggregation_period import AdminAggregationPeriod
 from .admin_currency import AdminCurrency
-from .admin_settings_branding import AdminSettingsBranding
 from .admin_settings_experimentation import AdminSettingsExperimentation
 
 
 class AdminSettings(UniversalBaseModel):
     """
-    The organization's branding, experimentation, aggregation and currency settings.
+    The organization's experimentation, aggregation and currency settings.
     """
 
-    branding: AdminSettingsBranding
     experimentation: AdminSettingsExperimentation
     aggregation_period: typing_extensions.Annotated[
         AdminAggregationPeriod, FieldMetadata(alias="aggregationPeriod"), pydantic.Field(alias="aggregationPeriod")

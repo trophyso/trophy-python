@@ -11,6 +11,7 @@ if typing.TYPE_CHECKING:
     from .achievements.client import AchievementsClient, AsyncAchievementsClient
     from .application_api_keys.client import ApplicationApiKeysClient, AsyncApplicationApiKeysClient
     from .attributes.client import AsyncAttributesClient, AttributesClient
+    from .brand_kit.client import AsyncBrandKitClient, BrandKitClient
     from .entitlements.client import AsyncEntitlementsClient, EntitlementsClient
     from .environments.client import AsyncEnvironmentsClient, EnvironmentsClient
     from .features.client import AsyncFeaturesClient, FeaturesClient
@@ -40,6 +41,7 @@ class AdminClient:
         self._points: typing.Optional[PointsClient] = None
         self._leaderboards: typing.Optional[LeaderboardsClient] = None
         self._streaks: typing.Optional[StreaksClient] = None
+        self._brand_kit: typing.Optional[BrandKitClient] = None
         self._settings: typing.Optional[SettingsClient] = None
         self._application_api_keys: typing.Optional[ApplicationApiKeysClient] = None
         self._environments: typing.Optional[EnvironmentsClient] = None
@@ -145,6 +147,14 @@ class AdminClient:
         return self._streaks
 
     @property
+    def brand_kit(self):
+        if self._brand_kit is None:
+            from .brand_kit.client import BrandKitClient  # noqa: E402
+
+            self._brand_kit = BrandKitClient(client_wrapper=self._client_wrapper)
+        return self._brand_kit
+
+    @property
     def settings(self):
         if self._settings is None:
             from .settings.client import SettingsClient  # noqa: E402
@@ -192,6 +202,7 @@ class AsyncAdminClient:
         self._points: typing.Optional[AsyncPointsClient] = None
         self._leaderboards: typing.Optional[AsyncLeaderboardsClient] = None
         self._streaks: typing.Optional[AsyncStreaksClient] = None
+        self._brand_kit: typing.Optional[AsyncBrandKitClient] = None
         self._settings: typing.Optional[AsyncSettingsClient] = None
         self._application_api_keys: typing.Optional[AsyncApplicationApiKeysClient] = None
         self._environments: typing.Optional[AsyncEnvironmentsClient] = None
@@ -295,6 +306,14 @@ class AsyncAdminClient:
 
             self._streaks = AsyncStreaksClient(client_wrapper=self._client_wrapper)
         return self._streaks
+
+    @property
+    def brand_kit(self):
+        if self._brand_kit is None:
+            from .brand_kit.client import AsyncBrandKitClient  # noqa: E402
+
+            self._brand_kit = AsyncBrandKitClient(client_wrapper=self._client_wrapper)
+        return self._brand_kit
 
     @property
     def settings(self):

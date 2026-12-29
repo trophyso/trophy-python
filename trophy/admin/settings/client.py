@@ -7,7 +7,6 @@ from ...core.request_options import RequestOptions
 from ...types.admin_aggregation_period import AdminAggregationPeriod
 from ...types.admin_currency import AdminCurrency
 from ...types.admin_settings import AdminSettings
-from ...types.update_admin_settings_branding import UpdateAdminSettingsBranding
 from ...types.update_admin_settings_experimentation import UpdateAdminSettingsExperimentation
 from .raw_client import AsyncRawSettingsClient, RawSettingsClient
 
@@ -32,7 +31,7 @@ class SettingsClient:
 
     def get(self, *, request_options: typing.Optional[RequestOptions] = None) -> AdminSettings:
         """
-        Get branding, experimentation, aggregation and currency settings.
+        Get experimentation, aggregation and currency settings.
 
         Parameters
         ----------
@@ -61,19 +60,16 @@ class SettingsClient:
     def update(
         self,
         *,
-        branding: typing.Optional[UpdateAdminSettingsBranding] = OMIT,
         experimentation: typing.Optional[UpdateAdminSettingsExperimentation] = OMIT,
         aggregation_period: typing.Optional[AdminAggregationPeriod] = OMIT,
         currency: typing.Optional[AdminCurrency] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AdminSettings:
         """
-        Update branding, experimentation, aggregation and currency settings.
+        Update experimentation, aggregation and currency settings.
 
         Parameters
         ----------
-        branding : typing.Optional[UpdateAdminSettingsBranding]
-
         experimentation : typing.Optional[UpdateAdminSettingsExperimentation]
 
         aggregation_period : typing.Optional[AdminAggregationPeriod]
@@ -90,12 +86,7 @@ class SettingsClient:
 
         Examples
         --------
-        from trophy import (
-            TrophyApi,
-            UpdateAdminSettingsBranding,
-            UpdateAdminSettingsBrandingLogo,
-            UpdateAdminSettingsExperimentation,
-        )
+        from trophy import TrophyApi, UpdateAdminSettingsExperimentation
 
         client = TrophyApi(
             "1.42.0",
@@ -103,14 +94,6 @@ class SettingsClient:
             api_key="YOUR_API_KEY",
         )
         client.admin.settings.update(
-            branding=UpdateAdminSettingsBranding(
-                app_name="Trophy",
-                app_url="https://app.example.com",
-                brand_color="#1a2b3c",
-                logo=UpdateAdminSettingsBrandingLogo(
-                    url="https://cdn.example.com/logo.png",
-                ),
-            ),
             experimentation=UpdateAdminSettingsExperimentation(
                 control_ratio=10,
                 user_activation_window=14,
@@ -120,7 +103,6 @@ class SettingsClient:
         )
         """
         _response = self._raw_client.update(
-            branding=branding,
             experimentation=experimentation,
             aggregation_period=aggregation_period,
             currency=currency,
@@ -146,7 +128,7 @@ class AsyncSettingsClient:
 
     async def get(self, *, request_options: typing.Optional[RequestOptions] = None) -> AdminSettings:
         """
-        Get branding, experimentation, aggregation and currency settings.
+        Get experimentation, aggregation and currency settings.
 
         Parameters
         ----------
@@ -183,19 +165,16 @@ class AsyncSettingsClient:
     async def update(
         self,
         *,
-        branding: typing.Optional[UpdateAdminSettingsBranding] = OMIT,
         experimentation: typing.Optional[UpdateAdminSettingsExperimentation] = OMIT,
         aggregation_period: typing.Optional[AdminAggregationPeriod] = OMIT,
         currency: typing.Optional[AdminCurrency] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AdminSettings:
         """
-        Update branding, experimentation, aggregation and currency settings.
+        Update experimentation, aggregation and currency settings.
 
         Parameters
         ----------
-        branding : typing.Optional[UpdateAdminSettingsBranding]
-
         experimentation : typing.Optional[UpdateAdminSettingsExperimentation]
 
         aggregation_period : typing.Optional[AdminAggregationPeriod]
@@ -214,12 +193,7 @@ class AsyncSettingsClient:
         --------
         import asyncio
 
-        from trophy import (
-            AsyncTrophyApi,
-            UpdateAdminSettingsBranding,
-            UpdateAdminSettingsBrandingLogo,
-            UpdateAdminSettingsExperimentation,
-        )
+        from trophy import AsyncTrophyApi, UpdateAdminSettingsExperimentation
 
         client = AsyncTrophyApi(
             "1.42.0",
@@ -230,14 +204,6 @@ class AsyncSettingsClient:
 
         async def main() -> None:
             await client.admin.settings.update(
-                branding=UpdateAdminSettingsBranding(
-                    app_name="Trophy",
-                    app_url="https://app.example.com",
-                    brand_color="#1a2b3c",
-                    logo=UpdateAdminSettingsBrandingLogo(
-                        url="https://cdn.example.com/logo.png",
-                    ),
-                ),
                 experimentation=UpdateAdminSettingsExperimentation(
                     control_ratio=10,
                     user_activation_window=14,
@@ -250,7 +216,6 @@ class AsyncSettingsClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.update(
-            branding=branding,
             experimentation=experimentation,
             aggregation_period=aggregation_period,
             currency=currency,

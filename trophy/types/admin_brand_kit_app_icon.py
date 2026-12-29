@@ -6,7 +6,7 @@ import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
-class AdminSettingsBrandingAppIcon(UniversalBaseModel):
+class AdminBrandKitAppIcon(UniversalBaseModel):
     url: str = pydantic.Field()
     """
     The URL of the app icon image.

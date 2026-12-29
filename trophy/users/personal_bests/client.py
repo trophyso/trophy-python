@@ -45,7 +45,7 @@ class PersonalBestsClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.42.0",
+            "1.42.1",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -98,7 +98,7 @@ class AsyncPersonalBestsClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.42.0",
+            "1.42.1",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )

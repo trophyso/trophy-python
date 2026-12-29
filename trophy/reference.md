@@ -5443,412 +5443,6 @@ client.admin.entitlements.get(
 </dl>
 </details>
 
-## Admin Features
-<details><summary><code>client.admin.features.<a href="src/trophy/admin/features/client.py">list</a>(...) -> ListFeaturesResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-List features.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-from trophy import TrophyApi
-from trophy.environment import TrophyApiEnvironment
-
-client = TrophyApi(
-    api_key="<value>",
-    sdk_version="<X-SDK-VERSION>",
-    environment=TrophyApiEnvironment.PRODUCTION,
-)
-
-client.admin.features.list(
-    limit=1,
-    skip=1,
-)
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**limit:** `typing.Optional[int]` — Number of records to return.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**skip:** `typing.Optional[int]` — Number of records to skip from the start of the list.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.admin.features.<a href="src/trophy/admin/features/client.py">create</a>(...) -> CreateFeaturesResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Create features.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-from trophy import TrophyApi, CreateFeatureRequestItem
-from trophy.environment import TrophyApiEnvironment
-
-client = TrophyApi(
-    api_key="<value>",
-    sdk_version="<X-SDK-VERSION>",
-    environment=TrophyApiEnvironment.PRODUCTION,
-)
-
-client.admin.features.create(
-    request=[
-        CreateFeatureRequestItem(
-            name="Quizzes",
-            description="Short quizzes that test what the user has learned.",
-            metric_ids=[
-                "550e8400-e29b-41d4-a716-446655440000",
-                "550e8400-e29b-41d4-a716-446655440001"
-            ],
-            primary_metric_id="550e8400-e29b-41d4-a716-446655440001",
-        ),
-        CreateFeatureRequestItem(
-            name="Study groups",
-            description="Groups where users study together.",
-        )
-    ],
-)
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**request:** `CreateFeaturesRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.admin.features.<a href="src/trophy/admin/features/client.py">delete</a>(...) -> DeleteFeaturesResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Delete features by ID.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-from trophy import TrophyApi
-from trophy.environment import TrophyApiEnvironment
-
-client = TrophyApi(
-    api_key="<value>",
-    sdk_version="<X-SDK-VERSION>",
-    environment=TrophyApiEnvironment.PRODUCTION,
-)
-
-client.admin.features.delete(
-    ids=[
-        "880e8400-e29b-41d4-a716-446655440000",
-        "880e8400-e29b-41d4-a716-446655440001"
-    ],
-)
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**ids:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — Feature IDs to delete. Repeat the query param or provide a comma-separated list.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.admin.features.<a href="src/trophy/admin/features/client.py">update</a>(...) -> UpdateFeaturesResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Update features by ID. Fields you leave out don't change.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-from trophy import TrophyApi, UpdateFeatureRequestItem
-from trophy.environment import TrophyApiEnvironment
-
-client = TrophyApi(
-    api_key="<value>",
-    sdk_version="<X-SDK-VERSION>",
-    environment=TrophyApiEnvironment.PRODUCTION,
-)
-
-client.admin.features.update(
-    request=[
-        UpdateFeatureRequestItem(
-            id="880e8400-e29b-41d4-a716-446655440000",
-            description="Five-question quizzes on each topic.",
-        ),
-        UpdateFeatureRequestItem(
-            id="880e8400-e29b-41d4-a716-446655440001",
-            name="Study circles",
-        )
-    ],
-)
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**request:** `UpdateFeaturesRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.admin.features.<a href="src/trophy/admin/features/client.py">get</a>(...) -> AdminFeature</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Get a feature by ID.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-from trophy import TrophyApi
-from trophy.environment import TrophyApiEnvironment
-
-client = TrophyApi(
-    api_key="<value>",
-    sdk_version="<X-SDK-VERSION>",
-    environment=TrophyApiEnvironment.PRODUCTION,
-)
-
-client.admin.features.get(
-    id="880e8400-e29b-41d4-a716-446655440000",
-)
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**id:** `str` — The UUID of the feature to retrieve.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
 ## Admin Plans
 <details><summary><code>client.admin.plans.<a href="src/trophy/admin/plans/client.py">list</a>(...) -> ListPlansResponse</code></summary>
 <dl>
@@ -7301,9 +6895,7 @@ client = TrophyApi(
 
 client.admin.brand_kit.update(
     app_description="A language learning app for adults.",
-    never_say=[
-        "cheat"
-    ],
+    additional_guardrails="Never compare us to other language apps.",
     destinations=[
         AdminDestination(
             url="https://app.example.com/lessons",
@@ -7334,7 +6926,23 @@ client.admin.brand_kit.update(
 <dl>
 <dd>
 
-**app_url:** `typing.Optional[str]` — The URL of the app or platform.
+**website_url:** `typing.Optional[str]` — The URL of the app's website.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**app_store_url:** `typing.Optional[str]` — The app's App Store URL, or `null` to clear it.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**play_store_url:** `typing.Optional[str]` — The app's Play Store URL, or `null` to clear it.
     
 </dd>
 </dl>
@@ -7398,7 +7006,15 @@ client.admin.brand_kit.update(
 <dl>
 <dd>
 
-**never_say:** `typing.Optional[typing.List[str]]` — Phrases agents never use, replacing the current ones.
+**additional_guardrails:** `typing.Optional[str]` — Limits on what agents can say, or `null` to clear them.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**features:** `typing.Optional[typing.List[AdminFeature]]` — The parts of the app people use, replacing the current ones.
     
 </dd>
 </dl>

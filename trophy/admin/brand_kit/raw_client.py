@@ -15,6 +15,7 @@ from ...errors.unprocessable_entity_error import UnprocessableEntityError
 from ...types.admin_asset import AdminAsset
 from ...types.admin_brand_kit import AdminBrandKit
 from ...types.admin_destination import AdminDestination
+from ...types.admin_feature import AdminFeature
 from ...types.admin_font_family import AdminFontFamily
 from ...types.admin_voice_example import AdminVoiceExample
 from .types.update_admin_brand_kit_request_app_icon import UpdateAdminBrandKitRequestAppIcon
@@ -94,7 +95,9 @@ class RawBrandKitClient:
         self,
         *,
         app_name: typing.Optional[str] = OMIT,
-        app_url: typing.Optional[str] = OMIT,
+        website_url: typing.Optional[str] = OMIT,
+        app_store_url: typing.Optional[str] = OMIT,
+        play_store_url: typing.Optional[str] = OMIT,
         app_description: typing.Optional[str] = OMIT,
         logo: typing.Optional[UpdateAdminBrandKitRequestLogo] = OMIT,
         app_icon: typing.Optional[UpdateAdminBrandKitRequestAppIcon] = OMIT,
@@ -102,7 +105,8 @@ class RawBrandKitClient:
         font: typing.Optional[AdminFontFamily] = OMIT,
         voice_examples: typing.Optional[typing.Sequence[AdminVoiceExample]] = OMIT,
         emoji: typing.Optional[bool] = OMIT,
-        never_say: typing.Optional[typing.Sequence[str]] = OMIT,
+        additional_guardrails: typing.Optional[str] = OMIT,
+        features: typing.Optional[typing.Sequence[AdminFeature]] = OMIT,
         user_attributes: typing.Optional[typing.Dict[str, str]] = OMIT,
         destinations: typing.Optional[typing.Sequence[AdminDestination]] = OMIT,
         assets: typing.Optional[typing.Sequence[AdminAsset]] = OMIT,
@@ -117,8 +121,14 @@ class RawBrandKitClient:
         app_name : typing.Optional[str]
             The name of the app or platform.
 
-        app_url : typing.Optional[str]
-            The URL of the app or platform.
+        website_url : typing.Optional[str]
+            The URL of the app's website.
+
+        app_store_url : typing.Optional[str]
+            The app's App Store URL, or `null` to clear it.
+
+        play_store_url : typing.Optional[str]
+            The app's Play Store URL, or `null` to clear it.
 
         app_description : typing.Optional[str]
             What the app is and who uses it, or `null` to clear it.
@@ -140,8 +150,11 @@ class RawBrandKitClient:
         emoji : typing.Optional[bool]
             Whether agents can use emoji.
 
-        never_say : typing.Optional[typing.Sequence[str]]
-            Phrases agents never use, replacing the current ones.
+        additional_guardrails : typing.Optional[str]
+            Limits on what agents can say, or `null` to clear them.
+
+        features : typing.Optional[typing.Sequence[AdminFeature]]
+            The parts of the app people use, replacing the current ones.
 
         user_attributes : typing.Optional[typing.Dict[str, str]]
             What user attributes mean, keyed by attribute key, replacing the current ones.
@@ -169,7 +182,9 @@ class RawBrandKitClient:
             method="PATCH",
             json={
                 "appName": app_name,
-                "appUrl": app_url,
+                "websiteUrl": website_url,
+                "appStoreUrl": app_store_url,
+                "playStoreUrl": play_store_url,
                 "appDescription": app_description,
                 "logo": convert_and_respect_annotation_metadata(
                     object_=logo, annotation=UpdateAdminBrandKitRequestLogo, direction="write"
@@ -183,7 +198,10 @@ class RawBrandKitClient:
                     object_=voice_examples, annotation=typing.Sequence[AdminVoiceExample], direction="write"
                 ),
                 "emoji": emoji,
-                "neverSay": never_say,
+                "additionalGuardrails": additional_guardrails,
+                "features": convert_and_respect_annotation_metadata(
+                    object_=features, annotation=typing.Sequence[AdminFeature], direction="write"
+                ),
                 "userAttributes": user_attributes,
                 "destinations": convert_and_respect_annotation_metadata(
                     object_=destinations, annotation=typing.Sequence[AdminDestination], direction="write"
@@ -310,7 +328,9 @@ class AsyncRawBrandKitClient:
         self,
         *,
         app_name: typing.Optional[str] = OMIT,
-        app_url: typing.Optional[str] = OMIT,
+        website_url: typing.Optional[str] = OMIT,
+        app_store_url: typing.Optional[str] = OMIT,
+        play_store_url: typing.Optional[str] = OMIT,
         app_description: typing.Optional[str] = OMIT,
         logo: typing.Optional[UpdateAdminBrandKitRequestLogo] = OMIT,
         app_icon: typing.Optional[UpdateAdminBrandKitRequestAppIcon] = OMIT,
@@ -318,7 +338,8 @@ class AsyncRawBrandKitClient:
         font: typing.Optional[AdminFontFamily] = OMIT,
         voice_examples: typing.Optional[typing.Sequence[AdminVoiceExample]] = OMIT,
         emoji: typing.Optional[bool] = OMIT,
-        never_say: typing.Optional[typing.Sequence[str]] = OMIT,
+        additional_guardrails: typing.Optional[str] = OMIT,
+        features: typing.Optional[typing.Sequence[AdminFeature]] = OMIT,
         user_attributes: typing.Optional[typing.Dict[str, str]] = OMIT,
         destinations: typing.Optional[typing.Sequence[AdminDestination]] = OMIT,
         assets: typing.Optional[typing.Sequence[AdminAsset]] = OMIT,
@@ -333,8 +354,14 @@ class AsyncRawBrandKitClient:
         app_name : typing.Optional[str]
             The name of the app or platform.
 
-        app_url : typing.Optional[str]
-            The URL of the app or platform.
+        website_url : typing.Optional[str]
+            The URL of the app's website.
+
+        app_store_url : typing.Optional[str]
+            The app's App Store URL, or `null` to clear it.
+
+        play_store_url : typing.Optional[str]
+            The app's Play Store URL, or `null` to clear it.
 
         app_description : typing.Optional[str]
             What the app is and who uses it, or `null` to clear it.
@@ -356,8 +383,11 @@ class AsyncRawBrandKitClient:
         emoji : typing.Optional[bool]
             Whether agents can use emoji.
 
-        never_say : typing.Optional[typing.Sequence[str]]
-            Phrases agents never use, replacing the current ones.
+        additional_guardrails : typing.Optional[str]
+            Limits on what agents can say, or `null` to clear them.
+
+        features : typing.Optional[typing.Sequence[AdminFeature]]
+            The parts of the app people use, replacing the current ones.
 
         user_attributes : typing.Optional[typing.Dict[str, str]]
             What user attributes mean, keyed by attribute key, replacing the current ones.
@@ -385,7 +415,9 @@ class AsyncRawBrandKitClient:
             method="PATCH",
             json={
                 "appName": app_name,
-                "appUrl": app_url,
+                "websiteUrl": website_url,
+                "appStoreUrl": app_store_url,
+                "playStoreUrl": play_store_url,
                 "appDescription": app_description,
                 "logo": convert_and_respect_annotation_metadata(
                     object_=logo, annotation=UpdateAdminBrandKitRequestLogo, direction="write"
@@ -399,7 +431,10 @@ class AsyncRawBrandKitClient:
                     object_=voice_examples, annotation=typing.Sequence[AdminVoiceExample], direction="write"
                 ),
                 "emoji": emoji,
-                "neverSay": never_say,
+                "additionalGuardrails": additional_guardrails,
+                "features": convert_and_respect_annotation_metadata(
+                    object_=features, annotation=typing.Sequence[AdminFeature], direction="write"
+                ),
                 "userAttributes": user_attributes,
                 "destinations": convert_and_respect_annotation_metadata(
                     object_=destinations, annotation=typing.Sequence[AdminDestination], direction="write"

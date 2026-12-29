@@ -13,9 +13,9 @@ class AdminFeature(UniversalBaseModel):
     A part of the app people use, with the metrics that track it.
     """
 
-    id: str = pydantic.Field()
+    key: str = pydantic.Field()
     """
-    The feature's ID.
+    A unique key for the feature. A different key is a different feature.
     """
 
     name: str = pydantic.Field()
@@ -31,7 +31,7 @@ class AdminFeature(UniversalBaseModel):
     metric_ids: typing_extensions.Annotated[
         typing.List[str],
         FieldMetadata(alias="metricIds"),
-        pydantic.Field(alias="metricIds", description="IDs of the feature's metrics."),
+        pydantic.Field(alias="metricIds", description="IDs of the feature's metrics. A metric can be in one feature."),
     ]
     primary_metric_id: typing_extensions.Annotated[
         typing.Optional[str],

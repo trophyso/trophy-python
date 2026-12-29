@@ -10,6 +10,7 @@ from .admin_asset import AdminAsset
 from .admin_brand_kit_app_icon import AdminBrandKitAppIcon
 from .admin_brand_kit_logo import AdminBrandKitLogo
 from .admin_destination import AdminDestination
+from .admin_feature import AdminFeature
 from .admin_font_family import AdminFontFamily
 from .admin_voice_example import AdminVoiceExample
 
@@ -24,11 +25,21 @@ class AdminBrandKit(UniversalBaseModel):
         FieldMetadata(alias="appName"),
         pydantic.Field(alias="appName", description="The name of the app or platform."),
     ]
-    app_url: typing_extensions.Annotated[
+    website_url: typing_extensions.Annotated[
         str,
-        FieldMetadata(alias="appUrl"),
-        pydantic.Field(alias="appUrl", description="The URL of the app or platform."),
+        FieldMetadata(alias="websiteUrl"),
+        pydantic.Field(alias="websiteUrl", description="The URL of the app's website."),
     ]
+    app_store_url: typing_extensions.Annotated[
+        typing.Optional[str],
+        FieldMetadata(alias="appStoreUrl"),
+        pydantic.Field(alias="appStoreUrl", description="The app's App Store URL, or `null` if not set."),
+    ] = None
+    play_store_url: typing_extensions.Annotated[
+        typing.Optional[str],
+        FieldMetadata(alias="playStoreUrl"),
+        pydantic.Field(alias="playStoreUrl", description="The app's Play Store URL, or `null` if not set."),
+    ] = None
     app_description: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="appDescription"),
@@ -65,11 +76,18 @@ class AdminBrandKit(UniversalBaseModel):
     Whether agents can use emoji.
     """
 
-    never_say: typing_extensions.Annotated[
-        typing.List[str],
-        FieldMetadata(alias="neverSay"),
-        pydantic.Field(alias="neverSay", description="Phrases agents never use."),
-    ]
+    additional_guardrails: typing_extensions.Annotated[
+        typing.Optional[str],
+        FieldMetadata(alias="additionalGuardrails"),
+        pydantic.Field(
+            alias="additionalGuardrails", description="Limits on what agents can say, or `null` if not set."
+        ),
+    ] = None
+    features: typing.List[AdminFeature] = pydantic.Field()
+    """
+    The parts of the app people use.
+    """
+
     user_attributes: typing_extensions.Annotated[
         typing.Dict[str, str],
         FieldMetadata(alias="userAttributes"),

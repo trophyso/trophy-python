@@ -6918,7 +6918,7 @@ client.admin.brand_kit.update(
 <dl>
 <dd>
 
-**app_name:** `typing.Optional[str]` — The name of the app or platform.
+**app_name:** `typing.Optional[str]` — The name of the app or platform. Send an empty string to clear it.
     
 </dd>
 </dl>
@@ -6926,7 +6926,7 @@ client.admin.brand_kit.update(
 <dl>
 <dd>
 
-**website_url:** `typing.Optional[str]` — The URL of the app's website.
+**website_url:** `typing.Optional[str]` — The URL of the app's website. Send an empty string to clear it.
     
 </dd>
 </dl>

@@ -52,7 +52,7 @@ class BrandKitClient:
         from trophy import TrophyApi
 
         client = TrophyApi(
-            "1.42.1",
+            "1.42.2",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -151,7 +151,7 @@ class BrandKitClient:
         from trophy import AdminDestination, TrophyApi
 
         client = TrophyApi(
-            "1.42.1",
+            "1.42.2",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -225,7 +225,7 @@ class AsyncBrandKitClient:
         from trophy import AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.42.1",
+            "1.42.2",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )
@@ -332,7 +332,7 @@ class AsyncBrandKitClient:
         from trophy import AdminDestination, AsyncTrophyApi
 
         client = AsyncTrophyApi(
-            "1.42.1",
+            "1.42.2",
             tenant_id="YOUR_TENANT_ID",
             api_key="YOUR_API_KEY",
         )

@@ -15,7 +15,6 @@ from ...errors.unprocessable_entity_error import UnprocessableEntityError
 from ...types.admin_aggregation_period import AdminAggregationPeriod
 from ...types.admin_currency import AdminCurrency
 from ...types.admin_settings import AdminSettings
-from ...types.update_admin_settings_branding import UpdateAdminSettingsBranding
 from ...types.update_admin_settings_experimentation import UpdateAdminSettingsExperimentation
 from pydantic import ValidationError
 
@@ -29,7 +28,7 @@ class RawSettingsClient:
 
     def get(self, *, request_options: typing.Optional[RequestOptions] = None) -> HttpResponse[AdminSettings]:
         """
-        Get branding, experimentation, aggregation and currency settings.
+        Get experimentation, aggregation and currency settings.
 
         Parameters
         ----------
@@ -91,19 +90,16 @@ class RawSettingsClient:
     def update(
         self,
         *,
-        branding: typing.Optional[UpdateAdminSettingsBranding] = OMIT,
         experimentation: typing.Optional[UpdateAdminSettingsExperimentation] = OMIT,
         aggregation_period: typing.Optional[AdminAggregationPeriod] = OMIT,
         currency: typing.Optional[AdminCurrency] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[AdminSettings]:
         """
-        Update branding, experimentation, aggregation and currency settings.
+        Update experimentation, aggregation and currency settings.
 
         Parameters
         ----------
-        branding : typing.Optional[UpdateAdminSettingsBranding]
-
         experimentation : typing.Optional[UpdateAdminSettingsExperimentation]
 
         aggregation_period : typing.Optional[AdminAggregationPeriod]
@@ -123,9 +119,6 @@ class RawSettingsClient:
             base_url=self._client_wrapper.get_environment().admin,
             method="PATCH",
             json={
-                "branding": convert_and_respect_annotation_metadata(
-                    object_=branding, annotation=UpdateAdminSettingsBranding, direction="write"
-                ),
                 "experimentation": convert_and_respect_annotation_metadata(
                     object_=experimentation, annotation=UpdateAdminSettingsExperimentation, direction="write"
                 ),
@@ -186,7 +179,7 @@ class AsyncRawSettingsClient:
 
     async def get(self, *, request_options: typing.Optional[RequestOptions] = None) -> AsyncHttpResponse[AdminSettings]:
         """
-        Get branding, experimentation, aggregation and currency settings.
+        Get experimentation, aggregation and currency settings.
 
         Parameters
         ----------
@@ -248,19 +241,16 @@ class AsyncRawSettingsClient:
     async def update(
         self,
         *,
-        branding: typing.Optional[UpdateAdminSettingsBranding] = OMIT,
         experimentation: typing.Optional[UpdateAdminSettingsExperimentation] = OMIT,
         aggregation_period: typing.Optional[AdminAggregationPeriod] = OMIT,
         currency: typing.Optional[AdminCurrency] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[AdminSettings]:
         """
-        Update branding, experimentation, aggregation and currency settings.
+        Update experimentation, aggregation and currency settings.
 
         Parameters
         ----------
-        branding : typing.Optional[UpdateAdminSettingsBranding]
-
         experimentation : typing.Optional[UpdateAdminSettingsExperimentation]
 
         aggregation_period : typing.Optional[AdminAggregationPeriod]
@@ -280,9 +270,6 @@ class AsyncRawSettingsClient:
             base_url=self._client_wrapper.get_environment().admin,
             method="PATCH",
             json={
-                "branding": convert_and_respect_annotation_metadata(
-                    object_=branding, annotation=UpdateAdminSettingsBranding, direction="write"
-                ),
                 "experimentation": convert_and_respect_annotation_metadata(
                     object_=experimentation, annotation=UpdateAdminSettingsExperimentation, direction="write"
                 ),

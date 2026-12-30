@@ -10,6 +10,7 @@ if typing.TYPE_CHECKING:
         achievements,
         application_api_keys,
         attributes,
+        brand_kit,
         entitlements,
         environments,
         leaderboards,
@@ -22,6 +23,7 @@ if typing.TYPE_CHECKING:
         subscriptions,
         tenants,
     )
+    from .brand_kit import UpdateAdminBrandKitRequestAppIcon, UpdateAdminBrandKitRequestLogo
     from .metrics import SetMetricBaselinesRequestBaselinesItem
     from .points import SetPointsTotalsRequestTotalsItem
     from .streaks import ResetStreaksRequestUsersItem, RestoreStreaksRequestUsersItem
@@ -30,9 +32,12 @@ _dynamic_imports: typing.Dict[str, str] = {
     "RestoreStreaksRequestUsersItem": ".streaks",
     "SetMetricBaselinesRequestBaselinesItem": ".metrics",
     "SetPointsTotalsRequestTotalsItem": ".points",
+    "UpdateAdminBrandKitRequestAppIcon": ".brand_kit",
+    "UpdateAdminBrandKitRequestLogo": ".brand_kit",
     "achievements": ".achievements",
     "application_api_keys": ".application_api_keys",
     "attributes": ".attributes",
+    "brand_kit": ".brand_kit",
     "entitlements": ".entitlements",
     "environments": ".environments",
     "leaderboards": ".leaderboards",
@@ -73,9 +78,12 @@ __all__ = [
     "RestoreStreaksRequestUsersItem",
     "SetMetricBaselinesRequestBaselinesItem",
     "SetPointsTotalsRequestTotalsItem",
+    "UpdateAdminBrandKitRequestAppIcon",
+    "UpdateAdminBrandKitRequestLogo",
     "achievements",
     "application_api_keys",
     "attributes",
+    "brand_kit",
     "entitlements",
     "environments",
     "leaderboards",

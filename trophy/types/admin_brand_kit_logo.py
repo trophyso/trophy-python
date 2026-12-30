@@ -6,7 +6,7 @@ import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
-class UpdateAdminSettingsBrandingLogo(UniversalBaseModel):
+class AdminBrandKitLogo(UniversalBaseModel):
     url: str = pydantic.Field()
     """
     The URL of the logo image.
